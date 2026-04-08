@@ -13,7 +13,11 @@ namespace Login
             var builder = WebApplication.CreateBuilder(args);
             var app = builder.Build();
             string body =  await TestClass.testR();
-            
+
+            // For Update only
+            //string body = await TestClass.testUpDate();
+            //body = body + " " + await TestClass.testUpDate();
+
             body = body + " " + await TestClass.testW();
 
             app.MapGet("/", () => body);

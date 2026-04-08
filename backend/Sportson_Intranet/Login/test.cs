@@ -6,6 +6,8 @@ using System.Text.Json;
 
 public class TestClass
 {
+
+
     public static async Task<string> testR()
     {
         var client = new MongoClient("mongodb+srv://Reader:test123@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
@@ -30,7 +32,7 @@ public class TestClass
         var client = new MongoClient("mongodb+srv://Writer:1234@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<User>("users");
-        string userName = "Test jens 2";
+        string userName = "BOB1";
 
         var user = new User
         {
@@ -45,6 +47,21 @@ public class TestClass
 
         return $"users added {userName}";
     }
+
+    public static async Task<string> testUpDate()
+    {
+        var client = new MongoClient("mongodb+srv://Writer:1234@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        var db = client.GetDatabase("sportson");
+        var collection = db.GetCollection<User>("users");
+        var filter = Builders<User>.Filter.Eq(u => u.Id, "69ccd3389bd8d194e574bb8f");
+
+        var update = Builders<User>.Update
+            .Set(u => u.Name, "Lasse123 Bengtsson");
+
+        var result = await collection.UpdateOneAsync(filter, update);
+
+        return $"Matched: {result.MatchedCount}, Modified: {result.ModifiedCount}";
+    }
 }
 
 public class User
@@ -53,10 +70,19 @@ public class User
     [BsonRepresentation(BsonType.ObjectId)]
     public string? Id { get; set; }
 
+    [BsonElement("name")]
     public string Name { get; set; } = null!;
+
+    [BsonElement("email")]
     public string Email { get; set; } = null!;
+
+    [BsonElement("address")]
     public string Address { get; set; } = null!;
+
+    [BsonElement("role")]
     public string Role { get; set; } = null!;
+
+    [BsonElement("isActive")]
     public bool IsActive { get; set; }
 
 
