@@ -1,10 +1,11 @@
 import './App.css'
+import LandingPage from './components/LandingPage/Landingpage'
 
 function App() {
 
   return (
     <>
-     <h1>Sportson</h1>
+     <LandingPage />
     </>
   )
 }
