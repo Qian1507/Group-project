@@ -1,6 +1,7 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
+using Login.Models;
 
 namespace Login
 {
@@ -65,12 +66,5 @@ namespace Login
 
             app.Run();
         }
-    }
-
-    
-    public class LoginRequest
-    {
-        public string Email { get; set; }
-        public string Password { get; set; }
     }
 }

@@ -1,9 +1,45 @@
-.login-component {
-	font-family: Arial, Helvetica, sans-serif;
-	color: #ffcc01;
-}
-
 button {
 	background: #ffcc01;
 	color: #fff;
+	border: none;
+	height: 40px;
+	font-size: 20px;
+	margin: 20px 0 0 0;
+	cursor: pointer;
+}
+
+button:hover {
+	color: #e5e4e2;
+}
+
+h1 {
+	font-size: 40px;
+}
+
+label {
+	font-size: 20px;
+}
+
+input {
+	height: 30px;
+	width: 600px;
+	padding: 0 0 0 10px;
+}
+
+.login-component {
+	font-family: Arial, Helvetica, sans-serif;
+	color: #ffcc01;
+	width: fit-content;
+	margin: 0 auto;
+	padding: 0 0 40px 0;
+}
+
+.login-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.login-fail {
+	color: #ed1c24;
 }
