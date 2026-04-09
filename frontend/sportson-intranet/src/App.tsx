@@ -1,12 +1,12 @@
-import './App.css'
+import "./App.css";
+import NewsView from "./components/NewsView/NewsView";
 
 function App() {
-
   return (
     <>
-     <h1>Sportson</h1>
+      <NewsView />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
