@@ -1,0 +1,21 @@
+.landing-page {
+   display: flex;
+   flex-direction: column;
+   height: 100vh;
+}
+
+.landing-page-body{
+   display: flex;
+   flex: 1;
+   overflow: hidden;
+}
+
+.landing-page-content {
+   flex: 1;
+   padding: 20px;
+}
+
+h1 {
+   color: white;
+}
+
