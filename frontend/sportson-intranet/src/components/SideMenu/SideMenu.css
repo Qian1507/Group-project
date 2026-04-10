@@ -1,0 +1,47 @@
+
+.side-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow: hidden;
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+    background-color: rgb(25, 25, 25);
+}
+
+.menu-toggle-button {
+  margin-top: 10px;
+  border: none;
+  background: none;
+  color: #d1d1d1e4;
+  cursor: pointer;
+  align-self: center;
+  font-size: 10px;
+}
+
+.side-menu.open {
+  width: 200px;
+}
+
+.side-menu.closed {
+  width: 50px;
+}
+
+ul {
+    padding: 0;
+    width: 100%;
+}
+
+li {
+    color: #FFCC01;
+    list-style-type: none;
+    padding: 8px 0px;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+li:hover {
+    background-color: rgba(57, 57, 57, 0.59);
+}

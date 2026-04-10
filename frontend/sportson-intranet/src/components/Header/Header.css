@@ -1,0 +1,31 @@
+
+
+.header {
+    height: 50px;
+    border-bottom: 1px solid #ffcc01da;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 16px;
+}
+
+img {
+    width: 107px;
+    height: 34px;
+    margin-top: 10px;
+    align-self: center;
+}
+
+.signout-button{
+    background: none;
+    color: #FFCC01;
+    border: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.signout-button:hover{
+    color: #ffe47a;
+}
+
