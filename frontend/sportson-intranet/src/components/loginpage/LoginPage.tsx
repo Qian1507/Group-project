@@ -49,6 +49,7 @@ function LoginPage() {
 					<label className="label">Email</label>
 					<input
 						type="text"
+						autoComplete="current-email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="user@sportson.se"
@@ -56,6 +57,7 @@ function LoginPage() {
 					<label className="label">Password</label>
 					<input
 						type="password"
+						autoComplete="current-password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder="password"
