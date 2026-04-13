@@ -10,7 +10,7 @@ function LoginPage() {
 		e.preventDefault();
 
 		try {
-			const res = await fetch("http://localhost:5054/", {
+			const res = await fetch("https://azurewebappproject-gadgg3asd0b5a6fr.swedencentral-01.azurewebsites.net", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
