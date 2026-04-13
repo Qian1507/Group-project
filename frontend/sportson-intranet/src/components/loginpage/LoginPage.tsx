@@ -10,13 +10,14 @@ function LoginPage() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5033/", {
+      const res = await fetch("http://localhost:5033/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ email, password }),
       });
+      console.log(res);
 
       const data = await res.json();
 

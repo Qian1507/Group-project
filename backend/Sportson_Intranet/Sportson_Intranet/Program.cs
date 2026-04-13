@@ -25,10 +25,13 @@ namespace Sportson_Intranet
                     });
             });
 
+            builder.Services.AddControllers();
+
             var app = builder.Build();
 
 
             app.UseCors("AllowFrontend");
+            app.MapControllers();
 
             string body = await TestClass.testR();
             //body = body + " " + await TestClass.testW();
@@ -36,35 +39,6 @@ namespace Sportson_Intranet
 
             app.MapGet("/", () => body);
 
-
-            app.MapPost("/", async (LoginRequest req) =>
-            {
-                try
-                {
-                    var client = new MongoClient("mongodb+srv://Reader:test123@cluster0.oycxczz.mongodb.net/?appName=Cluster0e");
-                    var db = client.GetDatabase("sportson");
-                    var users = db.GetCollection<BsonDocument>("users");
-
-                    var filter = Builders<BsonDocument>.Filter.And(
-                        Builders<BsonDocument>.Filter.Eq("email", req.Email),
-                        Builders<BsonDocument>.Filter.Eq("password", req.Password)
-                    );
-
-                    var user = await users.Find(filter).FirstOrDefaultAsync();
-
-                    if (user != null)
-                    {
-                        return Results.Ok(new { success = true });
-                    }
-
-                    return Results.Ok(new { success = false });
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                    return Results.StatusCode(500);
-                }
-            });
 
             app.Run();
         }
