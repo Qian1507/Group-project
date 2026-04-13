@@ -17,7 +17,7 @@ namespace Login
                 options.AddPolicy("AllowFrontend",
                     policy =>
                     {
-                        policy.WithOrigins("https://azurewebappproject-gadgg3asd0b5a6fr.swedencentral-01.azurewebsites.net")
+                        policy.WithOrigins("https://zealous-rock-025369a03.7.azurestaticapps.net")
                               .AllowAnyHeader()
                               .AllowAnyMethod();
                     });
