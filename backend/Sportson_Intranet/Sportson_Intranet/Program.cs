@@ -31,7 +31,7 @@ namespace Sportson_Intranet
             app.UseCors("AllowFrontend");
 
             string body = await TestClass.testR();
-            body = body + " " + await TestClass.testW();
+            //body = body + " " + await TestClass.testW();
 
 
             app.MapGet("/", () => body);
