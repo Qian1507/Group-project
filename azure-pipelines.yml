@@ -1,6 +1,6 @@
 # Vilken branch som triggar pipelinen eller none= manuell start
 trigger:
-- main
+- Dev
 
 # Skapar en virtuell maskin med en windows image
 # För self-hosted byt ut wmImage mot name: 'Namnet_DinAgentPool' 
