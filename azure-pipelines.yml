@@ -58,4 +58,4 @@ steps:
     azureSubscription: 'AzureServiceConnection'
     appType: 'webapp'
     appName: 'AzureWebAppProject'
-    package: '$(Build.ArtifactStagingDirectory)/Sportson_Intranet.zip'
+    package: '$(Build.ArtifactStagingDirectory)/Login.zip'
