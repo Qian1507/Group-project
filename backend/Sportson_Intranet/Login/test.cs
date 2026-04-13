@@ -29,10 +29,10 @@ public class TestClass
 
     public static async Task<string> testW()
     {
-        var client = new MongoClient("mongodb+srv://Writer:1234@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        var client = new MongoClient("mongodb+srv://Writer:SportsonGrupp7@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<User>("users");
-        string userName = "BOB1";
+        string userName = "BOB1111111";
 
         var user = new User
         {
@@ -50,7 +50,7 @@ public class TestClass
 
     public static async Task<string> testUpDate()
     {
-        var client = new MongoClient("mongodb+srv://Writer:1234@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        var client = new MongoClient("mongodb+srv://Writer:SportsonGrupp7@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<User>("users");
         var filter = Builders<User>.Filter.Eq(u => u.Id, "69ccd3389bd8d194e574bb8f");
