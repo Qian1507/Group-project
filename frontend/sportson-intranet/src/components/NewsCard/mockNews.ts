@@ -1,3 +1,5 @@
+import exampleImage from "../../assets/example-img.png";
+
 export const mockNews = [
   {
     id: 1,
@@ -8,6 +10,7 @@ export const mockNews = [
     author: "Anna Svensson",
     department: "MARKNAD",
     isRead: false,
+    imageUrl: exampleImage,
   },
   {
     id: 2,

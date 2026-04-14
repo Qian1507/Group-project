@@ -9,6 +9,7 @@ type NewsMockItem = {
   author: string;
   department: string;
   isRead: boolean;
+  imageUrl: string;
 };
 
 type Props = {
@@ -20,7 +21,7 @@ const NewsCard = ({ news }: Props) => {
   return (
     <div className="news-card">
       <div className="news-details">
-        <p>
+        <p className="news-card-text">
           {news.date} <span className="span-yellow-line">|</span> {news.author}
         </p>
         <p className="news-department">{news.department.toUpperCase()}</p>
@@ -30,14 +31,23 @@ const NewsCard = ({ news }: Props) => {
             type="checkbox"
             checked={isChecked}
             onChange={() => setIsChecked(!isChecked)}
+            className="news-status-checkbox"
           />
         </div>
       </div>
 
-      <h4>{news.title}</h4>
-      <div className="news-content-container">
-        <p>{news.content}</p>
-        <div className="news-content-fade"></div>
+      <div className="news-body">
+        <div className="news-text-section">
+          <h4 className="news-card-title">{news.title}</h4>
+
+          <div className="news-content-container">
+            <p className="news-card-text">{news.content}</p>
+            <div className="news-content-fade"></div>
+          </div>
+        </div>
+        {news.imageUrl && (
+          <img src={news.imageUrl} alt="news image" className="news-image" />
+        )}
       </div>
     </div>
   );

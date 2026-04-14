@@ -6,11 +6,11 @@ const NewsView = () => {
   return (
     <>
       <div>
-        <h3>Nyhetsflöde</h3>
+        <h3 className="news-title">Nyhetsflöde</h3>
 
         <ul className="news-list">
           {mockNews.map((newsItem) => (
-            <li key={newsItem.id}>
+            <li key={newsItem.id} className="news-list-item">
               <NewsCard news={newsItem} />
             </li>
           ))}

@@ -1,8 +1,8 @@
-h3 {
+.news-title {
   color: rgb(255, 254, 247);
   margin-left: 16px;
 }
 
-li {
+.news-list-item {
   list-style-type: none;
 }
