@@ -9,7 +9,7 @@ type NewsMockItem = {
   author: string;
   department: string;
   isRead: boolean;
-  imageUrl: string;
+  imageUrl?: string;
 };
 
 type Props = {
