@@ -8,10 +8,9 @@ namespace Sportson_Intranet.Services
     public class LoginService : ILoginService
     {
         private readonly IMongoCollection<BsonDocument> _users;
-
-        public LoginService()
+        public LoginService(IConfiguration configuration)
         {
-            var client = new MongoClient("mongodb+srv://Reader:test123@cluster0.oycxczz.mongodb.net/?appName=Cluster0e");
+            var client = new MongoClient(configuration["MongoDb:ConnectionStringR"]);
             var db = client.GetDatabase("sportson");
             _users = db.GetCollection<BsonDocument>("users");
         }
