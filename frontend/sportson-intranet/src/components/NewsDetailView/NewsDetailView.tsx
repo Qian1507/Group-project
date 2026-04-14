@@ -6,9 +6,20 @@ import { useEffect } from "react";
 type Props = {
   selectedNews: NewsItem;
   onClose: () => void;
+  onPrevious: () => void;
+  onNext: () => void;
+  isFirstNews: boolean;
+  isLastNews: boolean;
 };
 
-const NewsDetailView = ({ selectedNews, onClose }: Props) => {
+const NewsDetailView = ({
+  selectedNews,
+  onClose,
+  onPrevious,
+  onNext,
+  isFirstNews,
+  isLastNews,
+}: Props) => {
   useEffect(() => {
     document.body.style.overflow = "hidden";
 
@@ -24,6 +35,14 @@ const NewsDetailView = ({ selectedNews, onClose }: Props) => {
           <button className="close-details-button" onClick={onClose}>
             Close
           </button>
+          <div className="navigate-button-container">
+            <button onClick={onPrevious} disabled={isFirstNews}>
+              {"<"}
+            </button>
+            <button onClick={onNext} disabled={isLastNews}>
+              {">"}
+            </button>
+          </div>
           {selectedNews.imageUrl && (
             <img
               src={selectedNews.imageUrl}
