@@ -2,6 +2,8 @@ using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
 using Sportson_Intranet.Models;
+using Sportson_Intranet.Services;
+using Sportson_Intranet.Services.Interfaces;
 
 
 
@@ -26,6 +28,7 @@ namespace Sportson_Intranet
             });
 
             builder.Services.AddControllers();
+            builder.Services.AddScoped<ILoginService, LoginService>();
 
             var app = builder.Build();
 
@@ -33,9 +36,9 @@ namespace Sportson_Intranet
             app.UseCors("AllowFrontend");
             app.MapControllers();
 
-            string body = await TestClass.testR();
+            //string body = await TestClass.testR();
             //body = body + " " + await TestClass.testW();
-
+            string body = "server is running\nTest user: anna.nygren@sportson.se\nPassword:annis123";
 
             app.MapGet("/", () => body);
 
