@@ -3,10 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using Sportson_Intranet.Models;
+using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
-
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace Sportson_Intranet.Controllers;
 
@@ -15,10 +13,12 @@ namespace Sportson_Intranet.Controllers;
 public class LoginController : ControllerBase
 {
     private readonly ILoginService _loginService;
+    private readonly IJwtService _jwtService;
 
-    public LoginController(ILoginService loginService)
+    public LoginController(ILoginService loginService, IJwtService jwtService)
     {
         _loginService = loginService;
+        _jwtService = jwtService;
     }
 
     [HttpPost]
@@ -26,8 +26,22 @@ public class LoginController : ControllerBase
     {
         try
         {
-            var success = await _loginService.LoginAsync(req.Email, req.Password);
-            return Ok(new { success });
+            var user = await _loginService.LoginAsync(req.Email, req.Password);
+
+            if (user == null)
+                return Ok(new { success = false });
+
+            var token = _jwtService.GenerateToken(user);
+
+            Response.Cookies.Append("auth_token", token, new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Lax,
+                Expires = DateTimeOffset.UtcNow.AddHours(1)
+            });
+
+            return Ok(new { success = true });
         }
         catch (Exception ex)
         {

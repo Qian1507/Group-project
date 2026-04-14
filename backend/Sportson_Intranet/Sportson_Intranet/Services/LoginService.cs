@@ -16,7 +16,7 @@ namespace Sportson_Intranet.Services
             _users = db.GetCollection<BsonDocument>("users");
         }
 
-        public async Task<bool> LoginAsync(string email, string password)
+        public async Task<BsonDocument?> LoginAsync(string email, string password)
         {
             var filter = Builders<BsonDocument>.Filter.And(
                 Builders<BsonDocument>.Filter.Eq("email", email),
@@ -25,7 +25,7 @@ namespace Sportson_Intranet.Services
 
             var user = await _users.Find(filter).FirstOrDefaultAsync();
 
-            return user != null;
+            return user;
         }
     }
 }
