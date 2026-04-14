@@ -39,9 +39,9 @@ namespace Sportson_Intranet
 
             //string body = await TestClass.testR();
             //body = body + " " + await TestClass.testW();
-            string body = "server is running\nTest user: anna.nygren@sportson.se\nPassword:annis123";
-
-            app.MapGet("/", () => body);
+            app.UseDefaultFiles();
+            app.UseStaticFiles();
+            app.MapFallbackToFile("index.html");
 
 
             app.Run();
