@@ -1,3 +1,4 @@
+import path from 'node:path';
 import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
@@ -12,11 +13,12 @@ export default defineConfig({
   use: {
     baseURL,
     trace: 'on-first-retry',
-    headless: false,
+    headless: process.env.CI ? true : false,
   },
 
   webServer: {
     command: 'npm run dev',
+    cwd: path.resolve(__dirname, '../frontend/sportson-intranet'),
     url: baseURL,
     reuseExistingServer: true,
   },
