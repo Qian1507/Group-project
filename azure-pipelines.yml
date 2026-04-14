@@ -5,7 +5,7 @@ trigger:
 # Skapar en virtuell maskin med en windows image
 # För self-hosted byt ut wmImage mot name: 'Namnet_DinAgentPool' 
 pool:
-  name: Azure Pipeline
+  name: Azure Pipelines
   vmImage: windows-latest
 
 # En variabel med värde som kan användas flera gånger
