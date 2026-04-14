@@ -1,23 +1,12 @@
-import { useState } from "react";
 import "./NewsCard.css";
-
-type NewsMockItem = {
-  id: number;
-  title: string;
-  content: string;
-  date: string;
-  author: string;
-  department: string;
-  isRead: boolean;
-  imageUrl?: string;
-};
+import type { NewsItem } from "../News/newsTypes";
 
 type Props = {
-  news: NewsMockItem;
+  news: NewsItem;
+  onToggleRead: (id: number) => void;
 };
 
-const NewsCard = ({ news }: Props) => {
-  const [isChecked, setIsChecked] = useState(news.isRead);
+const NewsCard = ({ news, onToggleRead }: Props) => {
   return (
     <div className="news-card">
       <div className="news-details">
@@ -26,11 +15,12 @@ const NewsCard = ({ news }: Props) => {
         </p>
         <p className="news-department">{news.department.toUpperCase()}</p>
         <div className="news-status-container">
-          {!isChecked && <p className="status-unread">OLÄST</p>}
+          {!news.isRead && <p className="status-unread">OLÄST</p>}
           <input
             type="checkbox"
-            checked={isChecked}
-            onChange={() => setIsChecked(!isChecked)}
+            checked={news.isRead}
+            onChange={() => onToggleRead(news.id)}
+            // onChange={() => setIsChecked(!isChecked)}
             className="news-status-checkbox"
           />
         </div>

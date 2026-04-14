@@ -1,6 +1,7 @@
 import exampleImage from "../../assets/example-img.png";
+import type { NewsItem } from "../News/newsTypes";
 
-export const mockNews = [
+export const mockNews: NewsItem[] = [
   {
     id: 1,
     title: "Ny butik öppnar i Stockholm",
