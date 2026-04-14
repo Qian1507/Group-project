@@ -10,7 +10,6 @@ const LandingPage = () => {
       <div className="landing-page-body">
         <SideMenu />
         <main className="landing-page-content">
-          <h1 className="landing-page-h1">Landing page</h1>
           <NewsView />
         </main>
       </div>

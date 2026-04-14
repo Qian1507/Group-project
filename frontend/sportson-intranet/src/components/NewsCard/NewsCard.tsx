@@ -4,9 +4,10 @@ import type { NewsItem } from "../News/newsTypes";
 type Props = {
   news: NewsItem;
   onToggleRead: (id: number) => void;
+  openNewsDetailView: (news: NewsItem) => void;
 };
 
-const NewsCard = ({ news, onToggleRead }: Props) => {
+const NewsCard = ({ news, onToggleRead, openNewsDetailView }: Props) => {
   return (
     <div className="news-card">
       <div className="news-details">
@@ -37,7 +38,12 @@ const NewsCard = ({ news, onToggleRead }: Props) => {
         {news.imageUrl && (
           <img src={news.imageUrl} alt="news image" className="news-image" />
         )}
-        <button className="read-more-button">Read more</button>
+        <button
+          className="read-more-button"
+          onClick={() => openNewsDetailView(news)}
+        >
+          Read more
+        </button>
       </div>
     </div>
   );
