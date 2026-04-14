@@ -20,7 +20,6 @@ const NewsCard = ({ news, onToggleRead }: Props) => {
             type="checkbox"
             checked={news.isRead}
             onChange={() => onToggleRead(news.id)}
-            // onChange={() => setIsChecked(!isChecked)}
             className="news-status-checkbox"
           />
         </div>
@@ -38,6 +37,7 @@ const NewsCard = ({ news, onToggleRead }: Props) => {
         {news.imageUrl && (
           <img src={news.imageUrl} alt="news image" className="news-image" />
         )}
+        <button className="read-more-button">Read more</button>
       </div>
     </div>
   );
