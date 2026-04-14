@@ -1,4 +1,7 @@
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
+
+const baseURL = process.env.BASE_URL || 'http://localhost:5173';
 
 export default defineConfig({
   testDir: './specs',
@@ -7,18 +10,22 @@ export default defineConfig({
   reporter: 'html',
 
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL,
     trace: 'on-first-retry',
+    headless: false,
+  },
+
+  webServer: {
+    command: 'npm run dev',
+    url: baseURL,
+    reuseExistingServer: true,
   },
 
   projects: [
-    // auth setup runs first, saves sessions
     {
       name: 'auth-setup',
       testMatch: '**/auth.setup.ts',
     },
-
-    // all other tests depend on auth being done
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },

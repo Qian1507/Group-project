@@ -1,0 +1,22 @@
+import { test, expect } from '../../fixtures';
+import { user } from '../../testData/users';
+
+test.describe('Login', () => {
+    test.beforeEach(async ({ loginPage }) => {
+        await loginPage.navigate('/login');
+    });
+
+    test('should login successfully', async ({ loginPage, page }) => {
+        const dialogPromise = page.waitForEvent('dialog');
+        await loginPage.login(user.standard.email, user.standard.password);
+        const dialog = await dialogPromise;
+        expect(dialog.message()).toBe('User logged in successfully');
+        await dialog.accept();
+    });
+
+    test('should show error on invalid credentials', async ({ loginPage, page }) => {
+        await loginPage.login('wrong@email.com', 'wrongpassword');
+        const errorMessage = page.locator('.login-fail');
+        await expect(errorMessage).toBeVisible();
+    });
+});
