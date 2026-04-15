@@ -3,9 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using Sportson_Intranet.Models;
-
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+using Sportson_Intranet.Services;
+using Sportson_Intranet.Services.Interfaces;
 
 namespace Sportson_Intranet.Controllers;
 
@@ -13,47 +12,36 @@ namespace Sportson_Intranet.Controllers;
 [ApiController]
 public class LoginController : ControllerBase
 {
-    // GET: api/<UsersController>
-    [HttpGet]
-    public IEnumerable<string> Get()
+    private readonly ILoginService _loginService;
+    private readonly IJwtService _jwtService;
+
+    public LoginController(ILoginService loginService, IJwtService jwtService)
     {
-        return new string[] { "value1", "value2" };
+        _loginService = loginService;
+        _jwtService = jwtService;
     }
 
-    // GET api/<UsersController>/5
-    [HttpGet("{id}")]
-    public string Get(int id)
-    {
-        return "value";
-    }
-
-    // POST api/<UsersController>
     [HttpPost]
     public async Task<IActionResult> Post([FromBody] LoginRequest req)
     {
         try
         {
-            var client = new MongoClient("mongodb+srv://Reader:test123@cluster0.oycxczz.mongodb.net/?appName=Cluster0e");
-            var db = client.GetDatabase("sportson");
-            var users = db.GetCollection<BsonDocument>("users");
+            var user = await _loginService.LoginAsync(req.Email, req.Password);
 
-            var filter = Builders<BsonDocument>.Filter.And(
-                Builders<BsonDocument>.Filter.Eq("email", req.Email),
-                Builders<BsonDocument>.Filter.Eq("password", req.Password)
-            );
+            if (user == null)
+                return Ok(new { success = false });
 
-            var user = await users.Find(filter).FirstOrDefaultAsync();
+            var token = _jwtService.GenerateToken(user);
 
-            if (user != null)
+            Response.Cookies.Append("auth_token", token, new CookieOptions
             {
-                return Ok(new { success = true,
-                    email = user["email"].AsString,
-                    id = user["_id"].ToString(),
-                    type_of_user = user["type_of_user"].ToString()
-                });
-            }
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Strict,
+                Expires = DateTimeOffset.UtcNow.AddHours(1)
+            });
 
-            return Ok(new { success = false });
+            return Ok(new { success = true });
         }
         catch (Exception ex)
         {
@@ -61,18 +49,4 @@ public class LoginController : ControllerBase
             return StatusCode(500);
         }
     }
-
-    // PUT api/<UsersController>/5
-    //[Authorize(Roles = "Admin")]
-    //[HttpPut("{id}")]
-    //public void Put(int id, [FromBody] string value)
-    //{
-    //}
-
-    // DELETE api/<UsersController>/5
-    //[Authorize(Roles = "Admin")]
-    //[HttpDelete("{id}")]
-    //public void Delete(int id)
-    //{
-    //}
 }

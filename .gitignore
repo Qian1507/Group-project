@@ -509,3 +509,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#
+
+/backend/Sportson_Intranet/Sportson_Intranet/wwwroot/*
+!/backend/Sportson_Intranet/Sportson_Intranet/wwwroot/.gitkeep

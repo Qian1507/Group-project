@@ -1,6 +1,30 @@
-﻿namespace Sportson_Intranet.Services
+﻿using MongoDB.Bson;
+using MongoDB.Driver;
+using Sportson_Intranet.Models;
+using Sportson_Intranet.Services.Interfaces;
+
+namespace Sportson_Intranet.Services
 {
-    public class LoginService
+    public class LoginService : ILoginService
     {
+        private readonly IMongoCollection<BsonDocument> _users;
+        public LoginService(IConfiguration configuration)
+        {
+            var client = new MongoClient(configuration["MongoDb:ConnectionStringR"]);
+            var db = client.GetDatabase("sportson");
+            _users = db.GetCollection<BsonDocument>("users");
+        }
+
+        public async Task<BsonDocument?> LoginAsync(string email, string password)
+        {
+            var filter = Builders<BsonDocument>.Filter.And(
+                Builders<BsonDocument>.Filter.Eq("email", email),
+                Builders<BsonDocument>.Filter.Eq("password", password)
+            );
+
+            var user = await _users.Find(filter).FirstOrDefaultAsync();
+
+            return user;
+        }
     }
 }
