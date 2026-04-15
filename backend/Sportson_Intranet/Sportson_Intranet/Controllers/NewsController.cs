@@ -19,7 +19,7 @@ namespace Sportson_Intranet.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var news = await _newsService.GetNewsAsync();
+            var news = await _newsService.GetNewsAsync(1,5);
             
             if (news == null || news.Count == 0)
             {
@@ -28,5 +28,6 @@ namespace Sportson_Intranet.Controllers
             
             return Ok(news);
         }
+
     }
 }

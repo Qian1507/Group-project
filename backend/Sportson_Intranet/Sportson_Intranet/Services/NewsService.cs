@@ -16,11 +16,17 @@ namespace Sportson_Intranet.Services
             _news = db.GetCollection<NewsItem>("news");
         }
 
-        public async Task<List<NewsItem>> GetNewsAsync()
+        public async Task<List<NewsItem>> GetNewsAsync(int page, int pageSize)
             {
-            
+
+            if (page < 1) page = 1;
+            if (pageSize < 1) pageSize = 5;
+
             var newsItems = await _news
                 .Find(Builders<NewsItem>.Filter.Empty)
+                .SortByDescending(n => n.Id)
+                .Skip((page -1) * pageSize)
+                .Limit(pageSize)
                 .ToListAsync();
 
             return newsItems;
