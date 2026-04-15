@@ -46,7 +46,11 @@ public class LoginController : ControllerBase
 
             if (user != null)
             {
-                return Ok(new { success = true });
+                return Ok(new { success = true,
+                    email = user["email"].AsString,
+                    id = user["_id"].ToString(),
+                    type_of_user = user["type_of_user"].ToString()
+                });
             }
 
             return Ok(new { success = false });
