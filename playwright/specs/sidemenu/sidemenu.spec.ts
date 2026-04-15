@@ -6,17 +6,17 @@ test.describe('SideMenu', () => {
     });
 
     test('should start with menu items visible @smoke @navigation', async ({ sideMenu }) => {
-        expect(await sideMenu.areMenuItemsVisible()).toBe(true);
+        await expect(sideMenu.menuItems).toBeVisible();
     });
     
     test('should hide menu items when closed @regression @navigation', async ({ sideMenu }) => {
         await sideMenu.closeSideMenu();
-        expect(await sideMenu.areMenuItemsVisible()).toBe(false);
+        await expect(sideMenu.menuItems).not.toBeVisible();
     });
     
     test('should show menu items when reopened @regression @navigation', async ({ sideMenu }) => {
         await sideMenu.closeSideMenu();
         await sideMenu.openSideMenu();
-        expect(await sideMenu.areMenuItemsVisible()).toBe(true);
+        await expect(sideMenu.menuItems).toBeVisible();
     });    
 });

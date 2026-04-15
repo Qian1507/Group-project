@@ -12,8 +12,8 @@ export class SideMenu extends BasePage {
         await this.sideMenuClose.click();
     }
 
-    async areMenuItemsVisible() {
-        return await this.page.getByText('TEST NEWS').isVisible();
+    get menuItems() {
+        return this.page.getByText('TEST NEWS');
     }
     
 }
