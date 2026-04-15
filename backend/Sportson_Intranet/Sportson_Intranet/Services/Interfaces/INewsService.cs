@@ -1,9 +1,10 @@
 ﻿using Sportson_Intranet.Models;
+using Sportson_Intranet.Models.Shared;
 
 namespace Sportson_Intranet.Services.Interfaces
 {
     public interface INewsService
     {
-        Task<List<NewsItem>> GetNewsAsync(int page, int pageSize);
+        Task<PagedResult<NewsItem>> GetNewsAsync(int page, int pageSize);
     }
 }

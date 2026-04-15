@@ -17,16 +17,16 @@ namespace Sportson_Intranet.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Get()
+        public async Task<IActionResult> Get([FromQuery] int page = 1, [FromQuery] int pageSize = 5)
         {
-            var news = await _newsService.GetNewsAsync(1,5);
+            var result = await _newsService.GetNewsAsync(page, pageSize);
             
-            if (news == null || news.Count == 0)
+            if (result.Items == null || result.Items.Count == 0)
             {
                 return NotFound("News not found");
             } 
             
-            return Ok(news);
+            return Ok(result);
         }
 
     }
