@@ -1,7 +1,6 @@
 import { useState } from "react";
 import LoginPage from "./components/loginpage/LoginPage";
 import "./App.css";
-import NewsView from "./components/NewsView/NewsView";
 import LandingPage from "./components/LandingPage/Landingpage";
 
 function App() {
@@ -20,7 +19,7 @@ function App() {
 			) : (
 				<div>
 					{" "}
-					<LandingPage /> <NewsView />
+					<LandingPage />
 				</div>
 			)}
 		</>
