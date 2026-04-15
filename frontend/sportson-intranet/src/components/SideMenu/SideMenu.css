@@ -1,12 +1,11 @@
-
 .side-menu {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    overflow: hidden;
-    transition: width 0.3s ease;
-    flex-shrink: 0;
-    background-color: rgb(25, 25, 25);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+  transition: width 0.3s ease;
+  flex-shrink: 0;
+  background-color: rgb(25, 25, 25);
 }
 
 .menu-toggle-button {
@@ -27,21 +26,21 @@
   width: 50px;
 }
 
-ul {
-    padding: 0;
-    width: 100%;
+.side-menu-ul {
+  padding: 0;
+  width: 100%;
 }
 
-li {
-    color: #FFCC01;
-    list-style-type: none;
-    padding: 8px 0px;
-    font-size: 14px;
-    text-align: center;
-    width: 100%;
-    cursor: pointer;
+.side-menu-ul li {
+  color: #ffcc01;
+  list-style-type: none;
+  padding: 8px 0px;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
+  cursor: pointer;
 }
 
-li:hover {
-    background-color: rgba(57, 57, 57, 0.59);
+.side-menu-ul li:hover {
+  background-color: rgba(57, 57, 57, 0.59);
 }

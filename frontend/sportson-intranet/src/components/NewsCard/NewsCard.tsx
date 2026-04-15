@@ -1,43 +1,46 @@
-import { useState } from "react";
 import "./NewsCard.css";
-
-type NewsMockItem = {
-  id: number;
-  title: string;
-  content: string;
-  date: string;
-  author: string;
-  department: string;
-  isRead: boolean;
-};
+import type { NewsItem } from "../News/newsTypes";
 
 type Props = {
-  news: NewsMockItem;
+  news: NewsItem;
+  onToggleRead: (id: number) => void;
+  openNewsDetailView: () => void;
 };
 
-const NewsCard = ({ news }: Props) => {
-  const [isChecked, setIsChecked] = useState(news.isRead);
+const NewsCard = ({ news, onToggleRead, openNewsDetailView }: Props) => {
   return (
     <div className="news-card">
       <div className="news-details">
-        <p>
+        <p className="news-card-text">
           {news.date} <span className="span-yellow-line">|</span> {news.author}
         </p>
         <p className="news-department">{news.department.toUpperCase()}</p>
         <div className="news-status-container">
-          {!isChecked && <p className="status-unread">OLÄST</p>}
+          {!news.isRead && <p className="status-unread">OLÄST</p>}
           <input
             type="checkbox"
-            checked={isChecked}
-            onChange={() => setIsChecked(!isChecked)}
+            checked={news.isRead}
+            onChange={() => onToggleRead(news.id)}
+            className="news-status-checkbox"
           />
         </div>
       </div>
 
-      <h4>{news.title}</h4>
-      <div className="news-content-container">
-        <p>{news.content}</p>
-        <div className="news-content-fade"></div>
+      <div className="news-body">
+        <div className="news-text-section">
+          <h4 className="news-card-title">{news.title}</h4>
+
+          <div className="news-content-container">
+            <p className="news-card-text">{news.content}</p>
+            <div className="news-content-fade"></div>
+          </div>
+        </div>
+        {news.imageUrl && (
+          <img src={news.imageUrl} alt="news image" className="news-image" />
+        )}
+        <button className="read-more-button" onClick={openNewsDetailView}>
+          Read more
+        </button>
       </div>
     </div>
   );
