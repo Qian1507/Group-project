@@ -6,7 +6,7 @@ test.describe('Login', () => {
         await loginPage.navigate('/');
     });
 
-    test('should login successfully @smoke @auth', async ({ loginPage, page }) => {
+    test('AUTH-01: should login successfully @smoke @auth', async ({ loginPage, page }) => {
         const dialogPromise = page.waitForEvent('dialog');
         await loginPage.login(user.standard.email, user.standard.password);
         const dialog = await dialogPromise;
@@ -14,7 +14,7 @@ test.describe('Login', () => {
         await dialog.accept();
     });
 
-    test('should show error on invalid credentials @regression @auth', async ({ loginPage, page }) => {
+    test('AUTH-02: should show error on invalid credentials @regression @auth', async ({ loginPage, page }) => {
         await loginPage.login('wrong@email.com', 'wrongpassword');
         const errorMessage = page.locator('.login-fail');
         await expect(errorMessage).toBeVisible();
