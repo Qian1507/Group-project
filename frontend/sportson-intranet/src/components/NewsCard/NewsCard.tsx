@@ -1,13 +1,17 @@
 import "./NewsCard.css";
 import type { NewsItem } from "../News/newsTypes";
 
-type Props = {
+type NewsCardProps = {
   news: NewsItem;
-  onToggleRead: (id: number) => void;
+  onToggleRead: (id: string) => void;
   openNewsDetailView: () => void;
 };
 
-const NewsCard = ({ news, onToggleRead, openNewsDetailView }: Props) => {
+const NewsCard = ({
+  news,
+  onToggleRead,
+  openNewsDetailView,
+}: NewsCardProps) => {
   return (
     <div className="news-card">
       <div className="news-details">
