@@ -16,7 +16,7 @@ namespace Sportson_Intranet.Models
         public string Content { get; set; }
 
         [BsonElement("date")]
-        public string Date {  get; set; }
+        public DateTime Date {  get; set; }
 
         [BsonElement("author")]
         public string Author { get; set; }

@@ -32,7 +32,7 @@ namespace Sportson_Intranet.Services
 
             var newsItems = await _news
                 .Find(filter)
-                .SortByDescending(n => n.Id)
+                .SortByDescending(n => n.Date)
                 .Skip((page -1) * pageSize)
                 .Limit(pageSize)
                 .ToListAsync();
