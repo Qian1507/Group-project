@@ -33,21 +33,55 @@
   object-fit: cover;
 }
 
+.close-details-button {
+  position: absolute;
+  right: 15px;
+  top: 12px;
+  background-color: rgba(109, 109, 109, 0.289);
+  color: rgba(255, 255, 255, 0.915);
+  font-size: 12px;
+  width: 60px;
+  height: 20px;
+  padding: 4px;
+  border-radius: 20px;
+}
+
+.close-details-button:hover {
+  color: #ffcc01;
+}
+
+.close-details-button:active {
+  color: rgba(255, 255, 255, 0.915);
+}
+
 .navigate-button-container {
-  width: 530px;
+  width: 100%;
   display: flex;
   justify-content: space-between;
 }
 
-.navigate-button-container button {
-  padding: 0 10px;
+.navigate-button {
   margin: 60px 20px 10px 20px;
-  background-color: rgba(51, 51, 51, 0.929);
-  color: rgb(255, 255, 255);
+  background-color: rgba(109, 109, 109, 0.588);
+  color: #ffcc01;
   border-radius: 50px;
   width: 30px;
   height: 30px;
   font-size: 15px;
+  font-weight: 600;
+}
+
+.navigate-button:hover {
+  color: white;
+}
+
+.navigate-button:active {
+  color: #ffcc01;
+}
+
+.navigate-button:disabled {
+  background-color: rgba(125, 125, 125, 0.69);
+  color: rgba(138, 138, 138, 0.94);
 }
 
 /* Scrollbar Firefox */
@@ -81,17 +115,4 @@
 .p-text-container {
   font-size: 12px;
   white-space: pre-line;
-}
-
-.close-details-button {
-  position: absolute;
-  right: 15px;
-  top: 12px;
-  background-color: rgba(109, 109, 109, 0.289);
-  color: rgb(255, 255, 255);
-  font-size: 12px;
-  width: 60px;
-  height: 20px;
-  padding: 4px;
-  border-radius: 20px;
 }

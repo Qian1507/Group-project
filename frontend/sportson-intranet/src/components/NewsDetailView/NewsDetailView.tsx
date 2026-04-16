@@ -36,10 +36,18 @@ const NewsDetailView = ({
             Stäng
           </button>
           <div className="navigate-button-container">
-            <button onClick={onPrevious} disabled={isFirstNews}>
+            <button
+              className="navigate-button"
+              onClick={onPrevious}
+              disabled={isFirstNews}
+            >
               {"<"}
             </button>
-            <button onClick={onNext} disabled={isLastNews}>
+            <button
+              className="navigate-button"
+              onClick={onNext}
+              disabled={isLastNews}
+            >
               {">"}
             </button>
           </div>
