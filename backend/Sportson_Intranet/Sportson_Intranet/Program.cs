@@ -19,6 +19,7 @@ namespace Sportson_Intranet
             builder.Services.AddControllers();
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<IJwtService, JwtService>();
+            builder.Services.AddScoped<ManualService>();
 
             var app = builder.Build();
 
