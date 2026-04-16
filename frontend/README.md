@@ -29,14 +29,25 @@
 4. Open the app in the browser (e.g. http://localhost:5173).
 
 ## 4. Environment Variables
-- Create a `.env.local` file in the `frontend` folder.
-- Example variables (do NOT put real secrets here):
-  ```env
-  VITE_API_BASE_URL=http://localhost:5000
-  VITE_AUTH_AUTHORITY=...
-  VITE_AUTH_CLIENT_ID=...
+
+- The repository contains a `.env.example` file in the `frontend` folder with the required keys.
+- To create a local configuration file, copy it to `.env.local`:
+  ```bash
+  cp .env.example .env.local
   ```
-- Explain which values should point to **local backend** and which to **Azure backend**.
+- Update the values to match your local backend and authentication configuration, and do not commit `.env.local`.
+
+Example:
+
+```env
+VITE_API_BASE_URL=http://localhost:5000
+VITE_AUTH_AUTHORITY=https://your-auth-authority.example.com
+VITE_AUTH_CLIENT_ID=your-client-id
+```
+
+- All variables used by Vite must start with the `VITE_` prefix.
+- For local development, `VITE_API_BASE_URL` should point to the local backend URL.
+- In Azure, it should point to the deployed backend URL.
 
 ## 5. Git Workflow for Frontend
 - The main integration branch is **`Dev`**.
