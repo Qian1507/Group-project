@@ -86,8 +86,8 @@
 .close-details-button {
   position: absolute;
   right: 15px;
-  top: 2px;
-  background-color: rgba(51, 51, 51, 0.929);
+  top: 12px;
+  background-color: rgba(109, 109, 109, 0.289);
   color: rgb(255, 255, 255);
   font-size: 12px;
   width: 60px;

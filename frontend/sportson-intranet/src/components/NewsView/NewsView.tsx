@@ -85,7 +85,7 @@ const NewsView = () => {
 
   return (
     <>
-      <div>
+      <div className="news-view-container">
         <h3 className="news-title">Nyhetsflöde</h3>
 
         <ul className="news-list">
@@ -99,11 +99,19 @@ const NewsView = () => {
             </li>
           ))}
         </ul>
-        <div className="pagination-buttons">
-          <button onClick={goToPreviousPage} disabled={!hasPreviousPage}>
+        <div className="pagination-button-container">
+          <button
+            className="pagination-button"
+            onClick={goToPreviousPage}
+            disabled={!hasPreviousPage}
+          >
             Föregående
           </button>
-          <button onClick={goToNextPage} disabled={!hasNextPage}>
+          <button
+            className="pagination-button"
+            onClick={goToNextPage}
+            disabled={!hasNextPage}
+          >
             Nästa
           </button>
         </div>

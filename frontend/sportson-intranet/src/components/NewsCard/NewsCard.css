@@ -1,17 +1,23 @@
 .news-card {
-  width: 600px;
+  width: 48vw;
   height: 180px;
   background-color: rgb(36, 36, 36);
   border: 2px solid rgba(228, 228, 228, 0.062);
   border-radius: 8px;
   padding: 12px;
-  margin: 16px;
+  margin: 16px 0;
   overflow: hidden;
 }
 
 .news-details {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.news-details-left {
+  display: flex;
+  gap: 10px;
   align-items: center;
 }
 
@@ -30,7 +36,7 @@
   border-radius: 25px;
   font-size: 9px;
   min-width: 45px;
-  margin-left: -180px;
+  height: 12px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -89,9 +95,9 @@
 
 .read-more-button {
   position: absolute;
-  top: 95px;
-  background-color: rgba(112, 112, 112, 0.207);
-  color: rgba(255, 255, 255, 0.485);
+  top: 110px;
+  background-color: rgba(109, 109, 109, 0.397);
+  color: rgba(255, 255, 255, 0.938);
   font-size: 12px;
   width: 80px;
   height: 20px;
