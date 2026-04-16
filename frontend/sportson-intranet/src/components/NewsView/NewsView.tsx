@@ -5,7 +5,6 @@ import NewsDetailView from "../NewsDetailView/NewsDetailView";
 import type { NewsItem, PagedNewsResponse } from "../News/newsTypes";
 
 const NewsView = () => {
-  // const [newsList, setNewsList] = useState(mockNews);
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
   const [page, setPage] = useState(1);
   const [hasNextPage, setHasNextPage] = useState(false);

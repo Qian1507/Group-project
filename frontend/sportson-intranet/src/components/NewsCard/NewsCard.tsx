@@ -1,5 +1,6 @@
 import "./NewsCard.css";
 import type { NewsItem } from "../News/newsTypes";
+import { formatDate } from "../../utils/formatDate";
 
 type NewsCardProps = {
   news: NewsItem;
@@ -17,7 +18,7 @@ const NewsCard = ({
       <div className="news-details">
         <div className="news-details-left">
           <p className="news-card-text">
-            {news.date} <span className="span-yellow-line">|</span>{" "}
+            {formatDate(news.date)} <span className="span-yellow-line">|</span>{" "}
             {news.author}
           </p>
           <p className="news-department">{news.department.toUpperCase()}</p>
