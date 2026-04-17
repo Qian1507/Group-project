@@ -33,13 +33,21 @@ const NewsDetailView = ({
       <div className="content-container">
         <div className="news-detail-img-container">
           <button className="close-details-button" onClick={onClose}>
-            Close
+            Stäng
           </button>
           <div className="navigate-button-container">
-            <button onClick={onPrevious} disabled={isFirstNews}>
+            <button
+              className="navigate-button"
+              onClick={onPrevious}
+              disabled={isFirstNews}
+            >
               {"<"}
             </button>
-            <button onClick={onNext} disabled={isLastNews}>
+            <button
+              className="navigate-button"
+              onClick={onNext}
+              disabled={isLastNews}
+            >
               {">"}
             </button>
           </div>

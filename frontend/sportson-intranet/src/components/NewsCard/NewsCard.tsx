@@ -1,20 +1,28 @@
 import "./NewsCard.css";
 import type { NewsItem } from "../News/newsTypes";
+import { formatDate } from "../../utils/formatDate";
 
-type Props = {
+type NewsCardProps = {
   news: NewsItem;
-  onToggleRead: (id: number) => void;
+  onToggleRead: (id: string) => void;
   openNewsDetailView: () => void;
 };
 
-const NewsCard = ({ news, onToggleRead, openNewsDetailView }: Props) => {
+const NewsCard = ({
+  news,
+  onToggleRead,
+  openNewsDetailView,
+}: NewsCardProps) => {
   return (
     <div className="news-card">
       <div className="news-details">
-        <p className="news-card-text">
-          {news.date} <span className="span-yellow-line">|</span> {news.author}
-        </p>
-        <p className="news-department">{news.department.toUpperCase()}</p>
+        <div className="news-details-left">
+          <p className="news-card-text">
+            {formatDate(news.date)} <span className="span-yellow-line">|</span>{" "}
+            {news.author}
+          </p>
+          <p className="news-department">{news.department.toUpperCase()}</p>
+        </div>
         <div className="news-status-container">
           {!news.isRead && <p className="status-unread">OLÄST</p>}
           <input
@@ -39,7 +47,7 @@ const NewsCard = ({ news, onToggleRead, openNewsDetailView }: Props) => {
           <img src={news.imageUrl} alt="news image" className="news-image" />
         )}
         <button className="read-more-button" onClick={openNewsDetailView}>
-          Read more
+          Läs mer
         </button>
       </div>
     </div>
