@@ -16,7 +16,19 @@ function ManualsPage() {
 			.then((data: Manual[]) => setManuals(data));
 	}, []);
 
-	const getManual = (e: any) => {};
+	const getManual = async (manual: Manual) => {
+		const res = await fetch(`/api/manuals/${manual.brand}/pdf`);
+
+		if (!res.ok) {
+			console.error("Request failed:", res.status);
+			return;
+		}
+
+		const blob = await res.blob();
+		const url = window.URL.createObjectURL(blob);
+
+		window.open(url);
+	};
 
 	return (
 		<>
@@ -25,8 +37,8 @@ function ManualsPage() {
 				<h1>Manuals</h1>
 				<ul>
 					{manuals.map((manual) => (
-						<li key={manual.id} onClick={(e) => getManual(e)}>
-							{manual.name}
+						<li key={manual.id} onClick={(e) => getManual(manual)}>
+							{manual.brand}
 						</li>
 					))}
 				</ul>

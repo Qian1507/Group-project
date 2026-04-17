@@ -5,6 +5,7 @@ using MongoDB.Driver;
 using Sportson_Intranet.Models;
 using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
+using System.Text.Json.Serialization;
 
 namespace Sportson_Intranet.Controllers;
 
@@ -30,24 +31,49 @@ namespace Sportson_Intranet.Controllers;
         var result = pdfs.Select(doc => new
         {
             Id = doc["_id"].ToString(),
-            Name = doc.Contains("name") ? doc["name"].AsString : null
+            Name = doc.Contains("name") ? doc["name"].AsString : null,
+            Brand = doc.Contains("brand") ? doc["brand"].AsString : null,
         });
 
         return Ok(result);
     }
-
-
-    [HttpGet("{fileName}")]
-    public IActionResult GetPdf(string fileName)
+    [HttpGet("{brand}")] 
+    public async Task<IActionResult> GetPdfByBrand(string brand)
     {
-        var filePath = Path.Combine(_env.ContentRootPath, "Assets", "Manuals", fileName);
+        if (string.IsNullOrEmpty(brand))
+            return BadRequest("Brand is required");
+
+        var manual = await _manualService.GetOneAsync(brand);
+        Console.WriteLine(manual.ToJson());
+
+        if (manual == null || string.IsNullOrEmpty(manual["brand"].AsString))
+            return NotFound();
+
+        var filePath = Path.Combine(
+            _env.ContentRootPath,
+            "Assets",
+            "Manuals",
+            manual["brand"].AsString
+        );
 
         if (!System.IO.File.Exists(filePath))
             return NotFound();
 
-        var bytes = System.IO.File.ReadAllBytes(filePath);
-        return File(bytes, "application/pdf", fileName);
+        var bytes = await System.IO.File.ReadAllBytesAsync(filePath);
+
+        return File(bytes, "application/pdf", manual["brand"].AsString);
     }
+    //[HttpGet("{fileName}")]
+    //public IActionResult GetPdf(string fileName)
+    //{
+    //    var filePath = Path.Combine(_env.ContentRootPath, "Assets", "Manuals", fileName);
+
+    //    if (!System.IO.File.Exists(filePath))
+    //        return NotFound();
+
+    //    var bytes = System.IO.File.ReadAllBytes(filePath);
+    //    return File(bytes, "application/pdf", fileName);
+    //}
 }
 
         
