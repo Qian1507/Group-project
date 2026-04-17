@@ -24,10 +24,10 @@ namespace Sportson_Intranet.Services
             return await _manuals.Find(_ => true).ToListAsync();
         }
 
-        public async Task<BsonDocument> GetOneAsync(string brand)
+        public async Task<BsonDocument> GetOneAsync(string url)
         {
             return await _manuals
-                .Find(Builders<BsonDocument>.Filter.Eq("brand", brand))
+                .Find(Builders<BsonDocument>.Filter.Eq("url", url))
                 .FirstOrDefaultAsync();
         }
 

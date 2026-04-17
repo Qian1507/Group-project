@@ -5,6 +5,7 @@ type Manual = {
 	id: string;
 	brand: string;
 	name: string;
+	url: string;
 };
 
 function ManualsPage() {
@@ -17,16 +18,28 @@ function ManualsPage() {
 	}, []);
 
 	const getManual = async (manual: Manual) => {
-		const res = await fetch(`/api/manuals/${manual.brand}/pdf`);
+		const res = await fetch(`http://localhost:5033/api/manuals/${manual.url}`);
 
 		if (!res.ok) {
-			console.error("Request failed:", res.status);
+			const text = await res.text();
+			console.error("Backend error:", text);
 			return;
 		}
 
-		const blob = await res.blob();
-		const url = window.URL.createObjectURL(blob);
+		const contentType = res.headers.get("content-type");
 
+		console.log("Content-Type:", contentType);
+
+		const blob = await res.blob();
+
+		console.log("Blob size:", blob.size);
+
+		if (blob.size === 0) {
+			console.error("Empty PDF received");
+			return;
+		}
+
+		const url = window.URL.createObjectURL(blob);
 		window.open(url);
 	};
 

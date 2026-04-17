@@ -4,7 +4,7 @@ namespace Sportson_Intranet.Models
 {
     public class GetPdfRequest
     {
-        [JsonPropertyName("brand")]
-        public string Brand { get; set; } = string.Empty;
+        [JsonPropertyName("url")]
+        public string Url { get; set; } = string.Empty;
     }
 }
