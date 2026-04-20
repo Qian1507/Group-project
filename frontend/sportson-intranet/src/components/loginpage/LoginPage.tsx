@@ -1,7 +1,11 @@
 import { useState } from "react";
 import "./styles/LoginPage_styles.css";
 
-function LoginPage() {
+type LoginPageProps = {
+	sendLoginStatus: (data: any) => void;
+};
+
+function LoginPage({ sendLoginStatus }: LoginPageProps) {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [loginMessage, setLoginMessage] = useState("");
@@ -10,7 +14,7 @@ function LoginPage() {
 		e.preventDefault();
 
 		try {
-			const res = await fetch("https://azurewebappproject-gadgg3asd0b5a6fr.swedencentral-01.azurewebsites.net", {
+			const res = await fetch("/api/login", {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
@@ -21,7 +25,10 @@ function LoginPage() {
 			const data = await res.json();
 
 			if (data.success) {
+				console.log(data);
 				console.log("Login Ok");
+
+				sendLoginStatus({ user: true });
 				setEmail("");
 				setPassword("");
 				if (loginMessage) {
@@ -42,27 +49,35 @@ function LoginPage() {
 
 	return (
 		<div className="login-component">
-			<h1>Sportson Intranet</h1>
+			<h1 className="h1-title">Sportson Intranet</h1>
+			<div className="error-msg">
+				{loginMessage && (
+					<span className="login-fail">{loginMessage}</span>
+				)}{" "}
+			</div>
 			<form onSubmit={handleLogin}>
 				<div className="login-fields">
-					{loginMessage && <span className="login-fail">{loginMessage}</span>}
-					<label className="label">Email</label>
+					<label className="login-label">Email</label>
 					<input
+						className="login-inputs"
 						type="text"
 						autoComplete="current-email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="user@sportson.se"
 					/>
-					<label className="label">Password</label>
+					<label className="login-label">Password</label>
 					<input
+						className="login-inputs"
 						type="password"
 						autoComplete="current-password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder="password"
 					/>
-					<button type="submit">Logga in</button>
+					<button className="login-btn" type="submit">
+						Logga in
+					</button>
 				</div>
 			</form>
 		</div>

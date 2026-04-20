@@ -1,4 +1,4 @@
-﻿using Login;
+﻿using Sportson_Intranet;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 using MongoDB.Driver;
@@ -7,10 +7,15 @@ using System.Text.Json;
 public class TestClass
 {
 
+    private readonly IConfiguration _configuration;
 
-    public static async Task<string> testR()
+    public TestClass(IConfiguration configuration)
     {
-        var client = new MongoClient("mongodb+srv://Reader:test123@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        _configuration= configuration;
+    }
+    public async Task<string> testR()
+    {
+        var client = new MongoClient(_configuration["MongoDb:ConnectionStringR"]);
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<BsonDocument>("users");
 
@@ -27,9 +32,9 @@ public class TestClass
         return users;
     }
 
-    public static async Task<string> testW()
+    public async Task<string> testW()
     {
-        var client = new MongoClient("mongodb+srv://Writer:SportsonGrupp7@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        var client = new MongoClient(_configuration["MongoDb:ConnectionStringW"]);
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<User>("users");
         string userName = "BOB1111111";
@@ -48,9 +53,9 @@ public class TestClass
         return $"users added {userName}";
     }
 
-    public static async Task<string> testUpDate()
+    public async Task<string> testUpDate()
     {
-        var client = new MongoClient("mongodb+srv://Writer:SportsonGrupp7@cluster0.oycxczz.mongodb.net/?appName=Cluster0");
+        var client = new MongoClient(_configuration["MongoDb:ConnectionStringW"]);
         var db = client.GetDatabase("sportson");
         var collection = db.GetCollection<User>("users");
         var filter = Builders<User>.Filter.Eq(u => u.Id, "69ccd3389bd8d194e574bb8f");
