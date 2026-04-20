@@ -56,8 +56,13 @@ To run the backend locally, you need:
    cp .env.example .env.local
    ```
 
-4. Fill in the required values in `.env.local` (MongoDB connection string, DB name, etc.).  
-   See **Section 4 – Configuration (.env, MongoDB, Key Vault)** for details.
+4. Fill in the required values in .env.local (MongoDB connection string, DB name, etc.).
+
+Ensure that:
+- MongoDb__ConnectionString points to the correct MongoDB Atlas cluster.
+- MongoDb__DatabaseName matches the development database.
+
+See Section 4 – Configuration (.env, MongoDB, Key Vault) for details.
 
 5. Run the API:
 
@@ -120,7 +125,9 @@ For local development, we use an env file to provide configuration values as env
    Jwt__Key=local-dev-secret-key-change-this
    ```
 
-   - `MongoDb__ConnectionString` / `MongoDb__DatabaseName` configure the MongoDB Atlas connection.
+   MongoDb__ConnectionString / MongoDb__DatabaseName configure the MongoDB Atlas connection.
+
+   These values must be correctly set for the backend to start without connection errors and to access MongoDB collections.
    - `Jwt__*` values are for **local development only**.
 
 3. Make sure `.env.local` is ignored by Git and never committed (see `.gitignore`).
@@ -190,6 +197,7 @@ This section documents how to verify that the backend can connect to MongoDB Atl
    ```
 
 3. Confirm the application starts without MongoDB-related exceptions in the logs.
+   If the connection string is incorrect or missing, the application will fail to connect and may throw exceptions during startup or when calling endpoints.
 
 ### 6.2 Verification steps (API-based)
 
@@ -233,6 +241,7 @@ GET http://localhost:5000/health
 
 Connectivity is considered **successful** when:
 
+  The MongoDB connection string is correctly configured and used by the application.
 - The backend starts without MongoDB connection errors/timeouts.
 - A read endpoint returns `200 OK` and JSON data coming from MongoDB (not hard-coded).
 - A write endpoint (if tested) returns success status and the new document appears in MongoDB Atlas.
