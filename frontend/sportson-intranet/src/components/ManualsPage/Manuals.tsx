@@ -46,7 +46,7 @@ function ManualsPage() {
 				<h1>Manuals</h1>
 				<ul>
 					{manuals.map((manual) => (
-						<li key={manual.id} onClick={(e) => getManual(manual)}>
+						<li key={manual.id} onClick={() => getManual(manual)}>
 							{manual.brand}
 						</li>
 					))}
