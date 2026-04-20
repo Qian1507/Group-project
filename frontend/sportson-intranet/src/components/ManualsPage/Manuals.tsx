@@ -26,10 +26,6 @@ function ManualsPage() {
 			return;
 		}
 
-		const contentType = res.headers.get("content-type");
-
-		console.log("Content-Type:", contentType);
-
 		const blob = await res.blob();
 
 		console.log("Blob size:", blob.size);

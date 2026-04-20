@@ -45,44 +45,20 @@ namespace Sportson_Intranet.Controllers;
             return BadRequest("Brand is required");
 
         var manual = await _manualService.GetOneAsync(url);
-        Console.WriteLine(manual.ToJson());
-
+        
         if (manual == null || string.IsNullOrEmpty(manual["url"].AsString))
             return NotFound();
-
-        //var filePath = Path.Combine(
-        //    Directory.GetCurrentDirectory(),
-        //    "Assets",
-        //    "Manuals",
-        //    manual["brand"].AsString
-        //);
 
         var basePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
 
         var filePath = Path.Combine(basePath, "Assets", "Manuals", manual["url"].AsString);
 
-        
-
-        if (!System.IO.File.Exists(filePath))
+       if (!System.IO.File.Exists(filePath))
             return NotFound();
 
         var bytes = await System.IO.File.ReadAllBytesAsync(filePath);
 
         return File(bytes, "application/pdf", manual["url"].AsString);
     }
-    //[HttpGet("{fileName}")]
-    //public IActionResult GetPdf(string fileName)
-    //{
-    //    var filePath = Path.Combine(_env.ContentRootPath, "Assets", "Manuals", fileName);
-
-    //    if (!System.IO.File.Exists(filePath))
-    //        return NotFound();
-
-    //    var bytes = System.IO.File.ReadAllBytes(filePath);
-    //    return File(bytes, "application/pdf", fileName);
-    //}
+   
 }
-
-        
-    
-

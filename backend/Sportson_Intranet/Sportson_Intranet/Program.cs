@@ -35,19 +35,12 @@ namespace Sportson_Intranet
 
             var app = builder.Build();
 
-            // Middleware pipeline (ORDER MATTERS)
+            app.UseRouting(); 
 
-            app.UseRouting(); // ✅ Required for CORS to work properly
+            app.UseCors("AllowFrontend"); 
 
-            app.UseCors("AllowFrontend"); // ✅ After routing, before endpoints
+            app.MapControllers(); 
 
-            // If you add auth later, it should go here:
-            // app.UseAuthentication();
-            // app.UseAuthorization();
-
-            app.MapControllers(); // ✅ Map API endpoints
-
-            // Static files (frontend)
             app.UseDefaultFiles();
             app.UseStaticFiles();
             app.MapFallbackToFile("index.html");
