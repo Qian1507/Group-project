@@ -1,125 +1,434 @@
-# Backend
+# Sportson Backend
 
-## **1. Overview**  
-- Short description of the backend API.  
-- Main responsibilities (business logic, data access, authentication, etc.).  
-- Tech stack (e.g. **.NET 8 Web API**, **C#**, **MongoDB Atlas** / Azure Cosmos DB).  
+## 1. Overview
 
-***
+The backend is a **.NET 10 Web API** that exposes the core business functionality for the Sportson e‑commerce platform.
 
-## **2. Prerequisites**  
-- **.NET SDK** version (e.g. .NET 8.0 SDK).  
-- Access to the shared **MongoDB Atlas** cluster (connection string).  
+It is responsible for:
 
-***
+- Business logic (e.g. product catalog, cart, orders, etc.)
+- Data access to **MongoDB Atlas** (NoSQL database)
+- Authentication / authorization (if configured)
+- Serving JSON APIs for the React frontend and other clients
 
-## **3. Getting Started (Local Development)**  
+**Tech stack:**
 
-1. Go to the backend folder:  
+- .NET 10 Web API (ASP.NET Core)
+- C#
+- MongoDB Atlas (cloud database)
+
+---
+
+## 2. Prerequisites
+
+To run the backend locally, you need:
+
+- **.NET SDK**: .NET 10 SDK installed. 
+- Access to the shared **MongoDB Atlas** cluster:
+  - Dev/test connection string
+  - Database name for development (e.g. `sportson-dev`) 
+- Optional tools:
+  - **Postman** or `curl` (for testing API endpoints)
+  - MongoDB Atlas UI access (to inspect collections/documents)  
+
+---
+
+## 3. Quick Start (Local Development)
+
+
+
+1. Clone the repository and go to the backend folder:
+
    ```bash
+   git clone <repo-url>
    cd backend
-   ```  
+   ```
 
-2. Restore dependencies:  
+2. Restore dependencies:
+
    ```bash
    dotnet restore
-   ```  
+   ```
 
-3. Configure the MongoDB Atlas connection string for local development (see section **4. Configuration & Environment**).  
+3. Create a local environment file from the example:
 
-4. Run the API:  
+   ```bash
+   cp .env.example .env.local
+   ```
+
+4. Fill in the required values in `.env.local` (MongoDB connection string, DB name, etc.).  
+   See **Section 4 – Configuration (.env, MongoDB, Key Vault)** for details.
+
+5. Run the API:
+
    ```bash
    dotnet run
-   ```  
+   ```
 
-5. Default URL (example, adjust to your project):  
-   - `https://localhost:5001` or `http://localhost:5000`.  
+6. Default local URLs (adjust to your actual project):
 
-***
+   - `http://localhost:5000`
+   - `https://localhost:5001`
 
-## **4. Configuration & Environment**
+---
 
-- **Config files**:
-  - `appsettings.json` – default configuration.
-  - `appsettings.Development.json` – local development settings.
-  - `.env.example` – example environment variable keys for local backend setup.
+## 4. Configuration (.env, MongoDB, Key Vault)
 
-- **Important settings** (names only, no real values):
-  - `MongoDb:ConnectionString` – MongoDB Atlas connection string.
-  - `MongoDb:DatabaseName` – database name.
-  - JWT / auth settings (Authority, Audience, etc., if used).
+This section explains how configuration works for local development and Azure.
 
-- **Local development**:
-  - Use `appsettings.Development.json` or local environment variables to store the Atlas connection string and other secrets.
-  - The repository includes a `.env.example` file that shows the required backend configuration keys.
-  - Real local values must not be committed to source control.
+### 4.1 Config files
 
-- **Azure environment**:
-  - Secrets are stored in **Azure Key Vault** and exposed via **App Service application settings**.
-  - No real secrets are stored in source control or in this README.
+- `appsettings.json` – default configuration.
+- `appsettings.Development.json` – local development overrides.
+- `.env.example` – example environment variable keys required for the backend.
 
-## **5. Database**  
+### 4.2 Important settings (names only, no real values)
 
-- **Database**:  
-  - Development and test use a shared **MongoDB Atlas** cluster.  
-  - Production can use the same cluster or a separate production cluster if configured.  
+Configuration keys in `appsettings*.json`:
 
-- **Connection string configuration**:  
-  - **Local**: configured via `appsettings.Development.json` (or environment variables).  
-  - **Azure**: stored securely in **Key Vault** and injected through App Service configuration.  
+- `MongoDb:ConnectionString` – MongoDB Atlas connection string. 
+- `MongoDb:DatabaseName` – MongoDB database name.
+- Authentication / JWT (if used), for example:
+  - `Authentication:Authority`
+  - `Authentication:Audience`
+  - `Jwt:Issuer`
+  - `Jwt:Audience`
+  - `Jwt:Key`
 
-***
+> In environment variables, ASP.NET Core maps double underscores `__` to colons `:`  
+> For example: `MongoDb__ConnectionString` → `MongoDb:ConnectionString`.   
 
-## **6. Git Workflow for Backend**  
+### 4.3 Local configuration via `.env.local`
 
-- Main integration branch is **`Dev`**.  
-- Backend work is done on **task-based branches** created from the latest `Dev`, for example:  
-  ```bash
-  git checkout Dev
-  git pull origin Dev
-  git checkout -b task67-backend-ci-readme
-  ```  
-- Open a Pull Request from `task67-backend-ci-readme` to **`Dev`** in Azure DevOps.  
+For local development, we use an env file to provide configuration values as environment variables.
 
-***
+1. From the `backend` folder, create a local env file:
 
-## **7. Build & CI**  
+   ```bash
+   cd backend
+   cp .env.example .env.local
+   ```
 
-- **Local build**:  
-  ```bash
-  dotnet build
-  ```  
+2. Open `.env.local` and set the required values (example):
 
-- **CI pipeline (Azure DevOps)** – for backend:  
-  - `dotnet restore`  
-  - `dotnet build --configuration Release`  
-  - `dotnet test --configuration Release` (if tests are configured)  
+   ```env
+   MongoDb__ConnectionString=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+   MongoDb__DatabaseName=sportson-dev
 
-- A backend PR into `Dev` should only be completed when the CI pipeline has succeeded.  
+   Jwt__Issuer=https://localhost
+   Jwt__Audience=sportson-api
+   Jwt__Key=local-dev-secret-key-change-this
+   ```
 
-***
+   - `MongoDb__ConnectionString` / `MongoDb__DatabaseName` configure the MongoDB Atlas connection.
+   - `Jwt__*` values are for **local development only**.
 
-## **8. API Overview & Health / Swagger**  
+3. Make sure `.env.local` is ignored by Git and never committed (see `.gitignore`).
 
-- Example endpoints (to be filled in for your project):  
-  - `GET /api/...` – description.  
-  - `POST /api/...` – description.  
+Non-secret local values can live in `appsettings.Development.json`, but secrets (connection strings, keys) should only be stored in `.env.local` or your local environment.
 
-- **Health check endpoint** (for connectivity checks):  
-  - Example: `GET /health` or similar.  
-  - Expected result: `200 OK` and a simple JSON payload (describe your actual behavior).  
+### 4.4 Azure configuration (Key Vault + App Service)
 
-- **Swagger / API documentation** (if enabled):  
-  - When the backend is running locally, open the Swagger UI at e.g. `https://localhost:5001/swagger`.  
-  - Use this page to explore and test the available API endpoints.  
+In Azure:
 
-***
+- Secrets (MongoDB connection string, JWT keys, etc.) are stored in **Azure Key Vault**.  
+- The App Service uses **Managed Identity** to access Key Vault securely.  
+- Configuration is injected into the application via:
+  - App Service **Application Settings** (environment variables)
+  - Optional Key Vault configuration provider
 
-## **9. Project Structure**  
+Key points:
 
-Briefly describe main folders:  
+- No production secrets are stored in source control.
+- To rotate a secret, update Key Vault / App Service settings; no code changes are required.
 
-- `Controllers/` – API controllers.  
-- `Models/` – data models / DTOs.  
-- `Services/` – business logic.  
-- `Repositories/` – data access layer.
+---
+
+## 5. Database Architecture
+
+This section describes the role and structure of the database in the system 
+
+- **Database technology**: **MongoDB Atlas** (managed cloud MongoDB).  
+
+### 5.1 Environments
+
+- **Development / Test**
+  - Shared MongoDB Atlas dev/test cluster.
+  - Example database: `sportson-dev`.
+  - Collections may include:
+    - `products`
+    - `orders`
+    - `users`
+    - `news`
+    - other domain-specific collections.
+
+- **Production**
+  - Either a separate Atlas cluster or a dedicated production database.
+  - Strictly controlled access; connection string only available via Key Vault / App Service configuration.
+
+### 5.2 Backend responsibilities
+
+- Define domain models mapping to MongoDB documents.
+- Encapsulate all MongoDB access behind repositories/services.
+- Enforce validation and business rules before reading/writing data.
+- Ensure that the frontend and other clients **never** talk directly to MongoDB.
+
+---
+
+## 6. Connectivity Check (Backend ↔ MongoDB)
+
+This section documents how to verify that the backend can connect to MongoDB Atlas in **local development**.
+
+### 6.1 Preparation
+
+1. Complete **Quick Start** (Section 3) and ensure `.env.local` is configured (Section 4.3).  
+2. Start the backend from the project folder that contains the `.csproj`:
+
+   ```bash
+   cd backend/Sportson_Intranet/Sportson_Intranet
+   dotnet run
+   ```
+
+3. Confirm the application starts without MongoDB-related exceptions in the logs.
+
+### 6.2 Verification steps (API-based)
+
+Use **Postman**, **curl**, or a browser to call an endpoint that actually touches MongoDB.
+
+Example endpoints (replace with your real routes):
+
+1. **Read (GET)**
+
+   ```http
+   GET http://localhost:5000/api/news
+   ```
+
+   - Should query a MongoDB collection (e.g. `news`) and return documents as JSON.
+
+2. **Write (POST)** – if available:
+
+   ```http
+   POST http://localhost:5000/api/news
+   Content-Type: application/json
+
+   {
+     "title": "Test news item",
+     "content": "Created during MongoDB connectivity check."
+   }
+   ```
+
+   - Should insert a document into MongoDB and return `201 Created` or `200 OK`.
+
+3. Optionally, log into **MongoDB Atlas UI** and verify:
+   - The `GET` is reading from the correct collection.
+   - The `POST` created a document with expected values. 
+
+If a health endpoint includes DB checks, you can also call:
+
+```http
+GET http://localhost:5000/health
+```
+
+### 6.3 Expected result
+
+Connectivity is considered **successful** when:
+
+- The backend starts without MongoDB connection errors/timeouts.
+- A read endpoint returns `200 OK` and JSON data coming from MongoDB (not hard-coded).
+- A write endpoint (if tested) returns success status and the new document appears in MongoDB Atlas.
+- Logs do not show connection failures for MongoDB during these requests.
+
+
+
+---
+
+## 7. Git Workflow
+
+The project uses a **task-based Git workflow** with protected `main` and `Dev` branches.
+
+Typical flow for a backend task:
+
+```bash
+git checkout Dev
+git pull origin Dev
+git checkout -b task-<id>-short-description
+
+# implement the task
+git add .
+git commit -m "Task <id>: short description"
+git push -u origin task-<id>-short-description
+```
+
+Then:
+
+- Open a **Pull Request** from `task-<id>-short-description` into `Dev`.
+- Wait for:
+  - CI pipeline to succeed.
+  - Required code reviews / approvals.
+- Merge and delete the task branch.
+
+For repository-wide rules (branch naming, protection, etc.), see the **root `README.md` – Git Workflow** section.
+
+---
+
+## 8. Build & CI
+
+### 8.1 Local build
+
+From the `backend` folder:
+
+```bash
+dotnet build
+```
+
+Run tests (if present):
+
+```bash
+dotnet test
+```
+
+### 8.2 CI (Azure DevOps)
+
+The backend CI pipeline typically performs:
+
+1. **Restore**
+
+   ```bash
+   dotnet restore
+   ```
+
+2. **Build**
+
+   ```bash
+   dotnet build --configuration Release
+   ```
+
+3. **Test**
+
+   ```bash
+   dotnet test --configuration Release
+   ```
+
+A PR into `Dev` should only be completed when the CI run is **green**.
+
+---
+
+## 9. API Overview (Business)
+
+This section gives a **business-level** overview of the main API areas
+
+Typical business areas:
+
+- **Products**
+  - Browse catalog
+  - View product details
+
+- **Orders**
+  - Create new order
+  - View order status
+
+- **Users / Accounts**
+  - User profile / account-related operations (if implemented)
+
+- **News / Content**
+  - List news items
+  - Manage content (if admin features exist)
+
+For the full, up-to-date list of endpoints (including routes, methods, and schemas), see **Swagger** (Section 10).
+
+---
+
+## 10. Health Checks & Swagger
+
+### 10.1 Health checks
+
+If health checks are implemented:
+
+- Health endpoint example:
+
+  ```http
+  GET /health
+  ```
+
+- Expected:
+
+  - HTTP `200 OK`
+  - Simple JSON payload, e.g.:
+
+    ```json
+    {
+      "status": "Healthy"
+    }
+    ```
+
+- May include:
+  - Application liveness
+  - Database connectivity
+  - Other external dependencies
+
+This endpoint is useful for local diagnostics and for readiness/liveness probes in container/orchestration environments.
+
+### 10.2 Swagger (API documentation)
+
+If Swagger is enabled:
+
+- With the backend running locally, open:
+
+  - `https://localhost:5001/swagger`
+  - or `http://localhost:5000/swagger`
+
+- Swagger UI allows you to:
+  - Discover all available endpoints.
+  - Inspect request/response schemas.
+  - Execute test calls directly from the browser.
+
+---
+
+## 11. Deployment Notes
+
+This section summarizes how the backend is deployed in Azure and how production configuration is managed securely.
+
+- The backend is deployed to **Azure App Service**.  
+- Deployment is triggered **automatically** through Azure DevOps when:
+  - Changes are merged into the designated branch (e.g. `main` or `Dev` → staging).
+  - CI pipeline completes successfully.
+
+- Environment-specific settings (e.g. MongoDB connection, JWT keys) are managed through:
+  - Azure App Service **Configuration** (App Settings / environment variables)  
+  - **Azure Key Vault** for secrets
+
+- No production secrets are stored:
+  - In source control
+  - In this README
+  - In `appsettings*.json` checked into Git
+
+Any changes to production configuration are made in Azure (App Service + Key Vault) rather than in the code.
+
+---
+
+## 12. Project Structure
+
+High-level structure of the backend project:
+
+- `Controllers/`  
+  - API controllers that define HTTP endpoints and handle HTTP requests/responses.
+
+- `Models/`  
+  - Domain models and DTOs representing data used across the API.
+
+- `Services/`  
+  - Business logic, domain services, and application orchestration.
+
+- `Repositories/`  
+  - Data access layer for MongoDB (queries, collection access).
+
+- `Configuration/` (if present)  
+  - Configuration classes, options patterns, and dependency injection setup.
+
+- `Tests/` (if present)  
+  - Unit and integration tests for backend components.
+
+Adjust folder names/descriptions to match your actual solution if they differ.
+
+
+
