@@ -14,10 +14,10 @@ namespace Sportson_Intranet.Controllers;
 
     public class ManualsController : ControllerBase
     {
-    private readonly ManualService _manualService;
+    private readonly IManualService _manualService;
     private IWebHostEnvironment _env;
 
-    public ManualsController(ManualService manualService, IWebHostEnvironment env)
+    public ManualsController(IManualService manualService, IWebHostEnvironment env)
     {
         _manualService = manualService;
         _env = env;

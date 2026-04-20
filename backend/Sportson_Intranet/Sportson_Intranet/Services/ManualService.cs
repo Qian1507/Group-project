@@ -6,7 +6,7 @@ using Sportson_Intranet.Services.Interfaces;
 
 namespace Sportson_Intranet.Services
 {
-    public class ManualService
+    public class ManualService : IManualService
     {
         private readonly IMongoCollection<BsonDocument> _manuals;
 
