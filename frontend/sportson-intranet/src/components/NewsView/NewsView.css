@@ -1,8 +1,44 @@
+.news-view-container {
+  width: 50vw;
+}
+
 .news-title {
   color: rgb(255, 254, 247);
-  margin-left: 16px;
+}
+
+.news-list {
+  padding: 0;
 }
 
 .news-list-item {
   list-style-type: none;
+}
+
+.pagination-button-container {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 14px;
+}
+
+.pagination-button {
+  background-color: rgba(109, 109, 109, 0.636);
+  color: #ffcc01;
+  font-size: 12px;
+  font-weight: 600;
+  width: 90px;
+  padding: 8px;
+  border-radius: 20px;
+}
+
+.pagination-button:hover {
+  color: white;
+}
+
+.pagination-button:active {
+  color: #ffcc01;
+}
+
+.pagination-button:disabled {
+  background-color: rgba(125, 125, 125, 0.69);
+  color: rgba(138, 138, 138, 0.94);
 }

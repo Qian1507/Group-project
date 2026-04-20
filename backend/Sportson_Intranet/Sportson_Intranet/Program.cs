@@ -19,6 +19,8 @@ namespace Sportson_Intranet
 
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<IJwtService, JwtService>();
+            builder.Services.AddScoped<IManualService, ManualService>();
+            builder.Services.AddScoped<INewsService, NewsService>();
             builder.Services.AddScoped<IManualService,ManualService>();
 
             // CORS
