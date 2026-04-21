@@ -1,29 +1,15 @@
 import { useState } from "react";
-import LoginPage from "./components/loginpage/LoginPage";
 import "./App.css";
-import LandingPage from "./components/LandingPage/Landingpage";
+import Router from "./Router";
 
 function App() {
-	const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-	const handleLoggedInUI = (data: any) => {
-		if (data.user) {
-			setIsLoggedIn(!isLoggedIn);
-		}
-	};
-
-	return (
-		<>
-			{!isLoggedIn ? (
-				<LoginPage sendLoginStatus={handleLoggedInUI} />
-			) : (
-				<div>
-					{" "}
-					<LandingPage />
-				</div>
-			)}
-		</>
-	);
+  return (
+    <>
+      <Router isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />
+    </>
+  );
 }
 
 export default App;
