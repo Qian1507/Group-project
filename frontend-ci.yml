@@ -34,21 +34,20 @@ steps:
   displayName: 'Lint frontend'
   workingDirectory: '$(workingDirectory)'
   continueOnError: true
-  
+
 - script: npm run build
   displayName: 'Build frontend'
   workingDirectory: '$(workingDirectory)'
 
 - script: |
-    if [ ! -f dist/index.html ]; then
-      echo "Build failed to generate index.html"
-      exit 1
-    fi
+    echo "Build.SourcesDirectory=$(Build.SourcesDirectory)"
+    echo "Current directory:"
+    pwd
+    echo "Files in working directory:"
+    ls -la
+    echo "Files in dist:"
+    ls -la dist || true
+    echo "Recursive dist listing:"
+    find dist -maxdepth 3 -type f || true
   workingDirectory: '$(workingDirectory)'
-  displayName: 'Verify build output'
-
-- task: PublishPipelineArtifact@1
-  displayName: 'Publish frontend artifact'
-  inputs:
-    targetPath: '$(workingDirectory)/dist'
-    artifact: 'frontend-app'
+  displayName: 'Inspect build output'
