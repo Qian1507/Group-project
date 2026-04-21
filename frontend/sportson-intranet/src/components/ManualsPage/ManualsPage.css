@@ -1,3 +1,41 @@
 .manuals-page {
-	background: yellow;
+	width: 100vw;
+	color: #ffcc01;
+}
+
+.manuals-title {
+	text-align: center;
+}
+
+.search-input-wrapper {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.search-manuals-input {
+	height: 30px;
+	width: 60%;
+	margin-left: 7%;
+	width: 40vw;
+	padding-left: 1rem;
+	height: 30px;
+	padding: 0 0 0 10px;
+}
+
+.manuals-list {
+	list-style-type: upper-alpha;
+	text-align: center;
+	padding: 2rem 0 0 7rem;
+}
+
+.manual-li {
+	border-bottom: 1px #ffcc01 solid;
+	width: fit-content;
+	margin-bottom: 20px;
+	cursor: pointer;
+}
+
+.manual-li:hover {
+	color: #e5e4e2;
 }

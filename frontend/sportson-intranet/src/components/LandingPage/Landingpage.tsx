@@ -1,7 +1,8 @@
 import Header from "../Header/Header";
-import NewsView from "../NewsView/NewsView";
 import SideMenu from "../SideMenu/SideMenu";
+// import LandingPageGrid from "../Grid/LandingPageGrid";
 import ManualsPage from "../ManualsPage/Manuals";
+// import NewsView from "../NewsView/NewsView";
 import "./LandingPage.css";
 
 const LandingPage = () => {
@@ -10,12 +11,14 @@ const LandingPage = () => {
 			<Header />
 			<div className="landing-page-body">
 				<SideMenu />
-				<main className="landing-page-content">
+				<ManualsPage />
+				{/* <LandingPageGrid /> */}
+				{/* <main className="landing-page-content">
 					<NewsView />
 				</main>
 				<div className="manual-page">
 					<ManualsPage />
-				</div>
+				</div> */}
 			</div>
 		</div>
 	);

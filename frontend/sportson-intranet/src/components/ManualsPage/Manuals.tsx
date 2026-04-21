@@ -43,14 +43,26 @@ function ManualsPage() {
 		<>
 			<div className="manuals-page">
 				{" "}
-				<h1>Manuals</h1>
-				<ul>
+				<h1 className="manuals-title">Manuals</h1>
+				<div className="search-input-wrapper">
+					<input
+						id="manual-input"
+						className="manual-search-input"
+						placeholder="search for manuals"
+						type="text"
+					/>
+				</div>
+				<ol className="manuals-list" type="A">
 					{manuals.map((manual) => (
-						<li key={manual.id} onClick={() => getManual(manual)}>
+						<li
+							className="manual-li"
+							key={manual.id}
+							onClick={() => getManual(manual)}
+						>
 							{manual.brand}
 						</li>
 					))}
-				</ul>
+				</ol>
 			</div>
 		</>
 	);
