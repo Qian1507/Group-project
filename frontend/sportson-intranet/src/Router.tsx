@@ -21,7 +21,7 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
               <Navigate to="/" replace />
             ) : (
               <LoginPage
-                sendLoginStatus={(data: any) => {
+                sendLoginStatus={(data: { user?: boolean }) => {
                   if (data.user) setIsLoggedIn(true);
                 }}
               />
