@@ -1,6 +1,7 @@
 import "./SideMenu.css";
 import { useState } from "react";
 import { NavLink } from "react-router";
+import { ArrowLeft, Menu } from "react-feather";
 
 const SideMenu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(true);
@@ -10,12 +11,17 @@ const SideMenu = () => {
   };
 
   const sideMenuClasses = isMenuOpen ? "side-menu open" : "side-menu closed";
-  const toggleButtonText = isMenuOpen ? "Stäng meny" : "Öppna meny";
+  const toggleButtonText = isMenuOpen ? "STÄNG MENY" : "";
 
   return (
     <aside className={sideMenuClasses}>
       <button className="menu-toggle-button" onClick={handleToggleMenu}>
-        {toggleButtonText}
+        <span>{toggleButtonText}</span>
+        {isMenuOpen ? (
+          <ArrowLeft className="menu-toggle-icon-open" />
+        ) : (
+          <Menu className="menu-toggle-icon-close" />
+        )}
       </button>
       {isMenuOpen && (
         <>
