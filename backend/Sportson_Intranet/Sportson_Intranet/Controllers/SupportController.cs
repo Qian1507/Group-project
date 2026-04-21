@@ -8,7 +8,7 @@ namespace Sportson_Intranet.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
+[Authorize(Roles = "employee")]
 public class SupportController : ControllerBase
 {
     private readonly IHttpClientFactory _httpClientFactory;
