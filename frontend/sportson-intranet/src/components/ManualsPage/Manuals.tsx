@@ -44,15 +44,13 @@ function ManualsPage() {
 			<div className="manuals-page">
 				{" "}
 				<h1 className="manuals-title">Manuals</h1>
-				<div className="search-input-wrapper">
-					<input
-						id="manual-input"
-						className="manual-search-input"
-						placeholder="search for manuals"
-						type="text"
-					/>
-				</div>
-				<ol className="manuals-list" type="A">
+				<input
+					id="manual-input"
+					className="manual-search-input"
+					placeholder="search for manuals"
+					type="text"
+				/>
+				<ol className="manuals-list">
 					{manuals.map((manual) => (
 						<li
 							className="manual-li"

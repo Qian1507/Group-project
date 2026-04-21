@@ -7,13 +7,7 @@
 	text-align: center;
 }
 
-.search-input-wrapper {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-}
-
-.search-manuals-input {
+.manual-search-input {
 	height: 30px;
 	width: 60%;
 	margin-left: 7%;
@@ -23,8 +17,13 @@
 	padding: 0 0 0 10px;
 }
 
+.manual-search-input:focus {
+	outline: none;
+	box-shadow: none;
+}
+
 .manuals-list {
-	list-style-type: upper-alpha;
+	list-style-type: decimal;
 	text-align: center;
 	padding: 2rem 0 0 7rem;
 }
