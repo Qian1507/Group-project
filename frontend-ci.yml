@@ -40,14 +40,17 @@ steps:
   workingDirectory: '$(workingDirectory)'
 
 - script: |
-    echo "Build.SourcesDirectory=$(Build.SourcesDirectory)"
     echo "Current directory:"
     pwd
-    echo "Files in working directory:"
-    ls -la
-    echo "Files in dist:"
-    ls -la dist || true
-    echo "Recursive dist listing:"
-    find dist -maxdepth 3 -type f || true
+    echo "Files in wwwroot:"
+    ls -la ../../backend/Sportson_Intranet/Sportson_Intranet/wwwroot || true
+    echo "Recursive wwwroot listing:"
+    find ../../backend/Sportson_Intranet/Sportson_Intranet/wwwroot -maxdepth 3 -type f || true
   workingDirectory: '$(workingDirectory)'
   displayName: 'Inspect build output'
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish frontend artifact'
+  inputs:
+    targetPath: 'backend/Sportson_Intranet/Sportson_Intranet/wwwroot'
+    artifact: 'frontend-app'
