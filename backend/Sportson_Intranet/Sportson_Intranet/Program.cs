@@ -5,6 +5,9 @@ using MongoDB.Driver;
 using Sportson_Intranet.Models;
 using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Sportson_Intranet
 {
@@ -16,12 +19,44 @@ namespace Sportson_Intranet
 
             // Services
             builder.Services.AddControllers();
-
+            builder.Services.AddHttpClient();
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<IJwtService, JwtService>();
             builder.Services.AddScoped<IManualService, ManualService>();
             builder.Services.AddScoped<INewsService, NewsService>();
-            builder.Services.AddScoped<IManualService,ManualService>();
+            builder.Services.AddScoped<IManualService, ManualService>();
+
+            builder.Services
+            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(
+                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+                };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        if (context.Request.Cookies.TryGetValue("auth_token", out var token))
+                        {
+                            context.Token = token;
+                        }
+
+                        return Task.CompletedTask;
+                    }
+                };
+            });
+
+            builder.Services.AddAuthorization();
 
             // CORS
             builder.Services.AddCors(options =>
@@ -37,11 +72,12 @@ namespace Sportson_Intranet
 
             var app = builder.Build();
 
-            app.UseRouting(); 
+            app.UseRouting();
 
-            app.UseCors("AllowFrontend"); 
-
-            app.MapControllers(); 
+            app.UseCors("AllowFrontend");
+            app.UseAuthentication();
+            app.UseAuthorization();
+            app.MapControllers();
 
             app.UseDefaultFiles();
             app.UseStaticFiles();
