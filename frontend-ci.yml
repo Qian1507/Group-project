@@ -1,0 +1,53 @@
+trigger:
+  branches:
+    include:
+      - Dev
+  paths:
+    include:
+      - frontend/**
+      - frontend-ci.yml
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '20.x'
+  workingDirectory: 'frontend/sportson-intranet'
+
+steps:
+- checkout: self
+  clean: true
+
+- task: UseNode@1
+  displayName: 'Install Node.js'
+  inputs:
+    version: '$(nodeVersion)'
+
+- script: node --version
+  displayName: 'Check Node.js version'
+
+- script: npm ci
+  displayName: 'Install frontend dependencies'
+  workingDirectory: '$(workingDirectory)'
+
+- script: npm run lint
+  displayName: 'Lint frontend'
+  workingDirectory: '$(workingDirectory)'
+
+- script: npm run build
+  displayName: 'Build frontend'
+  workingDirectory: '$(workingDirectory)'
+
+- script: |
+    if [ ! -f dist/index.html ]; then
+      echo "Build failed to generate index.html"
+      exit 1
+    fi
+  workingDirectory: '$(workingDirectory)'
+  displayName: 'Verify build output'
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish frontend artifact'
+  inputs:
+    targetPath: '$(workingDirectory)/dist'
+    artifact: 'frontend-app'
