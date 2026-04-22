@@ -3,6 +3,7 @@ import NewsCard from "../NewsCard/NewsCard";
 import "./NewsView.css";
 import NewsDetailView from "../NewsDetailView/NewsDetailView";
 import type { NewsItem, PagedNewsResponse } from "../News/newsTypes";
+import NewsFilter from "../NewsFilter/NewsFilter";
 
 const NewsView = () => {
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
@@ -12,19 +13,60 @@ const NewsView = () => {
   const [selectedNewsIndex, setSelectedNewsIndex] = useState<number | null>(
     null,
   );
+  const [selectedDepartment, setSelectedDepartment] = useState("");
+  const [departments, setDepartments] = useState<string[]>([]);
 
-  const getNews = async (pageNumber: number) => {
-    const res = await fetch(`/api/news?page=${pageNumber}&pageSize=5`);
-    const data: PagedNewsResponse = await res.json();
-
-    setNewsItems(data.items);
-    setHasNextPage(data.hasNextPage);
-    setHasPreviousPage(data.hasPreviousPage);
-  };
+  console.log("departments state:", departments);
 
   useEffect(() => {
-    getNews(page);
-  }, [page]);
+    const getDepartments = async () => {
+      try {
+        const res = await fetch("/api/news/departments");
+
+        if (!res.ok) {
+          throw new Error(`Failed to fetch departments: ${res.status}`);
+        }
+
+        const data: string[] = await res.json();
+
+        console.log("departments from backend:", data);
+
+        setDepartments(data);
+      } catch (error) {
+        console.log("Error fetching departments", error);
+        setDepartments([]);
+      }
+    };
+    getDepartments();
+  }, []);
+
+  useEffect(() => {
+    const getNews = async () => {
+      try {
+        const query = selectedDepartment
+          ? `/api/news?page=${page}&pageSize=5&department=${encodeURIComponent(selectedDepartment)}`
+          : `/api/news?page=${page}&pageSize=5`;
+
+        const res = await fetch(query);
+
+        if (!res.ok) {
+          throw new Error(`Failed to fetch news: ${res.status}`);
+        }
+
+        const data: PagedNewsResponse = await res.json();
+
+        setNewsItems(data.items);
+        setHasNextPage(data.hasNextPage);
+        setHasPreviousPage(data.hasPreviousPage);
+      } catch (error) {
+        console.log("Error fetching news", error);
+        setNewsItems([]);
+        setHasNextPage(false);
+        setHasPreviousPage(false);
+      }
+    };
+    getNews();
+  }, [page, selectedDepartment]);
 
   const toggleRead = (id: string) => {
     setNewsItems((currentNewsItem) =>
@@ -86,18 +128,32 @@ const NewsView = () => {
     <>
       <div className="news-view-container">
         <h3 className="news-title">Nyhetsflöde</h3>
-
-        <ul className="news-list">
-          {newsItems.map((newsItem, index) => (
-            <li key={newsItem.id} className="news-list-item">
-              <NewsCard
-                news={newsItem}
-                onToggleRead={toggleRead}
-                openNewsDetailView={() => openSelectedNews(index)}
-              />
-            </li>
-          ))}
-        </ul>
+        <NewsFilter
+          selectedDepartment={selectedDepartment}
+          departments={departments}
+          onSelectedDepartment={(department) => {
+            setSelectedDepartment(department);
+            setPage(1);
+            setSelectedNewsIndex(null);
+          }}
+        />
+        {newsItems.length === 0 ? (
+          <p className="empty-filter-message">
+            Inga nyheter hittades för valt filter
+          </p>
+        ) : (
+          <ul className="news-list">
+            {newsItems.map((newsItem, index) => (
+              <li key={newsItem.id} className="news-list-item">
+                <NewsCard
+                  news={newsItem}
+                  onToggleRead={toggleRead}
+                  openNewsDetailView={() => openSelectedNews(index)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="pagination-button-container">
           <button
             className="pagination-button"

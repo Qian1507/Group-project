@@ -6,6 +6,10 @@
   color: rgb(255, 254, 247);
 }
 
+.empty-filter-message {
+  color: white;
+}
+
 .news-list {
   padding: 0;
 }

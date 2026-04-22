@@ -1,9 +1,11 @@
 import Header from "../Header/Header";
+import NewsView from "../NewsView/NewsView";
 import SideMenu from "../SideMenu/SideMenu";
 import LandingPageGrid from "../Grid/LandingPageGrid";
 //import ManualsPage from "../ManualsPage/Manuals";
 // import NewsView from "../NewsView/NewsView";
 import "./LandingPage.css";
+import { Outlet } from "react-router";
 
 const LandingPage = () => {
 	return (
