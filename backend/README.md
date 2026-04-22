@@ -438,6 +438,17 @@ High-level structure of the backend project:
   - Unit and integration tests for backend components.
 
 Adjust folder names/descriptions to match your actual solution if they differ.
+---
+
+## 13. Cloud Hosting & Database Decision
+
+### Azure App Service
+
+Azure App Service is used in this project to host and run the backend API in the cloud. It allows the team to deploy the ASP.NET Web API without managing servers manually. App Service provides built-in capabilities such as managed hosting, automatic scaling, secure HTTPS endpoints, logging, and seamless integration with Azure DevOps CI/CD pipelines. This enables faster deployments and reliable application performance.
+
+### MongoDB Atlas
+
+MongoDB Atlas was chosen as the database solution because it is a fully managed cloud database service that is easy to configure and scale. It offers a free tier, making it cost-effective for development and testing environments. Atlas supports automatic scaling, backups, and high availability across regions. It integrates easily with the backend using a connection string and works well with cloud platforms like Azure. This makes it a flexible and scalable choice for storing application data.
 
 
 
