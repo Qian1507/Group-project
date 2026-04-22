@@ -26,7 +26,7 @@ steps:
 - script: node --version
   displayName: 'Check Node.js version'
 
-- script: npm ci
+- script: npm install
   displayName: 'Install frontend dependencies'
   workingDirectory: '$(workingDirectory)'
 
