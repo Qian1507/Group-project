@@ -17,7 +17,7 @@ namespace Sportson_Intranet.Services
             _news = db.GetCollection<NewsItem>("news");
         }
 
-        public async Task<PagedResult<NewsItem>> GetNewsAsync(int page, int pageSize)
+        public async Task<PagedResult<NewsItem>> GetNewsAsync(int page, int pageSize, string? department)
             {
 
             if (page < 1) page = 1;
@@ -27,6 +27,11 @@ namespace Sportson_Intranet.Services
             if (pageSize > 50) pageSize = 50;
 
             var filter = Builders<NewsItem>.Filter.Empty;
+
+            if (!string.IsNullOrWhiteSpace(department))
+            {
+                filter = Builders<NewsItem>.Filter.Eq(n => n.Department, department);
+            }
 
             var totalCount = await _news.CountDocumentsAsync(filter);
 
@@ -50,6 +55,15 @@ namespace Sportson_Intranet.Services
                 HasPreviousPage = page > 1
             };
             }
+
+        public async Task<List<string>> GetDepartmentsAsync()
+        {
+            var departments = await _news
+                .Distinct<string>("department", FilterDefinition<NewsItem>.Empty)
+                .ToListAsync();
+
+            return departments;
+        }
 
     }
 }
