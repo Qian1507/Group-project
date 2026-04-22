@@ -1,10 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Sportson_Intranet.Models;
-using System.Net.Http.Headers;
+using Sportson_Intranet.Services;
+using Sportson_Intranet.Services.Interfaces;
 using System.Security.Claims;
-using System.Text;
-using static System.Net.WebRequestMethods;
 
 namespace Sportson_Intranet.Controllers;
 
@@ -13,16 +12,11 @@ namespace Sportson_Intranet.Controllers;
 [Authorize(Roles = "employee")]
 public class SupportController : ControllerBase
 {
-    private readonly IHttpClientFactory _httpClientFactory;
-    private readonly IConfiguration _configuration;
+    private readonly IJiraService _jiraService;
 
-    public SupportController(
-        IHttpClientFactory httpClientFactory,
-        IConfiguration configuration,
-        ILogger<SupportController> logger)
+    public SupportController(IJiraService jiraService)
     {
-        _httpClientFactory = httpClientFactory;
-        _configuration = configuration;
+        _jiraService = jiraService;
     }
 
     [HttpGet("issues")]
@@ -35,41 +29,19 @@ public class SupportController : ControllerBase
             return Unauthorized("No user id claim found.");
         }
 
-        var baseUrl = _configuration["Jira:BaseUrl"];
-        var email = _configuration["Jira:Email"];
-        var apiToken = _configuration["Jira:ApiToken"];
-
-        if (string.IsNullOrWhiteSpace(baseUrl) ||
-            string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(apiToken))
+        try
         {
-            return StatusCode(500, "Missing Jira configuration.");
+            var content = await _jiraService.GetIssuesAsync(externalId);
+            return Content(content, "application/json");
         }
-
-        var client = _httpClientFactory.CreateClient();
-        client.BaseAddress = new Uri(baseUrl);
-
-        var authBytes = Encoding.ASCII.GetBytes($"{email}:{apiToken}");
-        client.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authBytes));
-
-        client.DefaultRequestHeaders.Accept.Clear();
-        client.DefaultRequestHeaders.Accept.Add(
-            new MediaTypeWithQualityHeaderValue("application/json"));
-
-        var jql = $"cf[10071] = \"{externalId}\"";
-        var fields = "key,summary,status,customfield_10042";
-        var url = $"/rest/api/3/search/jql?jql={Uri.EscapeDataString(jql)}&fields={Uri.EscapeDataString(fields)}";
-
-        var response = await client.GetAsync(url);
-        var content = await response.Content.ReadAsStringAsync();
-
-        if (!response.IsSuccessStatusCode)
+        catch (JiraServiceException ex)
         {
-            return StatusCode((int)response.StatusCode, content);
+            return StatusCode(ex.StatusCode, ex.Message);
         }
-
-        return Content(content, "application/json");
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPost("issues")]
@@ -82,72 +54,18 @@ public class SupportController : ControllerBase
             return Unauthorized("No user id claim found.");
         }
 
-        var baseUrl = _configuration["Jira:BaseUrl"];
-        var email = _configuration["Jira:Email"];
-        var apiToken = _configuration["Jira:ApiToken"];
-
-        if (string.IsNullOrWhiteSpace(baseUrl) ||
-            string.IsNullOrWhiteSpace(email) ||
-            string.IsNullOrWhiteSpace(apiToken))
+        try
         {
-            return StatusCode(500, "Missing Jira configuration.");
+            await _jiraService.CreateIssueAsync(externalId, req.Title, req.Description);
+            return Ok(new { success = true });
         }
-
-        var client = _httpClientFactory.CreateClient();
-        client.BaseAddress = new Uri(baseUrl);
-
-        var authBytes = Encoding.ASCII.GetBytes($"{email}:{apiToken}");
-        client.DefaultRequestHeaders.Authorization =
-            new AuthenticationHeaderValue("Basic", Convert.ToBase64String(authBytes));
-
-        client.DefaultRequestHeaders.Accept.Clear();
-        client.DefaultRequestHeaders.Accept.Add(
-            new MediaTypeWithQualityHeaderValue("application/json"));
-
-        //
-        var url = _configuration["Jira:PostUrl"];
-
-        var body = new
+        catch (JiraServiceException ex)
         {
-            fields = new
-            {
-                project = new { key = "KAN" },
-                summary = req.Title,//title
-                issuetype = new { name = "Task" },
-                description = new
-                {
-                    type = "doc",
-                    version = 1,
-                    content = new object[]
-                    {
-                        new
-                        {
-                            type = "paragraph",
-                            content = new object[]
-                            {
-                                new
-                                {
-                                    type = "text",
-                                    text = req.Description
-                                }
-                            }
-                        }
-                    }
-                },
-                customfield_10071 = externalId, //user id
-                customfield_10001 = "e803c58d-a80c-4174-a915-076896d3f59f" //department
-            }
-        };
-
-        var response = await client.PostAsJsonAsync(url,  body);
-        var content = await response.Content.ReadAsStringAsync();
-
-        if (!response.IsSuccessStatusCode)
-        {
-            return StatusCode((int)response.StatusCode, content);
+            return StatusCode(ex.StatusCode, ex.Message);
         }
-        //
-
-        return Ok(new { success = true });
+        catch (InvalidOperationException ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
     }
 }

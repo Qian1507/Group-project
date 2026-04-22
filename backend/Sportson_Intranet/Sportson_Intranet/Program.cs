@@ -25,6 +25,7 @@ namespace Sportson_Intranet
             builder.Services.AddScoped<IManualService, ManualService>();
             builder.Services.AddScoped<INewsService, NewsService>();
             builder.Services.AddScoped<IManualService, ManualService>();
+            builder.Services.AddScoped<IJiraService, JiraService>();
 
             builder.Services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
