@@ -9,13 +9,34 @@ type Manual = {
 };
 
 function ManualsPage() {
+	const [allManuals, setAllManuals] = useState<Manual[]>([]);
 	const [manuals, setManuals] = useState<Manual[]>([]);
+	const [search, setSearch] = useState("");
 
 	useEffect(() => {
 		fetch("/api/manuals")
 			.then((res) => res.json())
-			.then((data: Manual[]) => setManuals(data));
+			.then((data: Manual[]) => {
+				setAllManuals(data.sort((a, b) => a.brand.localeCompare(b.brand)));
+				setManuals(data.sort((a, b) => a.brand.localeCompare(b.brand)));
+			});
 	}, []);
+
+	const searchHandler = (e: any) => {
+		const query = e.target.value.toLowerCase();
+		setSearch(query);
+
+		if (!query) {
+			setManuals(allManuals);
+			return;
+		}
+
+		const filtered = allManuals.filter((manual) =>
+			manual.brand.toLowerCase().includes(query),
+		);
+
+		setManuals(filtered);
+	};
 
 	const getManual = async (manual: Manual) => {
 		const res = await fetch(`http://localhost:5033/api/manuals/${manual.url}`);
@@ -49,18 +70,22 @@ function ManualsPage() {
 					className="manual-search-input"
 					placeholder="search for manuals"
 					type="text"
+					onChange={searchHandler}
 				/>
-				<ol className="manuals-list">
+				<ul className="manuals-list">
 					{manuals.map((manual) => (
 						<li
 							className="manual-li"
 							key={manual.id}
 							onClick={() => getManual(manual)}
 						>
+							<span className="brand-first-letter">
+								{manual.brand.charAt(0).toUpperCase()}:
+							</span>
 							{manual.brand}
 						</li>
 					))}
-				</ol>
+				</ul>
 			</div>
 		</>
 	);

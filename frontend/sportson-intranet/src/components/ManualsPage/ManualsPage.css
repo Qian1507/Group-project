@@ -23,16 +23,23 @@
 }
 
 .manuals-list {
-	list-style-type: decimal;
+	list-style: none;
 	text-align: center;
 	padding: 2rem 0 0 7rem;
 }
 
 .manual-li {
-	border-bottom: 1px #ffcc01 solid;
+	display: flex;
+	flex-direction: column;
 	width: fit-content;
 	margin-bottom: 20px;
 	cursor: pointer;
+}
+
+.brand-first-letter {
+	border-bottom: 1px #ffcc01 solid;
+	justify-content: left;
+	display: flex;
 }
 
 .manual-li:hover {
