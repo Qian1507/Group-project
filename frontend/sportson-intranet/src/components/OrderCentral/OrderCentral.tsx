@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./OrderCentral.css";
+import OrderCentralNav from "../OrderCentralNav/OrderCentralNav";
 
 const OrderCentral = () => {
   const [orderNumber, setOrdereNumber] = useState("134937691");
@@ -21,6 +22,7 @@ const OrderCentral = () => {
   return (
     <div>
       <h3 className="order-central-h3">Ordercentral</h3>
+      <OrderCentralNav />
       <div className="order-central-container">
         <div className="order-central-search-container">
           <p className="order-serach-heading">Sök efter en order </p>
