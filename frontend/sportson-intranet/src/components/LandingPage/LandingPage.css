@@ -7,6 +7,7 @@
 .landing-page-body {
   display: flex;
   flex: 1;
+  margin-top: 59px;
 }
 
 .landing-page-content {

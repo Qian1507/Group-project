@@ -6,6 +6,7 @@
   transition: width 0.8s ease;
   flex-shrink: 0;
   background-color: rgb(25, 25, 25);
+  padding-top: 16px;
 }
 
 .menu-toggle-button {
@@ -13,7 +14,7 @@
   align-items: center;
   justify-content: space-evenly;
   gap: 8px;
-  margin: 10px 0 10px 0;
+  margin: 0 0 10px 0;
   border: none;
   background: none;
   color: #d1d1d1e4;
@@ -36,7 +37,7 @@
 }
 
 .side-menu.open .menu-toggle-button span {
-  max-width: 160px;
+  max-width: 100px;
   opacity: 1;
 }
 
