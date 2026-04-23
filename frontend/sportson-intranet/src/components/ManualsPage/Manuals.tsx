@@ -78,11 +78,12 @@ function ManualsPage() {
 		<>
 			<div className="manuals-page">
 				{" "}
-				<h1 className="manuals-title">Manuals</h1>
+				<h1 className="manuals-title">Handböcker</h1>
 				<input
 					id="manual-input"
 					className="manual-search-input"
 					placeholder="search for manuals"
+					maxLength={10}
 					type="text"
 					onChange={searchHandler}
 				/>
