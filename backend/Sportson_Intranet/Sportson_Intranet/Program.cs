@@ -8,6 +8,7 @@ using Sportson_Intranet.Services.Interfaces;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Sportson_Intranet.Extensions;
 
 namespace Sportson_Intranet
 {
@@ -26,37 +27,7 @@ namespace Sportson_Intranet
             builder.Services.AddScoped<INewsService, NewsService>();
             builder.Services.AddScoped<IManualService, ManualService>();
             builder.Services.AddScoped<IJiraService, JiraService>();
-
-            builder.Services
-            .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
-            {
-                options.TokenValidationParameters = new TokenValidationParameters
-                {
-                    ValidateIssuer = true,
-                    ValidateAudience = true,
-                    ValidateLifetime = true,
-                    ValidateIssuerSigningKey = true,
-                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
-                    ValidAudience = builder.Configuration["Jwt:Audience"],
-                    IssuerSigningKey = new SymmetricSecurityKey(
-                        Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
-                };
-
-                options.Events = new JwtBearerEvents
-                {
-                    OnMessageReceived = context =>
-                    {
-                        if (context.Request.Cookies.TryGetValue("auth_token", out var token))
-                        {
-                            context.Token = token;
-                        }
-
-                        return Task.CompletedTask;
-                    }
-                };
-            });
-
+            builder.Services.AddJwtAuthentication(builder.Configuration);
             builder.Services.AddAuthorization();
 
             // CORS
