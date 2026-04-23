@@ -38,6 +38,20 @@ function ManualsPage() {
 		setManuals(filtered);
 	};
 
+	const groupedManuals = manuals.reduce(
+		(groups, manual) => {
+			const letter = manual.brand.charAt(0).toUpperCase();
+
+			if (!groups[letter]) {
+				groups[letter] = [];
+			}
+
+			groups[letter].push(manual);
+			return groups;
+		},
+		{} as Record<string, Manual[]>,
+	);
+
 	const getManual = async (manual: Manual) => {
 		const res = await fetch(`http://localhost:5033/api/manuals/${manual.url}`);
 
@@ -73,16 +87,20 @@ function ManualsPage() {
 					onChange={searchHandler}
 				/>
 				<ul className="manuals-list">
-					{manuals.map((manual) => (
-						<li
-							className="manual-li"
-							key={manual.id}
-							onClick={() => getManual(manual)}
-						>
-							<span className="brand-first-letter">
-								{manual.brand.charAt(0).toUpperCase()}:
-							</span>
-							{manual.brand}
+					{Object.entries(groupedManuals).map(([letter, manuals]) => (
+						<li key={letter} className="manual-group">
+							<div className="brand-first-letter">{letter}:</div>
+							<ul className="manuals-render-list">
+								{manuals.map((manual) => (
+									<li
+										key={manual.id}
+										className="manual-li"
+										onClick={() => getManual(manual)}
+									>
+										{manual.brand}
+									</li>
+								))}
+							</ul>
 						</li>
 					))}
 				</ul>
