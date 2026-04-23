@@ -1,7 +1,6 @@
-﻿namespace Sportson_Intranet.Models;
-
-public class CreateIssueRequest
+﻿public class CreateIssueRequest
 {
-    public string Title { get; set; } = "";
-    public string Description { get; set; } = "";
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string Department { get; set; } = string.Empty;
 }

@@ -1,5 +1,4 @@
 ﻿using global::Sportson_Intranet.Services.Interfaces;
-using Sportson_Intranet.Models;
 using System.Net.Http.Headers;
 using System.Text;
 
@@ -42,12 +41,14 @@ public class JiraService : IJiraService
         return content;
     }
 
-    public async Task CreateIssueAsync(string externalId, string title, string description)
+    public async Task CreateIssueAsync(string externalId, string title, string description, string department)
     {
         if (string.IsNullOrWhiteSpace(externalId))
         {
             throw new ArgumentException("External id is required.", nameof(externalId));
         }
+
+        var departmentId = MapDepartmentToJiraValue(department);
 
         var client = CreateConfiguredClient();
 
@@ -85,7 +86,7 @@ public class JiraService : IJiraService
                     }
                 },
                 customfield_10071 = externalId,
-                customfield_10001 = "e803c58d-a80c-4174-a915-076896d3f59f"
+                customfield_10001 = departmentId
             }
         };
 
@@ -96,6 +97,15 @@ public class JiraService : IJiraService
         {
             throw new JiraServiceException((int)response.StatusCode, content);
         }
+    }
+
+    private string MapDepartmentToJiraValue(string department)
+    {
+        return department switch
+        {
+            "IT" => "e803c58d-a80c-4174-a915-076896d3f59f",
+            _ => throw new ArgumentException("Invalid department.", nameof(department))
+        };
     }
 
     private HttpClient CreateConfiguredClient()

@@ -56,7 +56,12 @@ public class SupportController : ControllerBase
 
         try
         {
-            await _jiraService.CreateIssueAsync(externalId, req.Title, req.Description);
+            await _jiraService.CreateIssueAsync(
+                externalId,
+                req.Title,
+                req.Description,
+                req.Department);
+
             return Ok(new { success = true });
         }
         catch (JiraServiceException ex)
@@ -66,6 +71,10 @@ public class SupportController : ControllerBase
         catch (InvalidOperationException ex)
         {
             return StatusCode(500, ex.Message);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(ex.Message);
         }
     }
 }
