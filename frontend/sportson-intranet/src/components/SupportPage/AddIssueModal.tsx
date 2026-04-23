@@ -119,6 +119,8 @@ const AddIssueModal = ({
             onChange={handleChange}
           >
             <option value="IT">IT</option>
+            <option value="Inköp">Inköp</option>
+            <option value="Marknad">Marknad</option>
           </select>
         </label>
 

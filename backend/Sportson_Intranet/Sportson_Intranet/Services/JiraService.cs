@@ -104,6 +104,8 @@ public class JiraService : IJiraService
         return department switch
         {
             "IT" => "e803c58d-a80c-4174-a915-076896d3f59f",
+            "Inköp" => "728c7740-fa66-4e9e-a121-3520492e3070",
+            "Marknad" => "12db9282-9ca0-447f-8d4d-8da0e9546df5",
             _ => throw new ArgumentException("Invalid department.", nameof(department))
         };
     }
