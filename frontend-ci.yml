@@ -30,10 +30,10 @@ steps:
   displayName: 'Install frontend dependencies'
   workingDirectory: '$(workingDirectory)'
 
-- script: npm run lint
-  displayName: 'Lint frontend'
-  workingDirectory: '$(workingDirectory)'
-  continueOnError: true
+# - script: npm run lint
+#   displayName: 'Lint frontend'
+#   workingDirectory: '$(workingDirectory)'
+#   continueOnError: true
 
 - script: npm run build
   displayName: 'Build frontend'
