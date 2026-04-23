@@ -1,37 +1,41 @@
 import { useEffect, useState } from "react";
 import "./SupportPage.css";
 import type { SupportResponse, SupportIssue } from "./types";
-import { getTextFromJiraDescription } from "./jira";
-import IssueModal from "./IssueModal";
+import SupportIssueModal from "./SupportIssueModal";
+import AddIssueModal from "./AddIssueModal";
+import { PlusCircle } from "react-feather";
 
 const SupportPage = () => {
   const [data, setData] = useState<SupportResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedIssue, setSelectedIssue] = useState<SupportIssue | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  const fetchSupportData = async () => {
+    try {
+      setError("");
+
+      const response = await fetch("/api/support/issues");
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch support data");
+      }
+
+      const result: SupportResponse = await response.json();
+      setData(result);
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("Something went wrong");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchSupportData = async () => {
-      try {
-        const response = await fetch("/api/support/issues");
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch support data");
-        }
-
-        const result: SupportResponse = await response.json();
-        setData(result);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Something went wrong");
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchSupportData();
   }, []);
 
@@ -53,6 +57,16 @@ const SupportPage = () => {
             <th>Ärendnummer</th>
             <th>Ärende</th>
             <th>Status</th>
+            <th className="supoort-page-add-issue-btn">
+              <button
+                type="button"
+                className="support-page-add-button"
+                onClick={() => setIsAddModalOpen(true)}
+                title="Skapa ärende"
+              >
+                <PlusCircle size={25} />
+              </button>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -69,42 +83,22 @@ const SupportPage = () => {
               >
                 {issue.fields.status.name}
               </td>
+              <td></td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <IssueModal
-        isOpen={selectedIssue !== null}
+      <SupportIssueModal
+        issue={selectedIssue}
         onClose={() => setSelectedIssue(null)}
-      >
-        {selectedIssue && (
-          <>
-            <h2>{selectedIssue.fields.summary}</h2>
-            <p>
-              <strong>Beskrivning:</strong>
-            </p>
+      />
 
-            <p>
-              {getTextFromJiraDescription(selectedIssue.fields.description)}
-            </p>
-
-            <div className="issue-modal-footer">
-              <span>
-                <strong>Ärendenummer:</strong> {selectedIssue.key}
-              </span>
-              <span>
-                <strong>Status:</strong>
-              </span>
-              <span
-                className={`status-cell status-${selectedIssue.fields.status.name.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {selectedIssue.fields.status.name}
-              </span>
-            </div>
-          </>
-        )}
-      </IssueModal>
+      <AddIssueModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onIssueCreated={fetchSupportData}
+      />
     </div>
   );
 };

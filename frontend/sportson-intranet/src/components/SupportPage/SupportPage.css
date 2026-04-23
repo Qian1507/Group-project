@@ -22,7 +22,7 @@
 }
 
 .support-page-table td {
-  background-color: #191919;
+  background-color: #242424;
   color: #ffffff;
 }
 
@@ -123,4 +123,41 @@
 
 .issue-modal-footer .status-done {
   color: green;
+}
+
+.supoort-page-add-issue-btn {
+  width: 25px;
+}
+
+.supoort-page-add-issue-btn:hover {
+  background-color: white;
+  color: #d4a800;
+}
+
+.add-issue-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.add-issue-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.add-issue-form input,
+.add-issue-form select {
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid #666;
+  background: #111;
+  color: white;
+}
+
+.add-issue-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
