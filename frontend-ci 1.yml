@@ -1,0 +1,56 @@
+trigger:
+  branches:
+    include:
+      - Dev
+  paths:
+    include:
+      - frontend/**
+      - frontend-ci.yml
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  nodeVersion: '20.x'
+  workingDirectory: 'frontend/sportson-intranet'
+
+steps:
+- checkout: self
+  clean: true
+
+- task: UseNode@1
+  displayName: 'Install Node.js'
+  inputs:
+    version: '$(nodeVersion)'
+
+- script: node --version
+  displayName: 'Check Node.js version'
+
+- script: npm install
+  displayName: 'Install frontend dependencies'
+  workingDirectory: '$(workingDirectory)'
+
+- script: npm run lint
+  displayName: 'Lint frontend'
+  workingDirectory: '$(workingDirectory)'
+  continueOnError: true
+
+- script: npm run build
+  displayName: 'Build frontend'
+  workingDirectory: '$(workingDirectory)'
+
+- script: |
+    echo "Current directory:"
+    pwd
+    echo "Files in wwwroot:"
+    ls -la ../../backend/Sportson_Intranet/Sportson_Intranet/wwwroot || true
+    echo "Recursive wwwroot listing:"
+    find ../../backend/Sportson_Intranet/Sportson_Intranet/wwwroot -maxdepth 3 -type f || true
+  workingDirectory: '$(workingDirectory)'
+  displayName: 'Inspect build output'
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish frontend artifact'
+  inputs:
+    targetPath: 'backend/Sportson_Intranet/Sportson_Intranet/wwwroot'
+    artifact: 'frontend-app'
