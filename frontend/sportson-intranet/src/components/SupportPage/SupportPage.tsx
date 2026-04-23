@@ -56,6 +56,7 @@ const SupportPage = () => {
           <tr>
             <th>Ärendnummer</th>
             <th>Ärende</th>
+            <th>Avdelning</th>
             <th>Status</th>
             <th className="supoort-page-add-issue-btn">
               <button
@@ -78,6 +79,7 @@ const SupportPage = () => {
             >
               <td>{issue.key}</td>
               <td>{issue.fields.summary}</td>
+              <td>{issue.fields.customfield_10001?.name ?? "-"}</td>
               <td
                 className={`status-cell status-${issue.fields.status.name.toLowerCase().replace(/\s+/g, "-")}`}
               >

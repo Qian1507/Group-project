@@ -13,6 +13,7 @@ const SupportIssueModal = ({ issue, onClose }: SupportIssueModalProps) => {
       {issue && (
         <>
           <h2>{issue.fields.summary}</h2>
+
           <p>
             <strong>Beskrivning:</strong>
           </p>
@@ -24,13 +25,19 @@ const SupportIssueModal = ({ issue, onClose }: SupportIssueModalProps) => {
               <strong>Ärendenummer:</strong> {issue.key}
             </span>
             <span>
-              <strong>Status:</strong>
+              <strong>Avdelning:</strong>{" "}
+              {issue.fields.customfield_10001?.name ?? "-"}
             </span>
-            <span
-              className={`status-cell status-${issue.fields.status.name.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              {issue.fields.status.name}
-            </span>
+            <p>
+              <span>
+                <strong>Status:</strong>
+              </span>
+              <span
+                className={`status-cell status-${issue.fields.status.name.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                {issue.fields.status.name}
+              </span>
+            </p>
           </div>
         </>
       )}

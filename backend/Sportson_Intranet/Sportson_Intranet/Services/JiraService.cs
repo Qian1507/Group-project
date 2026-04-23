@@ -27,7 +27,7 @@ public class JiraService : IJiraService
         var client = CreateConfiguredClient();
 
         var jql = $"cf[10071] = \"{externalId}\"";
-        var fields = "key,summary,status,customfield_10042,description";
+        var fields = "key,summary,status,customfield_10042,description,customfield_10001";
         var url = $"/rest/api/3/search/jql?jql={Uri.EscapeDataString(jql)}&fields={Uri.EscapeDataString(fields)}";
 
         var response = await client.GetAsync(url);
