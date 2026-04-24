@@ -47,6 +47,9 @@ const SideMenu = () => {
               <li>
                 <NavLink to="contacts">KONTAKTER</NavLink>
               </li>
+              <li>
+                <NavLink to="support">SUPPORT</NavLink>
+              </li>
             </ul>
           </nav>
         </>
