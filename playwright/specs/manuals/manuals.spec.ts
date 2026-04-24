@@ -65,4 +65,58 @@ test.describe('Manuals', () => {
         const aGroupItems = await manualsPage.group('A').locator('.manual-li').allTextContents();
         expect(aGroupItems).toEqual(['Apple', 'Atala']);
     });
+
+    test('MANUALS-03: should filter brands by search query (case-insensitive) @regression @manuals', async ({ page }) => {
+        const manualsPage = await stubbedLogin(page, async (route, request) => {
+            const url = new URL(request.url());
+            if (url.pathname === '/api/manuals') {
+                await route.fulfill({
+                    json: [
+                        makeManual({ id: '1', brand: 'Trek', url: 'trek.pdf' }),
+                        makeManual({ id: '2', brand: 'Atala', url: 'atala.pdf' }),
+                        makeManual({ id: '3', brand: 'Giant', url: 'giant.pdf' }),
+                    ],
+                });
+                return;
+            }
+            await route.fulfill({ status: 404 });
+        });
+
+        await expect(manualsPage.items).toHaveCount(3);
+
+        await manualsPage.search('TRE');
+        await expect(manualsPage.items).toHaveCount(1);
+        await expect(manualsPage.itemByBrand('Trek')).toBeVisible();
+
+        await manualsPage.search('xyz');
+        await expect(manualsPage.items).toHaveCount(0);
+    });
+
+    test('MANUALS-04: should restore the full list when the search is cleared @regression @manuals', async ({ page }) => {
+        const manualsPage = await stubbedLogin(page, async (route, request) => {
+            const url = new URL(request.url());
+            if (url.pathname === '/api/manuals') {
+                await route.fulfill({
+                    json: [
+                        makeManual({ id: '1', brand: 'Trek', url: 'trek.pdf' }),
+                        makeManual({ id: '2', brand: 'Atala', url: 'atala.pdf' }),
+                        makeManual({ id: '3', brand: 'Giant', url: 'giant.pdf' }),
+                    ],
+                });
+                return;
+            }
+            await route.fulfill({ status: 404 });
+        });
+
+        await expect(manualsPage.items).toHaveCount(3);
+
+        await manualsPage.search('trek');
+        await expect(manualsPage.items).toHaveCount(1);
+        await expect(manualsPage.itemByBrand('Atala')).not.toBeVisible();
+
+        await manualsPage.clearSearch();
+        await expect(manualsPage.items).toHaveCount(3);
+        await expect(manualsPage.itemByBrand('Atala')).toBeVisible();
+        await expect(manualsPage.itemByBrand('Giant')).toBeVisible();
+    });
 });
