@@ -51,7 +51,7 @@ function ManualsPage() {
   );
 
   const getManual = async (manual: Manual) => {
-    const res = await fetch(`http://localhost:5033/api/manuals/${manual.url}`);
+    const res = await fetch(`/api/manuals/${manual.url}`);
 
     if (!res.ok) {
       const text = await res.text();

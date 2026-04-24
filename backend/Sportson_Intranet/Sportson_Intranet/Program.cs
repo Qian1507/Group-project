@@ -31,22 +31,22 @@ namespace Sportson_Intranet
             builder.Services.AddAuthorization();
 
             // CORS
-            builder.Services.AddCors(options =>
-            {
-                options.AddPolicy("AllowFrontend", policy =>
-                {
-                    policy
-                        .WithOrigins("http://localhost:5173")
-                        .AllowAnyHeader()
-                        .AllowAnyMethod();
-                });
-            });
+            //builder.Services.AddCors(options =>
+            //{
+            //    options.AddPolicy("AllowFrontend", policy =>
+            //    {
+            //        policy
+            //            .WithOrigins("http://localhost:5173")
+            //            .AllowAnyHeader()
+            //            .AllowAnyMethod();
+            //    });
+            //});
 
             var app = builder.Build();
 
             app.UseRouting();
 
-            app.UseCors("AllowFrontend");
+            //app.UseCors("AllowFrontend");
             app.UseAuthentication();
             app.UseAuthorization();
             app.MapControllers();
