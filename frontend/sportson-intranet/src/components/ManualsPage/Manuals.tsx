@@ -9,13 +9,48 @@ type Manual = {
 };
 
 function ManualsPage() {
+	const [allManuals, setAllManuals] = useState<Manual[]>([]);
 	const [manuals, setManuals] = useState<Manual[]>([]);
+	const [search, setSearch] = useState("");
 
 	useEffect(() => {
 		fetch("/api/manuals")
 			.then((res) => res.json())
-			.then((data: Manual[]) => setManuals(data));
+			.then((data: Manual[]) => {
+				setAllManuals(data.sort((a, b) => a.brand.localeCompare(b.brand)));
+				setManuals(data.sort((a, b) => a.brand.localeCompare(b.brand)));
+			});
 	}, []);
+
+	const searchHandler = (e: any) => {
+		const query = e.target.value.toLowerCase();
+		setSearch(query);
+
+		if (!query) {
+			setManuals(allManuals);
+			return;
+		}
+
+		const filtered = allManuals.filter((manual) =>
+			manual.brand.toLowerCase().includes(query),
+		);
+
+		setManuals(filtered);
+	};
+
+	const groupedManuals = manuals.reduce(
+		(groups, manual) => {
+			const letter = manual.brand.charAt(0).toUpperCase();
+
+			if (!groups[letter]) {
+				groups[letter] = [];
+			}
+
+			groups[letter].push(manual);
+			return groups;
+		},
+		{} as Record<string, Manual[]>,
+	);
 
 	const getManual = async (manual: Manual) => {
 		const res = await fetch(`http://localhost:5033/api/manuals/${manual.url}`);
@@ -43,24 +78,33 @@ function ManualsPage() {
 		<>
 			<div className="manuals-page">
 				{" "}
-				<h1 className="manuals-title">Manuals</h1>
+				<h1 className="manuals-title">Handböcker</h1>
 				<input
 					id="manual-input"
 					className="manual-search-input"
 					placeholder="search for manuals"
+					maxLength={10}
 					type="text"
+					onChange={searchHandler}
 				/>
-				<ol className="manuals-list">
-					{manuals.map((manual) => (
-						<li
-							className="manual-li"
-							key={manual.id}
-							onClick={() => getManual(manual)}
-						>
-							{manual.brand}
+				<ul className="manuals-list">
+					{Object.entries(groupedManuals).map(([letter, manuals]) => (
+						<li key={letter} className="manual-group">
+							<div className="brand-first-letter">{letter}:</div>
+							<ul className="manuals-render-list">
+								{manuals.map((manual) => (
+									<li
+										key={manual.id}
+										className="manual-li"
+										onClick={() => getManual(manual)}
+									>
+										{manual.brand}
+									</li>
+								))}
+							</ul>
 						</li>
 					))}
-				</ol>
+				</ul>
 			</div>
 		</>
 	);
