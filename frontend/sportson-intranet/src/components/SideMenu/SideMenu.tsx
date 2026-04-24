@@ -29,7 +29,7 @@ const SideMenu = () => {
             <ul className="side-menu-ul">
               <li>
                 <NavLink to="" end>
-                  NEWS
+                  NYHETER
                 </NavLink>
               </li>
               <li>
