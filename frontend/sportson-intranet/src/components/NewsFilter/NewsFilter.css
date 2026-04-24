@@ -1,0 +1,16 @@
+.news-filter-container {
+  color: white;
+}
+
+.filter-button-container {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.news-filter-select {
+  background-color: rgb(36, 36, 36);
+  border: 2px solid rgba(228, 228, 228, 0.062);
+  color: rgb(185, 185, 185);
+  padding: 6px;
+  border-radius: 8px;
+}

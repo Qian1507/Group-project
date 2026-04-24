@@ -1,0 +1,93 @@
+.o-nav {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.o-menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.o-menu li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.o-menu-button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.o-menu-button:hover {
+  color: #ffcc01;
+}
+
+.o-menu-button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.o-menu-button-active {
+  color: #ffcc01;
+  border-bottom-color: #ffcc01;
+}
+
+.o-dropdown svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.o-dropdown-menu {
+  list-style: none;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  margin: 0;
+  padding: 8px 0;
+  min-width: 190px;
+  background-color: rgb(36, 36, 36);
+  border: 2px solid rgba(228, 228, 228, 0.062);
+  border-radius: 8px;
+  z-index: 20;
+}
+
+.o-dropdown-menu li {
+  width: 100%;
+}
+
+.o-dropdown-button {
+  width: 100%;
+  background: none;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.o-dropdown-button:hover {
+  color: #ffcc01;
+}
+
+.o-dropdown-button-active {
+  color: #ffcc01;
+}

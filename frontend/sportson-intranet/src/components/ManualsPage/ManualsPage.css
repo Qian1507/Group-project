@@ -1,3 +1,50 @@
 .manuals-page {
-	background: yellow;
+	color: #fff;
+}
+
+.manual-search-input {
+	height: 30px;
+	width: 40vw;
+	padding-left: 1rem;
+	height: 30px;
+	padding: 0 0 0 10px;
+	margin-bottom: 30px;
+}
+
+.manual-search-input:focus {
+	outline: none;
+	box-shadow: none;
+}
+
+.manuals-list {
+	list-style: none;
+	text-align: center;
+	padding: 2rem 0 0 7rem;
+	display: grid;
+	grid-template-columns: repeat(4, 3fr);
+	gap: 10px;
+	list-style: none;
+	padding: 0;
+}
+
+.manuals-render-list {
+	all: unset;
+}
+
+.manual-li {
+	display: flex;
+	color: #ffcc01;
+	flex-direction: column;
+	width: fit-content;
+	margin-top: 10px;
+	cursor: pointer;
+}
+
+.brand-first-letter {
+	justify-content: left;
+	display: flex;
+}
+
+.manual-li:hover {
+	color: #e5e4e2;
 }

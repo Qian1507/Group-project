@@ -28,6 +28,7 @@ public class JwtService : IJwtService
 
         var claims = new[]
         {
+            new Claim(ClaimTypes.NameIdentifier, user["_id"].ToString()),
             new Claim(ClaimTypes.Email, user["email"].AsString),
             new Claim(ClaimTypes.Role, "employee")
         };
