@@ -14,7 +14,7 @@ const NewsCard = ({
   openNewsDetailView,
 }: NewsCardProps) => {
   return (
-    <div className="news-card">
+    <div className="news-card" data-testid="news-card">
       <div className="news-details">
         <div className="news-details-left">
           <p className="news-card-text">
@@ -24,19 +24,26 @@ const NewsCard = ({
           <p className="news-department">{news.department.toUpperCase()}</p>
         </div>
         <div className="news-status-container">
-          {!news.isRead && <p className="status-unread">OLÄST</p>}
+          {!news.isRead && (
+            <p className="status-unread" data-testid="news-card-unread-badge">
+              OLÄST
+            </p>
+          )}
           <input
             type="checkbox"
             checked={news.isRead}
             onChange={() => onToggleRead(news.id)}
             className="news-status-checkbox"
+            aria-label="Markera som läst"
           />
         </div>
       </div>
 
       <div className="news-body">
         <div className="news-text-section">
-          <h4 className="news-card-title">{news.title}</h4>
+          <h4 className="news-card-title" data-testid="news-card-title">
+            {news.title}
+          </h4>
 
           <div className="news-content-container">
             <p className="news-card-text">{news.content}</p>

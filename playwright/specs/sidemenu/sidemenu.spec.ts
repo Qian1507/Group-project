@@ -1,10 +1,6 @@
 import { test, expect } from '../../fixtures';
 
 test.describe('SideMenu', () => {
-    test.beforeEach(async ({ sideMenu }) => {
-        await sideMenu.navigate('/');
-    });
-
     test('MENU-01: should start with menu items visible @smoke @navigation', async ({ sideMenu }) => {
         await expect(sideMenu.menuItems).toBeVisible();
     });

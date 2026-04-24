@@ -13,7 +13,7 @@ export class SideMenu extends BasePage {
     }
 
     get menuItems() {
-        return this.page.getByText('TEST NEWS');
+        return this.page.getByRole('link', { name: 'NEWS', exact: true });
     }
     
 }
