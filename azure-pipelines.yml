@@ -10,7 +10,6 @@ pool:
 variables:
   buildConfiguration: 'Release'
   backendProject: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
-  backendProjectDir: 'backend/Sportson_Intranet/Sportson_Intranet'
   frontendPath: 'frontend/sportson-intranet'
   appName: 'GroupProject'
   azureSubscription: 'AzureServiceConnection'
@@ -37,18 +36,10 @@ stages:
             displayName: 'npm install'
             workingDirectory: $(frontendPath)
 
+          # Vite builds directly into backend/wwwroot (configured in vite.config.ts)
           - script: npm run build
-            displayName: 'npm run build (uses .env.production)'
+            displayName: 'npm run build (outputs to backend/wwwroot)'
             workingDirectory: $(frontendPath)
-
-          # ---------- COPY dist TO backend/wwwroot ----------
-          - task: CopyFiles@2
-            displayName: 'Copy frontend dist to backend wwwroot'
-            inputs:
-              SourceFolder: '$(frontendPath)/dist'
-              Contents: '**'
-              TargetFolder: '$(backendProjectDir)/wwwroot'
-              CleanTargetFolder: true
 
           # ---------- BACKEND ----------
           - task: UseDotNet@2
