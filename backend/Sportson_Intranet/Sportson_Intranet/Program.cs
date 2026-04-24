@@ -5,6 +5,10 @@ using MongoDB.Driver;
 using Sportson_Intranet.Models;
 using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Sportson_Intranet.Extensions;
 
 namespace Sportson_Intranet
 {
@@ -16,12 +20,15 @@ namespace Sportson_Intranet
 
             // Services
             builder.Services.AddControllers();
-
+            builder.Services.AddHttpClient();
             builder.Services.AddScoped<ILoginService, LoginService>();
             builder.Services.AddScoped<IJwtService, JwtService>();
             builder.Services.AddScoped<IManualService, ManualService>();
             builder.Services.AddScoped<INewsService, NewsService>();
-            builder.Services.AddScoped<IManualService,ManualService>();
+            builder.Services.AddScoped<IManualService, ManualService>();
+            builder.Services.AddScoped<IJiraService, JiraService>();
+            builder.Services.AddJwtAuthentication(builder.Configuration);
+            builder.Services.AddAuthorization();
 
             // CORS
             builder.Services.AddCors(options =>
@@ -37,11 +44,12 @@ namespace Sportson_Intranet
 
             var app = builder.Build();
 
-            app.UseRouting(); 
+            app.UseRouting();
 
-            app.UseCors("AllowFrontend"); 
-
-            app.MapControllers(); 
+            app.UseCors("AllowFrontend");
+            app.UseAuthentication();
+            app.UseAuthorization();
+            app.MapControllers();
 
             app.UseDefaultFiles();
             app.UseStaticFiles();
