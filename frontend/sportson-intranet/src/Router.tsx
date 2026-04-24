@@ -6,9 +6,11 @@ import LoginPage from "./components/loginpage/LoginPage";
 import LandingPageGrid from "./components/Grid/LandingPageGrid";
 import SupportPage from "./components/SupportPage/SupportPage";
 
+import OrderCentral from "./components/OrderCentral/OrderCentral";
+
 type RouterProps = {
-	isLoggedIn: boolean;
-	setIsLoggedIn: (v: boolean) => void;
+  isLoggedIn: boolean;
+  setIsLoggedIn: (v: boolean) => void;
 };
 
 const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
@@ -38,10 +40,11 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 					<Route index element={<LandingPageGrid />} />
 					<Route path="/campaigns" element={<TemporaryPage />} />
 					<Route path="/service" element={<ManualsPage />} />
-					<Route path="/ordercentral" element={<TemporaryPage />} />
+					<Route path="/ordercentral" element={<OrderCdentral />} />
 					<Route path="/suppliers" element={<TemporaryPage />} />
 					<Route path="/contacts" element={<TemporaryPage />} />
 					<Route path="/support" element={<SupportPage />} />
+
 				</Route>
 				<Route
 					path="*"
