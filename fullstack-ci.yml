@@ -62,6 +62,13 @@ steps:
       --output "$(Build.ArtifactStagingDirectory)/fullapp"
   displayName: 'Publish Full App'
 
+
+- script: |
+    echo "Zip content:"
+    unzip -l "$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip" | head -n 80
+  displayName: 'Inspect zip content'
+
+
 # 4. Publish Artifact
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Artifact'
