@@ -7,7 +7,7 @@ pool:
 variables:
   azureServiceConnection: 'Qian-Azure'
   projectName: 'Group Project'
-  ciPipelineId: 'Q FullStack CI'  
+  ciPipelineId: '53'  
   artifactName: 'SportsonFullApp'
   appName: 'sportsonproject'
   appType: 'webAppLinux'               
@@ -27,7 +27,7 @@ steps:
 
 - script: |
     echo "Downloaded artifact structure:"
-    ls -R $(Pipeline.Workspace)/downloaded
+    find $(Pipeline.Workspace)/downloaded -maxdepth 4 -type f | sort
   displayName: 'Inspect downloaded files'
 
 - task: AzureWebApp@1
@@ -36,4 +36,4 @@ steps:
     azureSubscription: '$(azureServiceConnection)'
     appType: '$(appType)'              
     appName: '$(appName)'
-    package: '$(Pipeline.Workspace)/downloaded/$(artifactName)'
+    package: '$(Pipeline.Workspace)/downloaded/**/*.zip'
