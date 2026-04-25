@@ -36,4 +36,4 @@ steps:
     azureSubscription: '$(azureServiceConnection)'
     appType: '$(appType)'              
     appName: '$(appName)'
-    package: '$(Pipeline.Workspace)/downloaded/**/*.zip'
+    package: '$(Pipeline.Workspace)/downloaded/$(artifactName)'
