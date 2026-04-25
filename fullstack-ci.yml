@@ -1,0 +1,61 @@
+trigger:
+  branches:
+    include:
+      - Dev
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  solutionPath: 'backend/Sportson_Intranet/Sportson_Intranet.slnx'
+  projectPath: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
+  frontendDir: 'frontend/sportson-intranet'
+
+steps:
+# 0. Checkout
+- checkout: self
+  clean: true
+
+# 1. Frontend Build (Vite outputs directly to backend/wwwroot)
+- task: NodeTool@0
+  displayName: 'Install Node.js 20.x'
+  inputs:
+    versionSpec: '20.x'
+
+- script: |
+    npm install
+    npm run build
+  displayName: 'Build Frontend'
+  workingDirectory: '$(frontendDir)'
+
+# 2. Backend Build (.NET)
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK 10'
+  inputs:
+    packageType: 'sdk'
+    version: '10.0.x'
+
+- script: |
+    dotnet restore "$(solutionPath)"
+  displayName: 'Restore .NET'
+
+- script: |
+    dotnet build "$(solutionPath)" --configuration "$(buildConfiguration)" --no-restore
+  displayName: 'Build .NET'
+
+# 3. Publish (Single Deployable Artifact，including wwwroot)
+- script: |
+    dotnet publish "$(projectPath)" \
+      --configuration "$(buildConfiguration)" \
+      --no-build \
+      --output "$(Build.ArtifactStagingDirectory)/fullapp"
+  displayName: 'Publish Full App'
+
+# 4. Publish Artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/fullapp'
+    artifact: 'SportsonFullApp'
+    publishLocation: 'pipeline'
