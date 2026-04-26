@@ -13,11 +13,10 @@ variables:
   frontendDir: 'frontend/sportson-intranet'
 
 steps:
-# 0. Checkout
 - checkout: self
   clean: true
 
-# 1. Frontend Build (Vite outputs directly to backend/wwwroot)
+# Frontend build
 - task: UseNode@1
   displayName: 'Install Node.js 20.x'
   inputs:
@@ -33,28 +32,24 @@ steps:
   displayName: 'Build Frontend'
   workingDirectory: '$(frontendDir)'
 
-- script: |
-    npm install
-    npm run build
-  displayName: 'Build Frontend'
-  workingDirectory: '$(frontendDir)'
-
-# 2. Backend Build (.NET)
+# .NET SDK
 - task: UseDotNet@2
   displayName: 'Install .NET SDK 10'
   inputs:
     packageType: 'sdk'
     version: '10.0.x'
 
+# Restore
 - script: |
     dotnet restore "$(solutionPath)"
   displayName: 'Restore .NET'
 
+# Build
 - script: |
     dotnet build "$(solutionPath)" --configuration "$(buildConfiguration)" --no-restore
   displayName: 'Build .NET'
 
-# 3. Publish (Single Deployable Artifact，including wwwroot)
+# Publish backend with built frontend inside wwwroot
 - script: |
     dotnet publish "$(projectPath)" \
       --configuration "$(buildConfiguration)" \
@@ -63,16 +58,20 @@ steps:
   displayName: 'Publish Full App'
 
 
-- script: |
-    echo "Zip content:"
-    unzip -l "$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip" | head -n 80
-  displayName: 'Inspect zip content'
-
-
-# 4. Publish Artifact
-- task: PublishPipelineArtifact@1
-  displayName: 'Publish Artifact'
+# Zip the published app
+- task: ArchiveFiles@2
+  displayName: 'Archive Full App'
   inputs:
-    targetPath: '$(Build.ArtifactStagingDirectory)/fullapp'
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/fullapp'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
+    replaceExistingArchive: true
+
+# Publish zip artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Deploy Artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
     artifact: 'SportsonFullApp'
     publishLocation: 'pipeline'
