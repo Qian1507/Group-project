@@ -57,11 +57,6 @@ steps:
       --output "$(Build.ArtifactStagingDirectory)/fullapp"
   displayName: 'Publish Full App'
 
-# Inspect publish output
-- script: |
-    echo "Published files:"
-    find "$(Build.ArtifactStagingDirectory)/fullapp" -maxdepth 3 -type f | sort | head -n 200
-  displayName: 'Inspect Publish Output'
 
 # Zip the published app
 - task: ArchiveFiles@2
