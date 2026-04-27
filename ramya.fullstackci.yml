@@ -16,7 +16,7 @@ steps:
 - checkout: self
 
 # =========================
-# FRONTEND BUILD
+# FRONTEND BUILD (Vite → wwwroot)
 # =========================
 - task: NodeTool@0
   displayName: 'Install Node.js'
@@ -24,34 +24,19 @@ steps:
     versionSpec: '20.x'
 
 - script: |
-    echo "Installing dependencies..."
+    echo "Installing frontend dependencies..."
     npm install
 
-    echo "Building frontend..."
+    echo "Building frontend directly into backend wwwroot..."
     npm run build
   displayName: 'Build frontend'
   workingDirectory: '$(frontendDir)'
 
-# Debug step (helps if something fails)
+# Debug 
 - script: |
-    echo "Checking frontend folder"
-    ls -la $(frontendDir)
-
-    echo "Checking dist folder"
-    ls -la $(frontendDir)/dist || echo "dist folder NOT found"
-  displayName: 'Debug frontend output'
-
-# Copy frontend → backend
-- script: |
-    echo "Copy frontend build to backend wwwroot"
-
-    if [ -d "$(frontendDir)/dist" ]; then
-      cp -r $(frontendDir)/dist/* backend/Sportson_Intranet/Sportson_Intranet/wwwroot/
-    else
-      echo "ERROR: dist folder not found"
-      exit 1
-    fi
-  displayName: 'Copy frontend to wwwroot'
+    echo "Checking wwwroot content"
+    ls -la backend/Sportson_Intranet/Sportson_Intranet/wwwroot
+  displayName: 'Debug wwwroot'
 
 # =========================
 # BACKEND BUILD
