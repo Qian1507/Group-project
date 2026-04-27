@@ -19,4 +19,15 @@ test.describe('Login', () => {
         const errorMessage = page.locator('.login-fail');
         await expect(errorMessage).toBeVisible();
     });
+
+    test('AUTH-03: should reject empty submission @regression @auth', async ({ page }) => {
+        await page.getByRole('button', { name: 'Logga in' }).click();
+        await expect(page).toHaveURL(/\/login$/);
+        await expect(page.locator('.login-fail')).toBeVisible();
+    });
+
+    test('AUTH-04: should persist session after page reload @regression @auth', async ({ authenticatedPage }) => {
+        await authenticatedPage.reload();
+        await expect(authenticatedPage).toHaveURL(/\/$/);
+    });
 });

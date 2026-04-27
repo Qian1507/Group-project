@@ -1,0 +1,15 @@
+{
+  "cookies": [
+    {
+      "name": "auth_token",
+      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9lbWFpbGFkZHJlc3MiOiJiZW5ndC5sYXJzc29uQHNwb3J0c29uLnNlIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjoiZW1wbG95ZWUiLCJleHAiOjE3NzcwMjU2OTIsImlzcyI6IlNwb3J0c29uIiwiYXVkIjoiU3BvcnRzb25Vc2VycyJ9.-PPDu-fan-MQUN267IFP0a_MTC4LSXBIM59Zz63bN9M",
+      "domain": "localhost",
+      "path": "/",
+      "expires": 1777025692.974501,
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    }
+  ],
+  "origins": []
+}

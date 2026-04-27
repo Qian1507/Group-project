@@ -17,6 +17,7 @@ const NewsFilter = ({
         name="department filter"
         id="news-department-filter"
         className="news-filter-select"
+        data-testid="news-filter-select"
         value={selectedDepartment}
         onChange={(e) => onSelectedDepartment(e.target.value)}
       >

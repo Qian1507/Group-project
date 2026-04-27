@@ -124,7 +124,7 @@ const NewsView = () => {
 
 	return (
 		<>
-			<div className="news-view-container">
+			<div className="news-view-container" data-testid="news-view">
 				<h3 className="news-title">Nyhetsflöde</h3>
 				<NewsFilter
 					selectedDepartment={selectedDepartment}
@@ -136,11 +136,11 @@ const NewsView = () => {
 					}}
 				/>
 				{newsItems.length === 0 ? (
-					<p className="empty-filter-message">
+					<p className="empty-filter-message" data-testid="news-empty-message">
 						Inga nyheter hittades för valt filter
 					</p>
 				) : (
-					<ul className="news-list">
+					<ul className="news-list" data-testid="news-list">
 						{newsItems.map((newsItem, index) => (
 							<li key={newsItem.id} className="news-list-item">
 								<NewsCard
@@ -157,6 +157,7 @@ const NewsView = () => {
 						className="pagination-button"
 						onClick={goToPreviousPage}
 						disabled={!hasPreviousPage}
+						data-testid="news-pagination-previous"
 					>
 						Föregående
 					</button>
@@ -164,6 +165,7 @@ const NewsView = () => {
 						className="pagination-button"
 						onClick={goToNextPage}
 						disabled={!hasNextPage}
+						data-testid="news-pagination-next"
 					>
 						Nästa
 					</button>

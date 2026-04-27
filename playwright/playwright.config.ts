@@ -26,11 +26,16 @@ export default defineConfig({
   projects: [
     {
       name: 'auth-setup',
-      testMatch: '**/auth.setup.ts',
+      testDir: './fixtures',
+      testMatch: 'auth.setup.ts',
     },
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: {
+        ...devices['Desktop Chrome'],
+        // storageState: path.resolve(__dirname, 'fixtures/employee.storageState.json'),
+        // Enable once the frontend rehydrates isLoggedIn from the auth_token cookie on load
+      },
       dependencies: ['auth-setup'],
     },
   ],

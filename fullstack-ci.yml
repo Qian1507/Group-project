@@ -1,0 +1,77 @@
+trigger:
+  branches:
+    include:
+      - Dev
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  solutionPath: 'backend/Sportson_Intranet/Sportson_Intranet.slnx'
+  projectPath: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
+  frontendDir: 'frontend/sportson-intranet'
+
+steps:
+- checkout: self
+  clean: true
+
+# Frontend build
+- task: UseNode@1
+  displayName: 'Install Node.js 20.x'
+  inputs:
+    version: '20.x'
+
+- script: |
+    echo "Node version:"
+    node -v
+    echo "NPM version:"
+    npm -v
+    npm install
+    npm run build
+  displayName: 'Build Frontend'
+  workingDirectory: '$(frontendDir)'
+
+# .NET SDK
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK 10'
+  inputs:
+    packageType: 'sdk'
+    version: '10.0.x'
+
+# Restore
+- script: |
+    dotnet restore "$(solutionPath)"
+  displayName: 'Restore .NET'
+
+# Build
+- script: |
+    dotnet build "$(solutionPath)" --configuration "$(buildConfiguration)" --no-restore
+  displayName: 'Build .NET'
+
+# Publish backend with built frontend inside wwwroot
+- script: |
+    dotnet publish "$(projectPath)" \
+      --configuration "$(buildConfiguration)" \
+      --no-build \
+      --output "$(Build.ArtifactStagingDirectory)/fullapp"
+  displayName: 'Publish Full App'
+
+
+# Zip the published app
+- task: ArchiveFiles@2
+  displayName: 'Archive Full App'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/fullapp'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
+    replaceExistingArchive: true
+
+# Publish zip artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Deploy Artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
+    artifact: 'SportsonFullApp'
+    publishLocation: 'pipeline'
