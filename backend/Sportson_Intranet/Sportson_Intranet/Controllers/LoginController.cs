@@ -49,4 +49,16 @@ public class LoginController : ControllerBase
             return StatusCode(500);
         }
     }
+    [HttpPost("logout")]
+    public IActionResult Logout()
+    {
+        Response.Cookies.Delete("auth_token", new CookieOptions
+            {
+                HttpOnly = true,
+                Secure = false,
+                SameSite = SameSiteMode.Strict,
+            });
+
+        return Ok(new { success = true });
+    }
 }
