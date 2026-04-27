@@ -1,12 +1,6 @@
 trigger: none
 pr: none
 
-resources:
-  pipelines:
-    - pipeline: fullstackCI
-      source: 'ramya.fullstackci'   
-      trigger: none
-
 pool:
   vmImage: 'ubuntu-latest'
 
@@ -16,15 +10,18 @@ variables:
   appType: 'webAppLinux'
 
 steps:
-# Download artifact from CI
+# Download artifact from CI pipeline
 - task: DownloadPipelineArtifact@2
   displayName: 'Download CI artifact'
   inputs:
-    buildType: 'current'
-    artifactName: 'fullstack-app'
+    buildType: 'specific'
+    project: 'Group Project'
+    definition: 'ramya.fullstackci'   
+    buildVersionToDownload: 'latest' 
+    artifactName: 'fullstack-app'     
     targetPath: '$(Pipeline.Workspace)'
 
-# Deploy to Azure
+# Deploy to Azure App Service
 - task: AzureWebApp@1
   displayName: 'Deploy to Azure App Service'
   inputs:
