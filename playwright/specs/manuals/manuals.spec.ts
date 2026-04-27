@@ -119,4 +119,49 @@ test.describe('Manuals', () => {
         await expect(manualsPage.itemByBrand('Atala')).toBeVisible();
         await expect(manualsPage.itemByBrand('Giant')).toBeVisible();
     });
+
+    test('MANUALS-05: should render empty list when the API returns no manuals @regression @manuals', async ({ page }) => {
+        const manualsPage = await stubbedLogin(page, async (route, request) => {
+            const url = new URL(request.url());
+            if (url.pathname === '/api/manuals') {
+                await route.fulfill({ json: [] });
+                return;
+            }
+            await route.fulfill({ status: 404 });
+        });
+
+        await expect(manualsPage.view).toBeVisible();
+        await expect(manualsPage.groups).toHaveCount(0);
+        await expect(manualsPage.items).toHaveCount(0);
+    });
+
+    test('MANUALS-06: should open the PDF in a new tab when a manual is clicked @regression @manuals', async ({ page }) => {
+        let pdfRouteHitCount = 0;
+
+        const manualsPage = await stubbedLogin(page, async (route, request) => {
+            const url = new URL(request.url());
+            if (url.pathname === '/api/manuals') {
+                await route.fulfill({
+                    json: [makeManual({ id: '1', brand: 'Trek', url: 'trek.pdf' })],
+                });
+                return;
+            }
+            pdfRouteHitCount++;
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/pdf',
+                body: Buffer.from('%PDF-1.4\n%EOF\n'),
+            });
+        });
+
+        await expect(manualsPage.items).toHaveCount(1);
+
+        const [popup] = await Promise.all([
+            page.waitForEvent('popup'),
+            manualsPage.clickItem(0),
+        ]);
+
+        expect(pdfRouteHitCount).toBeGreaterThanOrEqual(1);
+        expect(popup.url()).toMatch(/^blob:/);
+    });
 });
