@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - ramya-fullstack-ci   
+      - ramya-fullstack-ci   # your branch
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -15,29 +15,47 @@ variables:
 steps:
 - checkout: self
 
-# ========================
+# =========================
 # FRONTEND BUILD
-# ========================
+# =========================
 - task: NodeTool@0
   displayName: 'Install Node.js'
   inputs:
     versionSpec: '20.x'
 
 - script: |
+    echo "Installing dependencies..."
     npm install
+
+    echo "Building frontend..."
     npm run build
   displayName: 'Build frontend'
   workingDirectory: '$(frontendDir)'
 
-# Copy frontend → backend wwwroot
+# Debug step (helps if something fails)
 - script: |
-    echo "Copy frontend build to backend"
-    cp -r $(frontendDir)/dist/* backend/Sportson_Intranet/Sportson_Intranet/wwwroot/
+    echo "Checking frontend folder"
+    ls -la $(frontendDir)
+
+    echo "Checking dist folder"
+    ls -la $(frontendDir)/dist || echo "dist folder NOT found"
+  displayName: 'Debug frontend output'
+
+# Copy frontend → backend
+- script: |
+    echo "Copy frontend build to backend wwwroot"
+
+    if [ -d "$(frontendDir)/dist" ]; then
+      cp -r $(frontendDir)/dist/* backend/Sportson_Intranet/Sportson_Intranet/wwwroot/
+    else
+      echo "ERROR: dist folder not found"
+      exit 1
+    fi
   displayName: 'Copy frontend to wwwroot'
 
-# ========================
+# =========================
 # BACKEND BUILD
-# ========================
+# =========================
 - task: UseDotNet@2
   displayName: 'Install .NET SDK'
   inputs:
@@ -50,9 +68,9 @@ steps:
 - script: dotnet build $(solutionPath) --configuration $(buildConfiguration) --no-restore
   displayName: 'Build backend'
 
-# ========================
-# PUBLISH
-# ========================
+# =========================
+# PUBLISH APP
+# =========================
 - script: |
     dotnet publish $(projectPath) \
       --configuration $(buildConfiguration) \
@@ -62,17 +80,17 @@ steps:
 
 # Zip artifact
 - task: ArchiveFiles@2
-  displayName: 'Create zip'
+  displayName: 'Create zip artifact'
   inputs:
     rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
     includeRootFolder: false
     archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
     replaceExistingArchive: true
 
 # Publish artifact
 - task: PublishPipelineArtifact@1
   displayName: 'Publish artifact'
   inputs:
-    targetPath: '$(Build.ArtifactStagingDirectory)/app.zip'
+    targetPath: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
     artifact: 'fullstack-app'
