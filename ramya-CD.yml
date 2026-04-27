@@ -7,7 +7,7 @@ pool:
 variables:
   azureServiceConnection: 'Ramya-Azure'
   projectName: 'Group Project'
-  ciPipelineId: '53'  
+  ciPipelineId: '62'  
   artifactName: 'SportsonFullApp'
   appName: 'Sportson-Project'
   appType: 'webAppLinux'               
