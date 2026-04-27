@@ -18,14 +18,17 @@ type RouterProps = {
 const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 	const location = useLocation();
 	const [isCheckingLogin, setIsCheckingLogin] = useState(true);
+	const [role, setRole] = useState("");
 
 	useEffect(() => {
 		const checkAuth = async () => {
 			setIsCheckingLogin(true);
 
-			const loggedIn = await checkLoginStatus();
+			const authStatus = await checkLoginStatus();
 
-			setIsLoggedIn(loggedIn);
+			setIsLoggedIn(authStatus.isLoggedIn);
+			setRole(authStatus.role || "");
+
 			setIsCheckingLogin(false);
 		};
 
@@ -36,17 +39,23 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 		return <div>Loading...</div>;
 	}
 
+	const startPage =
+		role.toLowerCase() === "partner" ? "/ordercentral" : "/";
+
 	return (
 		<Routes>
 			<Route
 				path="/login"
 				element={
 					isLoggedIn ? (
-						<Navigate to="/" replace />
+						<Navigate to={startPage} replace />
 					) : (
 						<LoginPage
-							sendLoginStatus={(data: { user?: boolean }) => {
-								if (data.user) setIsLoggedIn(true);
+							sendLoginStatus={(data: { user?: boolean; role?: string }) => {
+								if (data.user) {
+									setIsLoggedIn(true);
+									setRole(data.role || "");
+								}
 							}}
 						/>
 					)
@@ -67,10 +76,12 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 				<Route path="contacts" element={<TemporaryPage />} />
 				<Route path="support" element={<SupportPage />} />
 			</Route>
+
 			<Route path="/forbidden" element={<ForbiddenPage />} />
+
 			<Route
 				path="*"
-				element={<Navigate to={isLoggedIn ? "/" : "/login"} replace />}
+				element={<Navigate to={isLoggedIn ? startPage : "/login"} replace />}
 			/>
 		</Routes>
 	);

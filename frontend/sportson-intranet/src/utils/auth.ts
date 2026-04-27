@@ -21,7 +21,14 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
 	}
 }
 
-export async function checkLoginStatus(): Promise<boolean> {
+export async function checkLoginStatus(): Promise<{
+	isLoggedIn: boolean;
+	role?: string;
+}> {
 	const user = await getCurrentUser();
-	return user?.isLoggedIn === true;
+
+	return {
+		isLoggedIn: user?.isLoggedIn === true,
+		role: user?.role,
+	};
 }
