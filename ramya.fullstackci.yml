@@ -1,0 +1,78 @@
+trigger:
+  branches:
+    include:
+      - ramya-fullstack-ci   
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  solutionPath: 'backend/Sportson_Intranet/Sportson_Intranet.slnx'
+  projectPath: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
+  frontendDir: 'frontend/sportson-intranet'
+
+steps:
+- checkout: self
+
+# ========================
+# FRONTEND BUILD
+# ========================
+- task: NodeTool@0
+  displayName: 'Install Node.js'
+  inputs:
+    versionSpec: '20.x'
+
+- script: |
+    npm install
+    npm run build
+  displayName: 'Build frontend'
+  workingDirectory: '$(frontendDir)'
+
+# Copy frontend → backend wwwroot
+- script: |
+    echo "Copy frontend build to backend"
+    cp -r $(frontendDir)/dist/* backend/Sportson_Intranet/Sportson_Intranet/wwwroot/
+  displayName: 'Copy frontend to wwwroot'
+
+# ========================
+# BACKEND BUILD
+# ========================
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK'
+  inputs:
+    packageType: 'sdk'
+    version: '10.0.x'
+
+- script: dotnet restore $(solutionPath)
+  displayName: 'Restore backend'
+
+- script: dotnet build $(solutionPath) --configuration $(buildConfiguration) --no-restore
+  displayName: 'Build backend'
+
+# ========================
+# PUBLISH
+# ========================
+- script: |
+    dotnet publish $(projectPath) \
+      --configuration $(buildConfiguration) \
+      --no-build \
+      --output $(Build.ArtifactStagingDirectory)/app
+  displayName: 'Publish app'
+
+# Zip artifact
+- task: ArchiveFiles@2
+  displayName: 'Create zip'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/app.zip'
+    replaceExistingArchive: true
+
+# Publish artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/app.zip'
+    artifact: 'fullstack-app'
