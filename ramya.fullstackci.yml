@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - ramya-fullstack-ci   # your branch
+      - ramya-fullstack-ci  
 
 pool:
   vmImage: 'ubuntu-latest'
