@@ -2,11 +2,13 @@
 using Microsoft.AspNetCore.Mvc;
 using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Sportson_Intranet.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "employee")]
     public class NewsController : ControllerBase
     {
         private readonly INewsService _newsService;
