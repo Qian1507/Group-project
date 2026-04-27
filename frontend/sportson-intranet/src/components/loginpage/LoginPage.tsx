@@ -34,7 +34,6 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 				if (loginMessage) {
 					setLoginMessage("");
 				}
-				alert("User logged in successfully");
 			} else {
 				console.log("Login fail");
 				setEmail("");
