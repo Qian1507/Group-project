@@ -20,10 +20,9 @@ steps:
 - task: DownloadPipelineArtifact@2
   displayName: 'Download CI artifact'
   inputs:
-    source: 'pipeline'
-    pipeline: 'fullstackCI'
-    artifact: 'fullstack-app'   
-    path: '$(Pipeline.Workspace)'
+    buildType: 'current'
+    artifactName: 'fullstack-app'
+    targetPath: '$(Pipeline.Workspace)'
 
 # Deploy to Azure
 - task: AzureWebApp@1
