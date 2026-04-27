@@ -1,36 +1,35 @@
 trigger: none
 pr: none
 
+resources:
+  pipelines:
+    - pipeline: fullstackCI
+      source: 'ramya.fullstackci'   
+      trigger: none
+
 pool:
   vmImage: 'ubuntu-latest'
 
 variables:
   azureServiceConnection: 'Ramya-Azure'
-  projectName: 'Group Project'
-  ciPipelineId: '62'  
-  artifactName: 'SportsonFullApp'
   appName: 'Sportson-Project'
-  appType: 'webAppLinux'               
-  branchName: 'refs/heads/Dev'
+  appType: 'webAppLinux'
 
 steps:
+# Download artifact from CI
 - task: DownloadPipelineArtifact@2
   displayName: 'Download CI artifact'
   inputs:
-    buildType: 'specific'
-    project: '$(projectName)'
-    definition: '$(ciPipelineId)'
-    buildVersionToDownload: 'latestFromBranch'
-    branchName: '$(branchName)'
-    artifactName: '$(artifactName)'
-    targetPath: '$(Pipeline.Workspace)/downloaded'
+    source: 'pipeline'
+    pipeline: 'fullstackCI'
+    artifact: 'fullstack-app'     # must match CI YAML
+    path: '$(Pipeline.Workspace)'
 
-
-
+# Deploy to Azure
 - task: AzureWebApp@1
   displayName: 'Deploy to Azure App Service'
   inputs:
     azureSubscription: '$(azureServiceConnection)'
-    appType: '$(appType)'              
+    appType: '$(appType)'
     appName: '$(appName)'
-    package: '$(Pipeline.Workspace)/downloaded/**/*.zip'
+    package: '$(Pipeline.Workspace)/**/*.zip'
