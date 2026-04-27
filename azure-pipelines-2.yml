@@ -11,8 +11,8 @@ variables:
   buildConfiguration: 'Release'
   backendProject: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
   frontendPath: 'frontend/sportson-intranet'
-  appName: 'GroupProject'
-  azureSubscription: 'AzureServiceConnection'
+  appName: 'sportson'
+  azureSubscription: 'CeciliaServiceConnection'
 
 stages:
   # =========================================
