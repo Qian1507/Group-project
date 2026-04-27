@@ -22,7 +22,7 @@ steps:
   inputs:
     source: 'pipeline'
     pipeline: 'fullstackCI'
-    artifact: 'fullstack-app'     # must match CI YAML
+    artifact: 'fullstack-app'   
     path: '$(Pipeline.Workspace)'
 
 # Deploy to Azure
