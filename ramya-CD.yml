@@ -1,0 +1,36 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  azureServiceConnection: 'Ramya-Azure'
+  projectName: 'Group Project'
+  ciPipelineId: '53'  
+  artifactName: 'SportsonFullApp'
+  appName: 'Sportson-Project'
+  appType: 'webAppLinux'               
+  branchName: 'refs/heads/Dev'
+
+steps:
+- task: DownloadPipelineArtifact@2
+  displayName: 'Download CI artifact'
+  inputs:
+    buildType: 'specific'
+    project: '$(projectName)'
+    definition: '$(ciPipelineId)'
+    buildVersionToDownload: 'latestFromBranch'
+    branchName: '$(branchName)'
+    artifactName: '$(artifactName)'
+    targetPath: '$(Pipeline.Workspace)/downloaded'
+
+
+
+- task: AzureWebApp@1
+  displayName: 'Deploy to Azure App Service'
+  inputs:
+    azureSubscription: '$(azureServiceConnection)'
+    appType: '$(appType)'              
+    appName: '$(appName)'
+    package: '$(Pipeline.Workspace)/downloaded/**/*.zip'
