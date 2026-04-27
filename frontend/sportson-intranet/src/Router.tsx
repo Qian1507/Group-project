@@ -9,82 +9,93 @@ import SupportPage from "./components/SupportPage/SupportPage";
 import OrderCentral from "./components/OrderCentral/OrderCentral";
 import ForbiddenPage from "./components/ForbiddenPage/ForbiddenPage";
 import { checkLoginStatus } from "./utils/auth";
+import PartnerOrderCentralPage from "./components/PartnerOrderCentralPage/PartnerOrderCentralPage";
 
 type RouterProps = {
-	isLoggedIn: boolean;
-	setIsLoggedIn: (v: boolean) => void;
+  isLoggedIn: boolean;
+  setIsLoggedIn: (v: boolean) => void;
 };
 
 const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
-	const location = useLocation();
-	const [isCheckingLogin, setIsCheckingLogin] = useState(true);
-	const [role, setRole] = useState("");
+  const location = useLocation();
+  const [isCheckingLogin, setIsCheckingLogin] = useState(true);
+  const [role, setRole] = useState("");
 
-	useEffect(() => {
-		const checkAuth = async () => {
-			setIsCheckingLogin(true);
+  useEffect(() => {
+    const checkAuth = async () => {
+      setIsCheckingLogin(true);
 
-			const authStatus = await checkLoginStatus();
+      const authStatus = await checkLoginStatus();
 
-			setIsLoggedIn(authStatus.isLoggedIn);
-			setRole(authStatus.role || "");
+      setIsLoggedIn(authStatus.isLoggedIn);
+      setRole(authStatus.role || "");
 
-			setIsCheckingLogin(false);
-		};
+      setIsCheckingLogin(false);
+    };
 
-		checkAuth();
-	}, [location.pathname, setIsLoggedIn]);
+    checkAuth();
+  }, [location.pathname, setIsLoggedIn]);
 
-	if (isCheckingLogin) {
-		return <div>Loading...</div>;
-	}
+  if (isCheckingLogin) {
+    return <div>Loading...</div>;
+  }
 
-	const startPage =
-		role.toLowerCase() === "partner" ? "/ordercentral" : "/";
+  const startPage =
+    role.toLowerCase() === "partner" ? "/partner/ordercentral" : "/";
 
-	return (
-		<Routes>
-			<Route
-				path="/login"
-				element={
-					isLoggedIn ? (
-						<Navigate to={startPage} replace />
-					) : (
-						<LoginPage
-							sendLoginStatus={(data: { user?: boolean; role?: string }) => {
-								if (data.user) {
-									setIsLoggedIn(true);
-									setRole(data.role || "");
-								}
-							}}
-						/>
-					)
-				}
-			/>
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          isLoggedIn ? (
+            <Navigate to={startPage} replace />
+          ) : (
+            <LoginPage
+              sendLoginStatus={(data: { user?: boolean; role?: string }) => {
+                if (data.user) {
+                  setIsLoggedIn(true);
+                  setRole(data.role || "");
+                }
+              }}
+            />
+          )
+        }
+      />
 
-			<Route
-				path="/"
-				element={
-					isLoggedIn ? <LandingPage /> : <Navigate to="/login" replace />
-				}
-			>
-				<Route index element={<LandingPageGrid />} />
-				<Route path="campaigns" element={<TemporaryPage />} />
-				<Route path="service" element={<ManualsPage />} />
-				<Route path="ordercentral" element={<OrderCentral />} />
-				<Route path="suppliers" element={<TemporaryPage />} />
-				<Route path="contacts" element={<TemporaryPage />} />
-				<Route path="support" element={<SupportPage />} />
-			</Route>
+      <Route path="/forbidden" element={<ForbiddenPage />} />
+      <Route
+        path="/partner/ordercentral"
+        element={
+          isLoggedIn ? (
+            <PartnerOrderCentralPage />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
 
-			<Route path="/forbidden" element={<ForbiddenPage />} />
+      <Route
+        path="/"
+        element={
+          isLoggedIn ? <LandingPage /> : <Navigate to="/login" replace />
+        }
+      >
+        <Route index element={<LandingPageGrid />} />
+        <Route path="campaigns" element={<TemporaryPage />} />
+        <Route path="service" element={<ManualsPage />} />
+        <Route path="ordercentral" element={<OrderCentral />} />
+        <Route path="suppliers" element={<TemporaryPage />} />
+        <Route path="contacts" element={<TemporaryPage />} />
+        <Route path="support" element={<SupportPage />} />
+      </Route>
 
-			<Route
-				path="*"
-				element={<Navigate to={isLoggedIn ? startPage : "/login"} replace />}
-			/>
-		</Routes>
-	);
+      <Route
+        path="*"
+        element={<Navigate to={isLoggedIn ? startPage : "/login"} replace />}
+      />
+    </Routes>
+  );
 };
 
 export default Router;

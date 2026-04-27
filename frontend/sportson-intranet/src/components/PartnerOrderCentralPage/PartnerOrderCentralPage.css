@@ -1,0 +1,8 @@
+.partner-ordercentral-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: stretch;
+  padding-top: 4rem;
+}

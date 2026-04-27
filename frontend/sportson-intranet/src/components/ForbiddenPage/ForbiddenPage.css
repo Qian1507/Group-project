@@ -1,38 +1,38 @@
 .forbidden-page {
-	min-height: 100vh;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 2rem;
+  height: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
 }
 
 .forbidden-card {
-	text-align: center;
-	max-width: 420px;
-	padding: 2rem;
-	border-radius: 12px;
-	background-color: white;
-	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  max-width: 420px;
+  padding: 2rem;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .forbidden-card h1 {
-	margin: 0;
-	font-size: 4rem;
+  margin: 0;
+  font-size: 4rem;
 }
 
 .forbidden-card h2 {
-	margin: 0.5rem 0;
+  margin: 0.5rem 0;
 }
 
 .forbidden-card p {
-	margin: 1rem 0 1.5rem;
+  margin: 1rem 0 1.5rem;
 }
 
 .forbidden-link {
-	display: inline-block;
-	text-decoration: none;
-	padding: 0.75rem 1rem;
-	border-radius: 8px;
-	background-color: #111827;
-	color: white;
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background-color: #111827;
+  color: white;
 }
