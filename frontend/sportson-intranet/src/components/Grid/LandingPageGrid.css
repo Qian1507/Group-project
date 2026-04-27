@@ -1,7 +1,4 @@
 .landing-page-grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	grid-template: auto auto;
 	gap: 30px;
 	padding: 20px;
 }

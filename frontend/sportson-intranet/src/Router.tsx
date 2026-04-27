@@ -5,6 +5,7 @@ import TemporaryPage from "./components/TemporaryPage/TemporaryPage";
 import LoginPage from "./components/loginpage/LoginPage";
 import LandingPageGrid from "./components/Grid/LandingPageGrid";
 import SupportPage from "./components/SupportPage/SupportPage";
+import Campaigns from "./components/Campaigns/Campaigns";
 
 import OrderCentral from "./components/OrderCentral/OrderCentral";
 
@@ -38,7 +39,7 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 					}
 				>
 					<Route index element={<LandingPageGrid />} />
-					<Route path="/campaigns" element={<TemporaryPage />} />
+					<Route path="/campaigns" element={<Campaigns />} />
 					<Route path="/service" element={<ManualsPage />} />
 					<Route path="/ordercentral" element={<OrderCentral />} />
 					<Route path="/suppliers" element={<TemporaryPage />} />
