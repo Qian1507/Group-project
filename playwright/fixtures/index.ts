@@ -2,12 +2,14 @@ import { test as base, expect, Page } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { SideMenu } from '../pages/SideMenu';
 import { NewsPage } from '../pages/NewsPage';
+import { ManualsPage } from '../pages/ManualsPage';
 import { user } from '../testData/users';
 
 type Pages = {
     loginPage: LoginPage;
     sideMenu: SideMenu;
     newsPage: NewsPage;
+    manualsPage: ManualsPage;
     authenticatedPage: Page;
 };
 
@@ -28,6 +30,11 @@ export const test = base.extend<Pages>({
     },
     newsPage: async ({ authenticatedPage }, use) => {
         await use(new NewsPage(authenticatedPage));
+    },
+    manualsPage: async ({ authenticatedPage }, use) => {
+        const manualsPage = new ManualsPage(authenticatedPage);
+        await manualsPage.navigate();
+        await use(manualsPage);
     },
 });
 
