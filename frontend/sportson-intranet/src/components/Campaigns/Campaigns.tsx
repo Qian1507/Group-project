@@ -42,7 +42,7 @@ function Campaigns() {
 
 	return (
 		<>
-			<div className="campaingn-calendar-container">
+			<div className="campaign-calendar-container">
 				<h3 className="h3-campaign-calendar">Kampanjkalender</h3>
 				<div className="campaign-calendar">
 					<ul className="months-ul">{monthList}</ul>
