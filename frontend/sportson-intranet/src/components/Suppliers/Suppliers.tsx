@@ -28,7 +28,7 @@ const Suppliers = () => {
 
   return (
     <div className="supplier-container">
-      <h1>Suppliers</h1>
+      <h1>Leverantörer</h1>
 
       <nav className="s-nav">
         <ul className="s-menu">
