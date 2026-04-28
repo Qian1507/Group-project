@@ -1,4 +1,5 @@
-﻿using Sportson_Intranet.Mappers;
+﻿using System.Net;
+using Sportson_Intranet.Mappers;
 using Sportson_Intranet.Models;
 using Sportson_Intranet.Services.Interfaces;
 using System.Net.Http.Headers;
@@ -21,10 +22,12 @@ namespace Sportson_Intranet.Services
         {
             var baseUrl = _configuration["OrderCentral:BaseUrl"];
 
+
             if (string.IsNullOrWhiteSpace(baseUrl))
             {
                 return null;
             }
+
 
             var client = _httpClientFactory.CreateClient();
             client.BaseAddress = new Uri(baseUrl);
@@ -39,17 +42,21 @@ namespace Sportson_Intranet.Services
             {
                 var client = CreateClient();
 
+
                 if (client is null)
                 {
-                    return null;
+                    throw new InvalidOperationException("Order base url missing");
                 }
            
+
                 var apiToken = _configuration["OrderCentral:ApiToken"];
+
 
                 if (string.IsNullOrWhiteSpace(apiToken))
                 {
-                    return null;
+                    throw new InvalidOperationException("Order token missing");
                 }
+
 
                 using var request = new HttpRequestMessage(HttpMethod.Get, orderNumber);
 
@@ -58,23 +65,35 @@ namespace Sportson_Intranet.Services
                 var response = await client.SendAsync(request);
 
 
-                if (!response.IsSuccessStatusCode) return null;
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                {
+                    return null;
+                }
+
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    throw new HttpRequestException("External order API request failed");
+                }
+                
 
                 var json = await response.Content.ReadAsStringAsync();
 
                 using var document = JsonDocument.Parse(json);
                 var root = document.RootElement;
 
+
                 if (root.ValueKind != JsonValueKind.Array || root.GetArrayLength() == 0)
                 {
                     return null;
                 }
 
+
                 var orderData = root[0];
 
                 return OrderMapper.MapOrder(orderData);
             }
-            catch
+            catch (JsonException)
             {
                 return null;
             }

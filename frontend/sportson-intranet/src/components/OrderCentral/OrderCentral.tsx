@@ -45,6 +45,13 @@ const OrderCentral = () => {
       return;
     }
 
+    if (!/^\d+$/.test(orderNumber)) {
+      setOrder(null);
+      setShowOrderDetails(false);
+      setErrorMessage("Ordernummer får bara innehålla siffror");
+      return;
+    }
+
     try {
       const response = await fetch(`/api/order/${orderNumber}`);
 
@@ -94,7 +101,7 @@ const OrderCentral = () => {
             Hämta order
           </button>
           <p className="order-last-update">
-            Senaste ändring i systemet 2026-04-22 11:40:23
+            Senaste ändringen i systemet 2026-04-22 11:40:23
           </p>
         </div>
 

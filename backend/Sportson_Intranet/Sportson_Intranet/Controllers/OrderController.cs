@@ -20,17 +20,28 @@ namespace Sportson_Intranet.Controllers
         {
             if (string.IsNullOrWhiteSpace(orderNumber))
             {
-                return BadRequest("Could not find order number");
+                return BadRequest("Order number is required");
             }
 
-            var order = await _orderService.GetOrderAsync(orderNumber);
-
-            if (order == null)
+            try
             {
-                return NotFound("Could not get order");
-            }
+                var order = await _orderService.GetOrderAsync(orderNumber);
 
-            return Ok(order);
+                if (order == null)
+                {
+                    return NotFound("Could not find order");
+                }
+
+                return Ok(order);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return StatusCode(500, ex.Message);
+            }
+            catch (HttpRequestException)
+            {
+                return StatusCode(502, "Could not get order from external API");
+            }
         }
 
     }
