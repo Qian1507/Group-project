@@ -52,7 +52,7 @@ function Campaigns() {
 					<div className="selected-campaign-info">
 						<h3 className="h3-campaign-calendar">
 							{selectedMonth}
-							<div className="event-wrapper">
+							<div className="event-wrapper-campaign">
 								<img
 									className="campaign-info-img"
 									src="https://hips.hearstapps.com/hmg-prod/images/funny-cat-names-66a950ea702f3.jpg?crop=0.473xw:1.00xh;0.383xw,0&resize=1200:*"
@@ -72,7 +72,7 @@ function Campaigns() {
 								</div>
 							</div>
 
-							<div className="event-wrapper">
+							<div className="event-wrapper-campaign">
 								<img
 									className="campaign-info-img"
 									src="https://hips.hearstapps.com/hmg-prod/images/funny-cat-names-66a950ea702f3.jpg?crop=0.473xw:1.00xh;0.383xw,0&resize=1200:*"

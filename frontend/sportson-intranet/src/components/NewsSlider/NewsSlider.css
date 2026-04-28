@@ -1,0 +1,29 @@
+.news-render-list {
+	display: flex;
+	flex-direction: row;
+	list-style: none;
+	padding: 0 12px 0 12px;
+	gap: 3rem;
+}
+
+.news-li {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-size: 12px;
+	background-color: rgba(109, 109, 109, 0.397);
+	border-radius: 8px;
+	padding: 10px;
+	height: 130px;
+	width: 12rem;
+}
+
+.news-img {
+	height: 60%;
+}
+
+.news-info {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
