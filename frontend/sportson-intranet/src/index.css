@@ -12,7 +12,7 @@ html {
 
 @font-face {
   font-family: "FS Emeric";
-  src: url("/fonts/FSEmeric-Core.otf") format("opentype");
+  src: url("./assets/fonts/FSEmeric-Core.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
 }
