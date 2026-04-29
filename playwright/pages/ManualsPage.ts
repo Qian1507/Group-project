@@ -17,7 +17,7 @@ export class ManualsPage extends BasePage {
     }
 
     async navigate() {
-        await this.page.goto('/service');
+        await this.page.getByRole('link', { name: 'BUTIKSSERVICE' }).click();
     }
     async search(query: string) {
         await this.searchInput.fill(query);

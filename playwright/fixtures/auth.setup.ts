@@ -1,11 +1,11 @@
 import { test as setup, expect } from '@playwright/test';
-import path from 'node:path';
 import { LoginPage } from '../pages/LoginPage';
 import { user } from '../testData/users';
-
-const employeeStorageState = path.resolve(__dirname, 'employee.storageState.json');
+import { setupDefaultApiMocks } from './apiMocks';
 
 setup('authenticate as employee', async ({ page }) => {
+    await setupDefaultApiMocks(page);
+
     const loginPage = new LoginPage(page);
     await loginPage.navigate('/');
 
@@ -13,6 +13,4 @@ setup('authenticate as employee', async ({ page }) => {
     await loginPage.login(user.standard.email, user.standard.password);
 
     await expect(page).toHaveURL(/\/$/);
-
-    await page.context().storageState({ path: employeeStorageState });
 });
