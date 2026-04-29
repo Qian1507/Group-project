@@ -1,9 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using MongoDB.Bson;
-using MongoDB.Driver;
+﻿using Microsoft.AspNetCore.Mvc;
 using Sportson_Intranet.Models;
-using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
 
 namespace Sportson_Intranet.Controllers;
@@ -38,15 +34,34 @@ public class LoginController : ControllerBase
                 HttpOnly = true,
                 Secure = false,
                 SameSite = SameSiteMode.Strict,
-                Expires = DateTimeOffset.UtcNow.AddHours(1)
+                Expires = DateTimeOffset.UtcNow.AddHours(1),
+                Path = "/"
             });
 
-            return Ok(new { success = true });
+            return Ok(new
+            {
+                success = true,
+                role = user["type_of_user"].AsString
+            });
         }
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
             return StatusCode(500);
         }
+    }
+
+    [HttpPost("logout")]
+    public IActionResult Logout()
+    {
+        Response.Cookies.Delete("auth_token", new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = false,
+            SameSite = SameSiteMode.Strict,
+            Path = "/"
+        });
+
+        return Ok(new { success = true });
     }
 }

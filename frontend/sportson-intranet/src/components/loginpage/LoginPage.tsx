@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import "./styles/LoginPage_styles.css";
 
 type LoginPageProps = {
@@ -10,7 +11,9 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 	const [password, setPassword] = useState("");
 	const [loginMessage, setLoginMessage] = useState("");
 
-	const handleLogin = async (e: any) => {
+	const navigate = useNavigate();
+
+	const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
 		try {
@@ -28,13 +31,21 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 				console.log(data);
 				console.log("Login Ok");
 
-				sendLoginStatus({ user: true });
+				sendLoginStatus({
+					user: true,
+					role: data.role,
+				});
+
 				setEmail("");
 				setPassword("");
-				if (loginMessage) {
-					setLoginMessage("");
+				setLoginMessage("");
+				console.log(data.role);
+				if (data.role === "partner") {
+					console.log("reeee");
+					navigate("/ordercentral", { replace: true });
+				} else {
+					navigate("/", { replace: true });
 				}
-				alert("User logged in successfully");
 			} else {
 				console.log("Login fail");
 				setEmail("");
@@ -50,22 +61,25 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 	return (
 		<div className="login-component">
 			<h1 className="h1-title">Sportson Intranet</h1>
+
 			<div className="error-msg">
 				{loginMessage && (
 					<span className="login-fail">{loginMessage}</span>
-				)}{" "}
+				)}
 			</div>
+
 			<form onSubmit={handleLogin}>
 				<div className="login-fields">
 					<label className="login-label">Email</label>
 					<input
 						className="login-inputs"
-						type="text"
-						autoComplete="current-email"
+						type="email"
+						autoComplete="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
 						placeholder="user@sportson.se"
 					/>
+
 					<label className="login-label">Password</label>
 					<input
 						className="login-inputs"
@@ -75,6 +89,7 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 						onChange={(e) => setPassword(e.target.value)}
 						placeholder="password"
 					/>
+
 					<button className="login-btn" type="submit">
 						Logga in
 					</button>

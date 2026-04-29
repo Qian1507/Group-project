@@ -4,6 +4,7 @@ import "./NewsView.css";
 import NewsDetailView from "../NewsDetailView/NewsDetailView";
 import type { NewsItem, PagedNewsResponse } from "../News/newsTypes";
 import NewsFilter from "../NewsFilter/NewsFilter";
+import { useApiFetch } from "../../hooks/useApiFetch";
 
 const NewsView = () => {
 	const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
@@ -16,10 +17,18 @@ const NewsView = () => {
 	const [selectedDepartment, setSelectedDepartment] = useState("");
 	const [departments, setDepartments] = useState<string[]>([]);
 
+	const apiFetch = useApiFetch();
+
 	useEffect(() => {
 		const getDepartments = async () => {
 			try {
-				const res = await fetch("/api/news/departments");
+				const res = await apiFetch("/api/news/departments", {
+					method: "GET",
+				});
+
+				if (!res) {
+					return;
+				}
 
 				if (!res.ok) {
 					throw new Error(`Failed to fetch departments: ${res.status}`);
@@ -35,8 +44,9 @@ const NewsView = () => {
 				setDepartments([]);
 			}
 		};
+
 		getDepartments();
-	}, []);
+	}, [apiFetch]);
 
 	useEffect(() => {
 		const getNews = async () => {
@@ -45,7 +55,13 @@ const NewsView = () => {
 					? `/api/news?page=${page}&pageSize=5&department=${encodeURIComponent(selectedDepartment)}`
 					: `/api/news?page=${page}&pageSize=5`;
 
-				const res = await fetch(query);
+				const res = await apiFetch(query, {
+					method: "GET",
+				});
+
+				if (!res) {
+					return;
+				}
 
 				if (!res.ok) {
 					throw new Error(`Failed to fetch news: ${res.status}`);
@@ -63,8 +79,9 @@ const NewsView = () => {
 				setHasPreviousPage(false);
 			}
 		};
+
 		getNews();
-	}, [page, selectedDepartment]);
+	}, [page, selectedDepartment, apiFetch]);
 
 	const toggleRead = (id: string) => {
 		setNewsItems((currentNewsItem) =>
@@ -126,6 +143,7 @@ const NewsView = () => {
 		<>
 			<div className="news-view-container" data-testid="news-view">
 				<h3 className="news-title">Nyhetsflöde</h3>
+
 				<NewsFilter
 					selectedDepartment={selectedDepartment}
 					departments={departments}
@@ -135,6 +153,7 @@ const NewsView = () => {
 						setSelectedNewsIndex(null);
 					}}
 				/>
+
 				{newsItems.length === 0 ? (
 					<p className="empty-filter-message" data-testid="news-empty-message">
 						Inga nyheter hittades för valt filter
@@ -152,6 +171,7 @@ const NewsView = () => {
 						))}
 					</ul>
 				)}
+
 				<div className="pagination-button-container">
 					<button
 						className="pagination-button"
@@ -161,6 +181,7 @@ const NewsView = () => {
 					>
 						Föregående
 					</button>
+
 					<button
 						className="pagination-button"
 						onClick={goToNextPage}
@@ -170,6 +191,7 @@ const NewsView = () => {
 						Nästa
 					</button>
 				</div>
+
 				{selectedNews && (
 					<NewsDetailView
 						selectedNews={selectedNews}

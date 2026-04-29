@@ -30,7 +30,7 @@ public class JwtService : IJwtService
         {
             new Claim(ClaimTypes.NameIdentifier, user["_id"].ToString()),
             new Claim(ClaimTypes.Email, user["email"].AsString),
-            new Claim(ClaimTypes.Role, "employee")
+            new Claim(ClaimTypes.Role, user["type_of_user"].AsString)
         };
 
         var token = new JwtSecurityToken(

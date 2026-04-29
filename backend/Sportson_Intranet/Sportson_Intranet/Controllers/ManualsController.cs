@@ -10,7 +10,9 @@ using System.Text.Json.Serialization;
 namespace Sportson_Intranet.Controllers;
 
 [Route("api/[controller]")]
+
 [ApiController]
+[Authorize(Roles = "employee")]
 
     public class ManualsController : ControllerBase
     {

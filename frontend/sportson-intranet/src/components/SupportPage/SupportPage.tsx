@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./SupportPage.css";
 import type { SupportResponse, SupportIssue } from "./types";
 import SupportIssueModal from "./SupportIssueModal";
 import AddIssueModal from "./AddIssueModal";
 import { PlusCircle } from "react-feather";
+import { useApiFetch } from "../../hooks/useApiFetch";
 
 const SupportPage = () => {
   const [data, setData] = useState<SupportResponse | null>(null);
@@ -12,11 +13,20 @@ const SupportPage = () => {
   const [selectedIssue, setSelectedIssue] = useState<SupportIssue | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  const fetchSupportData = async () => {
+  const apiFetch = useApiFetch();
+
+  const fetchSupportData = useCallback(async () => {
     try {
+      setLoading(true);
       setError("");
 
-      const response = await fetch("/api/support/issues");
+      const response = await apiFetch("/api/support/issues", {
+        method: "GET",
+      });
+
+      if (!response) {
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Failed to fetch support data");
@@ -33,11 +43,11 @@ const SupportPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiFetch]);
 
   useEffect(() => {
     fetchSupportData();
-  }, []);
+  }, [fetchSupportData]);
 
   if (loading) {
     return <h1 className="support-h1">Loading...</h1>;
@@ -70,6 +80,7 @@ const SupportPage = () => {
             </th>
           </tr>
         </thead>
+
         <tbody>
           {data?.issues.map((issue) => (
             <tr
@@ -81,7 +92,9 @@ const SupportPage = () => {
               <td>{issue.fields.summary}</td>
               <td>{issue.fields.customfield_10001?.name ?? "-"}</td>
               <td
-                className={`status-cell status-${issue.fields.status.name.toLowerCase().replace(/\s+/g, "-")}`}
+                className={`status-cell status-${issue.fields.status.name
+                  .toLowerCase()
+                  .replace(/\s+/g, "-")}`}
               >
                 {issue.fields.status.name}
               </td>
