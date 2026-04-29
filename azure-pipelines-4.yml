@@ -15,9 +15,6 @@ variables:
   azureSubscription: 'AzureServiceConnection'
 
 stages:
-  # =========================================
-  # BUILD
-  # =========================================
   - stage: Build
     displayName: 'Build frontend + backend'
     jobs:
@@ -26,7 +23,6 @@ stages:
         displayName: 'Build frontend, embed in backend, publish'
         steps:
 
-          # ---------- FRONTEND ----------
           - task: UseNode@1
             displayName: 'Use Node 20'
             inputs:
@@ -36,12 +32,10 @@ stages:
             displayName: 'npm install'
             workingDirectory: $(frontendPath)
 
-          # Vite builds directly into backend/wwwroot (configured in vite.config.ts)
           - script: npm run build
             displayName: 'npm run build (outputs to backend/wwwroot)'
             workingDirectory: $(frontendPath)
 
-          # ---------- BACKEND ----------
           - task: UseDotNet@2
             displayName: 'Use .NET 10 SDK'
             inputs:
@@ -58,15 +52,21 @@ stages:
           - script: dotnet publish $(backendProject) --configuration $(buildConfiguration) --no-build --output $(Build.ArtifactStagingDirectory)/app
             displayName: 'dotnet publish (includes wwwroot)'
 
+          - task: ArchiveFiles@2
+            displayName: 'Zip published app'
+            inputs:
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
+              includeRootFolder: false
+              archiveType: 'zip'
+              archiveFile: '$(Build.ArtifactStagingDirectory)/SportsonApp.zip'
+              replaceExistingArchive: true
+
           - task: PublishPipelineArtifact@1
             displayName: 'Upload artifact'
             inputs:
-              targetPath: '$(Build.ArtifactStagingDirectory)/app'
+              targetPath: '$(Build.ArtifactStagingDirectory)/SportsonApp.zip'
               artifact: 'drop'
 
-  # =========================================
-  # DEPLOY (endast main)
-  # =========================================
   - stage: Deploy
     displayName: 'Deploy to Azure'
     dependsOn: Build
@@ -86,4 +86,4 @@ stages:
                     azureSubscription: $(azureSubscription)
                     appType: 'webApp'
                     appName: $(appName)
-                    package: '$(Pipeline.Workspace)/drop'
+                    package: '$(Pipeline.Workspace)/drop/SportsonApp.zip'
