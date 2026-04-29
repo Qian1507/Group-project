@@ -50,11 +50,9 @@ To run the backend locally, you need:
    dotnet restore
    ```
 
-3. Create a local environment file from the example:
-
-   ```bash
-   cp .env.example .env.local
-   ```
+3. Configure local secrets (see Section 4.3 for details):
+   - Use **user secrets** (recommended), or
+   - Add values to `appsettings.Development.json` (local only, never commit)
 
 4. Fill in the required values in .env.local (MongoDB connection string, DB name, etc.).
 
@@ -103,37 +101,36 @@ Configuration keys in `appsettings*.json`:
 > In environment variables, ASP.NET Core maps double underscores `__` to colons `:`  
 > For example: `MongoDb__ConnectionString` → `MongoDb:ConnectionString`.   
 
-### 4.3 Local configuration via `.env.local`
+### 4.3 Local configuration
 
-For local development, we use an env file to provide configuration values as environment variables.
+For local development, use one of these approaches:
 
-1. From the `backend` folder, create a local env file:
+**Option 1: User Secrets (recommended)**
 
-   ```bash
-   cd backend
-   cp .env.example .env.local
-   ```
+```bash
+cd backend/Sportson_Intranet/Sportson_Intranet
+dotnet user-secrets set "MongoDb:ConnectionString" "mongodb+srv://..."
+dotnet user-secrets set "MongoDb:DatabaseName" "sportson-dev"
+dotnet user-secrets set "Jwt:Key" "local-dev-secret-key"
+```
 
-2. Open `.env.local` and set the required values (example):
+**Option 2: appsettings.Development.json (local only)**
 
-   ```env
-   MongoDb__ConnectionString=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority
-   MongoDb__DatabaseName=sportson-dev
+Add sensitive values to `appsettings.Development.json` (ensure it's in `.gitignore`):
 
-   Jwt__Issuer=https://localhost
-   Jwt__Audience=sportson-api
-   Jwt__Key=local-dev-secret-key-change-this
-   ```
+```json
+{
+  "MongoDb": {
+    "ConnectionString": "mongodb+srv://...",
+    "DatabaseName": "sportson-dev"
+  },
+  "Jwt": {
+    "Key": "local-dev-secret-key"
+  }
+}
+```
 
-   MongoDb__ConnectionString / MongoDb__DatabaseName configure the MongoDB Atlas connection.
-
-   These values must be correctly set for the backend to start without connection errors and to access MongoDB collections.
-   - `Jwt__*` values are for **local development only**.
-
-3. Make sure `.env.local` is ignored by Git and never committed (see `.gitignore`).
-
-Non-secret local values can live in `appsettings.Development.json`, but secrets (connection strings, keys) should only be stored in `.env.local` or your local environment.
-
+> Never commit real secrets to source control.
 ### 4.4 Azure configuration (Key Vault + App Service)
 
 In Azure:
@@ -178,7 +175,7 @@ This section describes the role and structure of the database in the system
 - Define domain models mapping to MongoDB documents.
 - Encapsulate all MongoDB access behind repositories/services.
 - Enforce validation and business rules before reading/writing data.
-- Ensure that the frontend and other clients **never** talk directly to MongoDB.
+- - Ensure that the frontend and other clients communicate with the database **only through the backend API**, never directly.
 
 ---
 
@@ -324,60 +321,38 @@ A PR into `Dev` should only be completed when the CI run is **green**.
 
 ## 9. API Overview (Business)
 
-This section gives a **business-level** overview of the main API areas
+The backend exposes APIs for the following business areas:
 
-Typical business areas:
+- **News (Nyheter)**
+  - List and manage news items
 
-- **Products**
-  - Browse catalog
-  - View product details
+- **Campaigns (Kampanjer)**
+  - View and manage promotional campaigns
 
-- **Orders**
-  - Create new order
-  - View order status
+- **Order Central (OrderCentral)**
+  - Create and track orders
+  - Order management functionality
 
-- **Users / Accounts**
-  - User profile / account-related operations (if implemented)
+- **Store Service (Butiksservice)**
+  - Store-related operations and services
 
-- **News / Content**
-  - List news items
-  - Manage content (if admin features exist)
+- **Suppliers (Leverantörer)**
+  - Supplier information and management
 
-For the full, up-to-date list of endpoints (including routes, methods, and schemas), see **Swagger** (Section 10).
+- **Contacts (Kontakter)**
+  - Contact management
+
+- **Support**
+  - Support-related functionality
+
+For the full list of endpoints, see **Swagger** (Section 10).
 
 ---
 
 ## 10. Health Checks & Swagger
 
-### 10.1 Health checks
 
-If health checks are implemented:
-
-- Health endpoint example:
-
-  ```http
-  GET /health
-  ```
-
-- Expected:
-
-  - HTTP `200 OK`
-  - Simple JSON payload, e.g.:
-
-    ```json
-    {
-      "status": "Healthy"
-    }
-    ```
-
-- May include:
-  - Application liveness
-  - Database connectivity
-  - Other external dependencies
-
-This endpoint is useful for local diagnostics and for readiness/liveness probes in container/orchestration environments.
-
-### 10.2 Swagger (API documentation)
+### 10.1 Swagger (API documentation)
 
 If Swagger is enabled:
 
@@ -440,15 +415,24 @@ High-level structure of the backend project:
 Adjust folder names/descriptions to match your actual solution if they differ.
 ---
 
-## 13. Cloud Hosting & Database Decision
+## 13. Cloud Hosting & Database
 
 ### Azure App Service
 
-Azure App Service is used in this project to host and run the backend API in the cloud. It allows the team to deploy the ASP.NET Web API without managing servers manually. App Service provides built-in capabilities such as managed hosting, automatic scaling, secure HTTPS endpoints, logging, and seamless integration with Azure DevOps CI/CD pipelines. This enables faster deployments and reliable application performance.
+The backend is hosted on **Azure App Service**, a fully managed platform that provides:
+- Automatic deployment via Azure DevOps CI/CD
+- Built-in HTTPS, logging, and diagnostics
+- Easy integration with other Azure services (Key Vault, Application Insights)
+
+This eliminates the need to manage servers manually and enables rapid deployments.
 
 ### MongoDB Atlas
 
-MongoDB Atlas was chosen as the database solution because it is a fully managed cloud database service that is easy to configure and scale. It offers a free tier, making it cost-effective for development and testing environments. Atlas supports automatic scaling, backups, and high availability across regions. It integrates easily with the backend using a connection string and works well with cloud platforms like Azure. This makes it a flexible and scalable choice for storing application data.
+**MongoDB Atlas** is used as the cloud database because:
+- Fully managed NoSQL database with automatic scaling and backups
+- Easy integration with .NET via connection string
+- Free tier available for development and testing
+- Multi-region support and high availability
 
-
+Atlas runs independently but integrates seamlessly with Azure-hosted applications.
 
