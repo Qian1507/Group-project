@@ -1,10 +1,13 @@
 import NewsView from "../NewsView/NewsView";
 import "./LandingPageGrid.css";
+import HeroSlider from "../HeroSlider/HeroSlider";
 
 const LandingPageGrid = () => {
 	return (
 		<div className="landing-page-grid">
-			<div className="news-slider-container">news slider</div>
+			<div className="news-slider-container">
+				<HeroSlider />
+			</div>
 			<div className="news-view-container">
 				<NewsView />
 			</div>
