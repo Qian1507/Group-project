@@ -371,6 +371,7 @@ If Swagger is enabled:
 ## 11. Deployment Notes
 
 This section summarizes how the backend is deployed in Azure and how production configuration is managed securely.
+The frontend production build is copied into the backend `wwwroot/` folder, allowing the backend to serve the SPA as static files in Azure App Service.
 
 - The backend is deployed to **Azure App Service**.  
 - Deployment is triggered **automatically** through Azure DevOps when:
@@ -394,26 +395,23 @@ Any changes to production configuration are made in Azure (App Service + Key Vau
 
 High-level structure of the backend project:
 
-- `Controllers/`  
-  - API controllers that define HTTP endpoints and handle HTTP requests/responses.
+- `Controllers/`
+  - API controllers that define HTTP endpoints and handle HTTP requests and responses.
 
-- `Models/`  
+- `Models/`
   - Domain models and DTOs representing data used across the API.
 
-- `Services/`  
+- `Services/`
   - Business logic, domain services, and application orchestration.
 
-- `Repositories/`  
-  - Data access layer for MongoDB (queries, collection access).
+- `wwwroot/`
+  - Static files served by the backend application.
+  - In production, the built frontend files are copied here and served by ASP.NET Core.
 
-- `Configuration/` (if present)  
-  - Configuration classes, options patterns, and dependency injection setup.
-
-- `Tests/` (if present)  
+- `Tests/` 
   - Unit and integration tests for backend components.
 
-Adjust folder names/descriptions to match your actual solution if they differ.
----
+Adjust folder names and descriptions to match the actual solution structure if they differ.
 
 ## 13. Cloud Hosting & Database
 
