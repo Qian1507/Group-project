@@ -4,6 +4,7 @@ import { SideMenu } from '../pages/SideMenu';
 import { NewsPage } from '../pages/NewsPage';
 import { ManualsPage } from '../pages/ManualsPage';
 import { user } from '../testData/users';
+import { setupDefaultApiMocks } from './apiMocks';
 
 type Pages = {
     loginPage: LoginPage;
@@ -14,6 +15,10 @@ type Pages = {
 };
 
 export const test = base.extend<Pages>({
+    page: async ({ page }, use) => {
+        await setupDefaultApiMocks(page);
+        await use(page);
+    },
     loginPage: async ({ page }, use) => {
         await use(new LoginPage(page));
     },
