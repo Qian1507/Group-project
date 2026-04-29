@@ -1,21 +1,33 @@
-# 🚀 Sportson – Sports E‑Commerce Platform on Azure
+# 🚀 Sportson – Internal Management Platform on Azure
 
-Sportson is a fullstack, cloud‑native sports e‑commerce platform built with a DevOps‑first approach using React, .NET 10, MongoDB Atlas, and Azure CI/CD pipelines.
+Sportson is a fullstack, cloud-native internal management platform (intranet) built with a DevOps-first approach using React, .NET 10, MongoDB Atlas, and Azure CI/CD pipelines.
 
 ---
 
 ## 1. Overview
 
-Sportson is a **sports e‑commerce web application** for browsing and buying sporting goods, implemented as a cloud‑native fullstack system with a DevOps‑first approach.  
+Sportson is an **internal business management application** for handling sports-related business operations, implemented as a cloud-native fullstack system with a DevOps-first approach.
+
 It consists of a **React + TypeScript** frontend, a **.NET 10 Web API** backend, and a **MongoDB Atlas** cloud database, all deployed on **Azure App Service** and automated through **Azure DevOps CI/CD pipelines**.
 
-The system showcases:
+### Core Business Areas
+
+- **News (Nyheter)** – Publish and manage news items
+- **Campaigns (Kampanjer)** – Create and track promotional campaigns
+- **Order Central (OrderCentral)** – Order processing and management
+- **Store Service (Butiksservice)** – Store-related operations
+- **Suppliers (Leverantörer)** – Supplier information and management
+- **Contacts (Kontakter)** – Contact management
+- **Support** – Support and helpdesk functionality
+
+### Technical Highlights
 
 - Git-based workflows with **protected branches** and **task-based feature branches**
 - **Continuous Integration & Continuous Deployment (CI/CD)**
 - **Cloud-native hosting** using Azure PaaS
 - **Traceable development** via Azure Boards work items
 
+---
 ### 1.1 Architecture Overview (Runtime)
 
 ```text
