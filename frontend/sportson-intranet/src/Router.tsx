@@ -8,6 +8,7 @@ import SupportPage from "./components/SupportPage/SupportPage";
 import Campaigns from "./components/Campaigns/Campaigns";
 
 import OrderCentral from "./components/OrderCentral/OrderCentral";
+import Suppliers from "./components/Suppliers/Suppliers";
 
 type RouterProps = {
 	isLoggedIn: boolean;
@@ -42,7 +43,7 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
 					<Route path="/campaigns" element={<Campaigns />} />
 					<Route path="/service" element={<ManualsPage />} />
 					<Route path="/ordercentral" element={<OrderCentral />} />
-					<Route path="/suppliers" element={<TemporaryPage />} />
+					<Route path="/suppliers" element={<Suppliers />} />
 					<Route path="/contacts" element={<TemporaryPage />} />
 					<Route path="/support" element={<SupportPage />} />
 				</Route>
