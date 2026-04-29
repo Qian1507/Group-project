@@ -28,9 +28,6 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 			const data = await res.json();
 
 			if (data.success) {
-				console.log(data);
-				console.log("Login Ok");
-
 				sendLoginStatus({
 					user: true,
 					role: data.role,
@@ -39,55 +36,51 @@ function LoginPage({ sendLoginStatus }: LoginPageProps) {
 				setEmail("");
 				setPassword("");
 				setLoginMessage("");
-				console.log(data.role);
+
 				if (data.role === "partner") {
-					console.log("reeee");
 					navigate("/ordercentral", { replace: true });
 				} else {
 					navigate("/", { replace: true });
 				}
 			} else {
-				console.log("Login fail");
 				setEmail("");
 				setPassword("");
-				setLoginMessage("Wrong email or password");
+				setLoginMessage("Fel lösenord eller epost");
 			}
 		} catch (err) {
 			console.log("fail", err);
-			setLoginMessage("An error occurred, try again");
+			setLoginMessage("Ett Fel inträffade, försök igen");
 		}
 	};
 
 	return (
 		<div className="login-component">
-			<h1 className="h1-title">Sportson Intranet</h1>
+			<h1 className="h1-title">Sportson Intranät</h1>
 
 			<div className="error-msg">
-				{loginMessage && (
-					<span className="login-fail">{loginMessage}</span>
-				)}
+				{loginMessage && <span className="login-fail">{loginMessage}</span>}
 			</div>
 
 			<form onSubmit={handleLogin}>
 				<div className="login-fields">
-					<label className="login-label">Email</label>
+					<label className="login-label">Epost</label>
 					<input
 						className="login-inputs"
 						type="email"
 						autoComplete="email"
 						value={email}
 						onChange={(e) => setEmail(e.target.value)}
-						placeholder="user@sportson.se"
+						placeholder="användare@sportson.se"
 					/>
 
-					<label className="login-label">Password</label>
+					<label className="login-label">Lösenord</label>
 					<input
 						className="login-inputs"
 						type="password"
 						autoComplete="current-password"
 						value={password}
 						onChange={(e) => setPassword(e.target.value)}
-						placeholder="password"
+						placeholder="lösenord"
 					/>
 
 					<button className="login-btn" type="submit">
