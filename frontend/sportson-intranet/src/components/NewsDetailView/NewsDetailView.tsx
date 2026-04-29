@@ -29,10 +29,14 @@ const NewsDetailView = ({
   }, []);
 
   return createPortal(
-    <div className="news-detail-container">
+    <div className="news-detail-container" data-testid="news-detail-modal">
       <div className="content-container">
         <div className="news-detail-img-container">
-          <button className="close-details-button" onClick={onClose}>
+          <button
+            className="close-details-button"
+            onClick={onClose}
+            aria-label="Stäng nyhet"
+          >
             Stäng
           </button>
           <div className="navigate-button-container">
@@ -40,6 +44,7 @@ const NewsDetailView = ({
               className="navigate-button"
               onClick={onPrevious}
               disabled={isFirstNews}
+              aria-label="Föregående nyhet"
             >
               {"<"}
             </button>
@@ -47,6 +52,7 @@ const NewsDetailView = ({
               className="navigate-button"
               onClick={onNext}
               disabled={isLastNews}
+              aria-label="Nästa nyhet"
             >
               {">"}
             </button>
@@ -60,8 +66,10 @@ const NewsDetailView = ({
           )}
         </div>
         <div className="news-detail-text-container">
-          <h3>{selectedNews.title}</h3>
-          <p className="p-text-container">{selectedNews.content}</p>
+          <h3 data-testid="news-detail-title">{selectedNews.title}</h3>
+          <p className="p-text-container" data-testid="news-detail-content">
+            {selectedNews.content}
+          </p>
         </div>
       </div>
     </div>,

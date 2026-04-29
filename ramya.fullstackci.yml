@@ -1,0 +1,81 @@
+trigger:
+  branches:
+    include:
+      - ramya-fullstack-ci  
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'Release'
+  solutionPath: 'backend/Sportson_Intranet/Sportson_Intranet.slnx'
+  projectPath: 'backend/Sportson_Intranet/Sportson_Intranet/Sportson_Intranet.csproj'
+  frontendDir: 'frontend/sportson-intranet'
+
+steps:
+- checkout: self
+
+# =========================
+# FRONTEND BUILD (Vite → wwwroot)
+# =========================
+- task: NodeTool@0
+  displayName: 'Install Node.js'
+  inputs:
+    versionSpec: '20.x'
+
+- script: |
+    echo "Installing frontend dependencies..."
+    npm install
+
+    echo "Building frontend directly into backend wwwroot..."
+    npm run build
+  displayName: 'Build frontend'
+  workingDirectory: '$(frontendDir)'
+
+# Debug 
+- script: |
+    echo "Checking wwwroot content"
+    ls -la backend/Sportson_Intranet/Sportson_Intranet/wwwroot
+  displayName: 'Debug wwwroot'
+
+# =========================
+# BACKEND BUILD
+# =========================
+- task: UseDotNet@2
+  displayName: 'Install .NET SDK'
+  inputs:
+    packageType: 'sdk'
+    version: '10.0.x'
+
+- script: dotnet restore $(solutionPath)
+  displayName: 'Restore backend'
+
+- script: dotnet build $(solutionPath) --configuration $(buildConfiguration) --no-restore
+  displayName: 'Build backend'
+
+# =========================
+# PUBLISH APP
+# =========================
+- script: |
+    dotnet publish $(projectPath) \
+      --configuration $(buildConfiguration) \
+      --no-build \
+      --output $(Build.ArtifactStagingDirectory)/app
+  displayName: 'Publish app'
+
+# Zip artifact
+- task: ArchiveFiles@2
+  displayName: 'Create zip artifact'
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/app'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
+    replaceExistingArchive: true
+
+# Publish artifact
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish artifact'
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/SportsonFullApp.zip'
+    artifact: 'fullstack-app'

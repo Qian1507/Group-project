@@ -1,9 +1,24 @@
 html {
   background-color: black;
+  scrollbar-gutter: stable;
+}
+
+@font-face {
+  font-family: "FS Emeric";
+  src: url("./assets/fonts/FSEmeric-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "FS Emeric";
+  src: url("./assets/fonts/FSEmeric-Core.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
 }
 
 body {
-  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-family: "FS Emeric", sans-serif;
   margin: 0;
 }
 

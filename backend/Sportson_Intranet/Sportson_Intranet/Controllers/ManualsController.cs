@@ -49,9 +49,8 @@ namespace Sportson_Intranet.Controllers;
         if (manual == null || string.IsNullOrEmpty(manual["url"].AsString))
             return NotFound();
 
-        var basePath = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
 
-        var filePath = Path.Combine(basePath, "Assets", "Manuals", manual["url"].AsString);
+        var filePath = Path.Combine(_env.ContentRootPath, "Assets", "Manuals", manual["url"].AsString);
 
        if (!System.IO.File.Exists(filePath))
             return NotFound();

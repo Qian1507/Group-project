@@ -1,16 +1,22 @@
 .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 50px;
   border-bottom: 1px solid #ffcc01da;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 4px 16px;
+  background-color: black;
+  z-index: 1000;
+  flex-shrink: 0;
 }
 
 .header-logo {
   width: 107px;
   height: 34px;
-  margin-top: 10px;
   align-self: center;
 }
 
