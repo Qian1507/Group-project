@@ -142,17 +142,19 @@ const NewsView = () => {
 	return (
 		<>
 			<div className="news-view-container" data-testid="news-view">
-				<h3 className="news-title">Nyhetsflöde</h3>
+				<div className="news-header-container">
+					<h3 className="news-title">Nyhetsflöde</h3>
 
-				<NewsFilter
-					selectedDepartment={selectedDepartment}
-					departments={departments}
-					onSelectedDepartment={(department) => {
-						setSelectedDepartment(department);
-						setPage(1);
-						setSelectedNewsIndex(null);
-					}}
-				/>
+					<NewsFilter
+						selectedDepartment={selectedDepartment}
+						departments={departments}
+						onSelectedDepartment={(department) => {
+							setSelectedDepartment(department);
+							setPage(1);
+							setSelectedNewsIndex(null);
+						}}
+					/>
+				</div>
 
 				{newsItems.length === 0 ? (
 					<p className="empty-filter-message" data-testid="news-empty-message">

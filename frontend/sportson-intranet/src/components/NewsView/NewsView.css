@@ -1,48 +1,55 @@
 .news-view-container {
-  width: 50vw;
+	width: 50vw;
 }
 
 .news-title {
-  color: rgb(255, 254, 247);
+	color: rgb(255, 254, 247);
+	margin: unset;
 }
 
 .empty-filter-message {
-  color: white;
+	color: white;
 }
 
 .news-list {
-  padding: 0;
+	padding: 0;
 }
 
 .news-list-item {
-  list-style-type: none;
+	list-style-type: none;
 }
 
 .pagination-button-container {
-  display: flex;
-  justify-content: space-between;
-  margin: 30px 14px;
+	display: flex;
+	justify-content: space-between;
+	margin: 30px 14px;
 }
 
 .pagination-button {
-  background-color: rgba(109, 109, 109, 0.636);
-  color: #ffcc01;
-  font-size: 12px;
-  font-weight: 600;
-  width: 90px;
-  padding: 8px;
-  border-radius: 20px;
+	background-color: rgba(109, 109, 109, 0.636);
+	color: #ffcc01;
+	font-size: 12px;
+	font-weight: 600;
+	width: 90px;
+	padding: 8px;
+	border-radius: 20px;
 }
 
 .pagination-button:hover {
-  color: white;
+	color: white;
 }
 
 .pagination-button:active {
-  color: #ffcc01;
+	color: #ffcc01;
 }
 
 .pagination-button:disabled {
-  background-color: rgba(125, 125, 125, 0.69);
-  color: rgba(138, 138, 138, 0.94);
+	background-color: rgba(125, 125, 125, 0.69);
+	color: rgba(138, 138, 138, 0.94);
+}
+
+.news-header-container {
+	display: flex;
+	justify-content: space-between;
+	padding: 0 3px 0 3px;
 }
