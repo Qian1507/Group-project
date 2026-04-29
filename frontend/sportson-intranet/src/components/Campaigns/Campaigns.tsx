@@ -55,7 +55,7 @@ function Campaigns() {
 							<div className="event-wrapper-campaign">
 								<img
 									className="campaign-info-img"
-									src="https://hips.hearstapps.com/hmg-prod/images/funny-cat-names-66a950ea702f3.jpg?crop=0.473xw:1.00xh;0.383xw,0&resize=1200:*"
+									src="https://images.unsplash.com/photo-1506316940527-4d1c138978a0?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 								/>
 								<div className="info-month-wrapper">
 									<span className="event-info-title">
@@ -75,7 +75,7 @@ function Campaigns() {
 							<div className="event-wrapper-campaign">
 								<img
 									className="campaign-info-img"
-									src="https://hips.hearstapps.com/hmg-prod/images/funny-cat-names-66a950ea702f3.jpg?crop=0.473xw:1.00xh;0.383xw,0&resize=1200:*"
+									src="https://images.unsplash.com/photo-1758520144658-c87be518b87e?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
 								/>
 								<div className="info-month-wrapper">
 									<span className="event-info-title">Party hos Bengt!</span>
