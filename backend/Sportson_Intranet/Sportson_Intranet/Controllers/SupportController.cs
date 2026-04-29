@@ -9,7 +9,7 @@ namespace Sportson_Intranet.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize(Roles = "employee")]
+[Authorize(Roles = "employee,partner")]
 public class SupportController : ControllerBase
 {
     private readonly IJiraService _jiraService;

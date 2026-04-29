@@ -10,6 +10,7 @@ import OrderCentral from "./components/OrderCentral/OrderCentral";
 import ForbiddenPage from "./components/ForbiddenPage/ForbiddenPage";
 import { checkLoginStatus } from "./utils/auth";
 import PartnerOrderCentralPage from "./components/PartnerOrderCentralPage/PartnerOrderCentralPage";
+import PartnerSupportPage from "./components/PartnerSupportPage/PartnerSupportPage";
 
 type RouterProps = {
   isLoggedIn: boolean;
@@ -72,6 +73,13 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
           ) : (
             <Navigate to="/login" replace />
           )
+        }
+      />
+
+      <Route
+        path="/partner/support"
+        element={
+          isLoggedIn ? <PartnerSupportPage /> : <Navigate to="/login" replace />
         }
       />
 
