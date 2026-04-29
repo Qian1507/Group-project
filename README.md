@@ -373,8 +373,10 @@ These values are never committed to source code. They are resolved securely at r
 This project is deployed to multiple Azure App Service instances:
 
 - `https://sportsonproject-apezhqe3gtd3f0dm.westeurope-01.azurewebsites.net`
-- `https://sportson-project-ekdahra4a8f3dqag.westeurope-01.azurewebsites.net/`
+- `https://sportson-project-ekdahra4a8f3dqag.westeurope-01.azurewebsites.net`
+- `https://groupproject.azurewebsites.net`
 - `https://<app-name-3>.azurewebsites.net`
+
 
 > The frontend is served as static files from the same App Service that hosts the backend API.
 
