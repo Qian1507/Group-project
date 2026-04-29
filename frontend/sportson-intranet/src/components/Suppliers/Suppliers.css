@@ -1,0 +1,68 @@
+.supplier-container {
+  color: white;
+  width: 80vw;
+}
+
+.s-nav {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.s-menu {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.s-menu li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.s-menu-button {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.s-menu-button:hover {
+  color: #ffcc01;
+}
+
+.s-menu-button:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.s-menu-button-active {
+  color: #ffcc01;
+  border-bottom-color: #ffcc01;
+}
+
+.supplier-card-container {
+  background-color: rgb(36, 36, 36);
+  border: 2px solid rgba(228, 228, 228, 0.062);
+  border-radius: 8px;
+  color: white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 12px;
+  min-height: 40vh;
+  padding: 30px;
+}

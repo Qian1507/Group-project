@@ -3,148 +3,153 @@ import "./ManualsPage.css";
 import { useApiFetch } from "../../hooks/useApiFetch";
 
 type Manual = {
-  id: string;
-  brand: string;
-  name: string;
-  url: string;
+	id: string;
+	brand: string;
+	name: string;
+	url: string;
 };
 
 function ManualsPage() {
-  const [allManuals, setAllManuals] = useState<Manual[]>([]);
-  const [manuals, setManuals] = useState<Manual[]>([]);
-  const [error, setError] = useState("");
+	const [allManuals, setAllManuals] = useState<Manual[]>([]);
+	const [manuals, setManuals] = useState<Manual[]>([]);
+	const [error, setError] = useState("");
 
-  const apiFetch = useApiFetch();
+	const apiFetch = useApiFetch();
 
-  useEffect(() => {
-    const fetchManuals = async () => {
-      try {
-        setError("");
+	useEffect(() => {
+		const fetchManuals = async () => {
+			try {
+				setError("");
 
-        const res = await apiFetch("/api/manuals", {
-          method: "GET",
-        });
+				const res = await apiFetch("/api/manuals", {
+					method: "GET",
+				});
 
-        if (!res) {
-          return;
-        }
+				if (!res) {
+					return;
+				}
 
-        if (!res.ok) {
-          throw new Error("Failed to fetch manuals");
-        }
+				if (!res.ok) {
+					throw new Error("Failed to fetch manuals");
+				}
 
-        const data: Manual[] = await res.json();
-        const sortedManuals = [...data].sort((a, b) =>
-          a.brand.localeCompare(b.brand),
-        );
+				const data: Manual[] = await res.json();
 
-        setAllManuals(sortedManuals);
-        setManuals(sortedManuals);
-      } catch (err) {
-        if (err instanceof Error) {
-          setError(err.message);
-        } else {
-          setError("Something went wrong");
-        }
-      }
-    };
+				const sortedManuals = [...data].sort((a, b) =>
+					a.brand.localeCompare(b.brand),
+				);
 
-    fetchManuals();
-  }, [apiFetch]);
+				setAllManuals(sortedManuals);
+				setManuals(sortedManuals);
+			} catch (err) {
+				if (err instanceof Error) {
+					setError(err.message);
+				} else {
+					setError("Something went wrong");
+				}
+			}
+		};
 
-  const searchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value.toLowerCase();
+		fetchManuals();
+	}, [apiFetch]);
 
-    if (!query) {
-      setManuals(allManuals);
-      return;
-    }
+	const searchHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const query = e.target.value.toLowerCase();
 
-    const filtered = allManuals.filter((manual) =>
-      manual.brand.toLowerCase().includes(query),
-    );
+		if (!query) {
+			setManuals(allManuals);
+			return;
+		}
 
-    setManuals(filtered);
-  };
+		const filtered = allManuals.filter((manual) =>
+			manual.brand.toLowerCase().includes(query),
+		);
 
-  const groupedManuals = manuals.reduce(
-    (groups, manual) => {
-      const letter = manual.brand.charAt(0).toUpperCase();
+		setManuals(filtered);
+	};
 
-      if (!groups[letter]) {
-        groups[letter] = [];
-      }
+	const groupedManuals = manuals.reduce(
+		(groups, manual) => {
+			const letter = manual.brand.charAt(0).toUpperCase();
 
-      groups[letter].push(manual);
-      return groups;
-    },
-    {} as Record<string, Manual[]>,
-  );
+			if (!groups[letter]) {
+				groups[letter] = [];
+			}
 
-  const getManual = async (manual: Manual) => {
-    const res = await apiFetch(`/api/manuals/${manual.url}`, {
-      method: "GET",
-    });
+			groups[letter].push(manual);
+			return groups;
+		},
+		{} as Record<string, Manual[]>,
+	);
 
-    if (!res) {
-      return;
-    }
+	const getManual = async (manual: Manual) => {
+		try {
+			const res = await apiFetch(`/api/manuals/${manual.url}`, {
+				method: "GET",
+			});
 
-    if (!res.ok) {
-      const text = await res.text();
-      console.error("Backend error:", text);
-      return;
-    }
+			if (!res) {
+				return;
+			}
 
-    const blob = await res.blob();
+			if (!res.ok) {
+				const text = await res.text();
+				console.error("Backend error:", text);
+				return;
+			}
 
-    if (blob.size === 0) {
-      console.error("Empty PDF received");
-      return;
-    }
+			const blob = await res.blob();
 
-    const url = window.URL.createObjectURL(blob);
-    window.open(url);
-  };
+			if (blob.size === 0) {
+				console.error("Empty PDF received");
+				return;
+			}
 
-  if (error) {
-    return <h1 className="manuals-title">{error}</h1>;
-  }
+			const url = window.URL.createObjectURL(blob);
+			window.open(url);
+		} catch (err) {
+			console.error("Failed to open manual:", err);
+		}
+	};
 
-  return (
-    <div className="manuals-page">
-      <h1 className="manuals-title">Handböcker</h1>
+	if (error) {
+		return <h1 className="manuals-title">{error}</h1>;
+	}
 
-      <input
-        id="manual-input"
-        className="manual-search-input"
-        placeholder="search for manuals"
-        maxLength={10}
-        type="text"
-        onChange={searchHandler}
-      />
+	return (
+		<div className="manuals-page">
+			<h1 className="manuals-title">Handböcker</h1>
 
-      <ul className="manuals-list">
-        {Object.entries(groupedManuals).map(([letter, manuals]) => (
-          <li key={letter} className="manual-group">
-            <div className="brand-first-letter">{letter}:</div>
+			<input
+				id="manual-input"
+				className="manual-search-input"
+				placeholder="search for manuals"
+				maxLength={10}
+				type="text"
+				onChange={searchHandler}
+			/>
 
-            <ul className="manuals-render-list">
-              {manuals.map((manual) => (
-                <li
-                  key={manual.id}
-                  className="manual-li"
-                  onClick={() => getManual(manual)}
-                >
-                  {manual.brand}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+			<ul className="manuals-list">
+				{Object.entries(groupedManuals).map(([letter, manuals]) => (
+					<li key={letter} className="manual-group">
+						<div className="brand-first-letter">{letter}:</div>
+
+						<ul className="manuals-render-list">
+							{manuals.map((manual) => (
+								<li
+									key={manual.id}
+									className="manual-li"
+									onClick={() => getManual(manual)}
+								>
+									{manual.brand}
+								</li>
+							))}
+						</ul>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
 }
 
 export default ManualsPage;
