@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import LandingPage from "./components/LandingPage/Landingpage";
 import ManualsPage from "./components/ManualsPage/Manuals";
-import TemporaryPage from "./components/TemporaryPage/TemporaryPage";
 import LoginPage from "./components/loginpage/LoginPage";
 import LandingPageGrid from "./components/Grid/LandingPageGrid";
 import SupportPage from "./components/SupportPage/SupportPage";
@@ -15,6 +14,8 @@ import ForbiddenPage from "./components/ForbiddenPage/ForbiddenPage";
 import { checkLoginStatus } from "./utils/auth";
 import PartnerOrderCentralPage from "./components/PartnerOrderCentralPage/PartnerOrderCentralPage";
 import PartnerSupportPage from "./components/PartnerSupportPage/PartnerSupportPage";
+import Contacts from "./components/Contacts/Contacts";
+
 
 type RouterProps = {
   isLoggedIn: boolean;
@@ -98,7 +99,8 @@ const Router = ({ isLoggedIn, setIsLoggedIn }: RouterProps) => {
         <Route path="service" element={<ManualsPage />} />
         <Route path="ordercentral" element={<OrderCentral />} />
         <Route path="/suppliers" element={<Suppliers />} />
-        <Route path="contacts" element={<TemporaryPage />} />
+        <Route path="/contacts" element={<Contacts />} />
+
         <Route path="support" element={<SupportPage />} />
       </Route>
 
