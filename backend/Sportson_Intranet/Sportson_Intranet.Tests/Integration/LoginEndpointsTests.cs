@@ -23,7 +23,19 @@ public class LoginEndpointsTests
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         document.RootElement.GetProperty("success").GetBoolean().Should().BeTrue();
-        response.Headers.GetValues("Set-Cookie").Should().Contain(cookie => cookie.StartsWith("auth_token=test-jwt-token"));
+        factory.LoginService.LastEmail.Should().Be("employee@sportson.se");
+        factory.LoginService.LastPassword.Should().Be("password");
+        factory.JwtService.LastUser.Should().NotBeNull();
+        factory.JwtService.LastUser!["email"].AsString.Should().Be("employee@sportson.se");
+        var authCookie = response.Headers.GetValues("Set-Cookie")
+            .Should()
+            .ContainSingle(cookie => cookie.StartsWith("auth_token=test-jwt-token"))
+            .Subject;
+
+        var normalizedCookie = authCookie.ToLowerInvariant();
+        normalizedCookie.Should().Contain("httponly");
+        normalizedCookie.Should().Contain("samesite=strict");
+        normalizedCookie.Should().Contain("expires=");
     }
 
     [Fact]
@@ -42,6 +54,9 @@ public class LoginEndpointsTests
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         document.RootElement.GetProperty("success").GetBoolean().Should().BeFalse();
+        factory.LoginService.LastEmail.Should().Be("employee@sportson.se");
+        factory.LoginService.LastPassword.Should().Be("wrong");
+        factory.JwtService.LastUser.Should().BeNull();
         response.Headers.TryGetValues("Set-Cookie", out _).Should().BeFalse();
     }
 

@@ -32,12 +32,12 @@ async function stubbedLogin(
 }
 
 test.describe('Manuals', () => {
-    test('MANUALS-01: should show manuals list on load @smoke @manuals', async ({ manualsPage }) => {
+    test('MANUALS-01: should render manuals from the API on load @smoke @manuals', async ({ manualsPage }) => {
         await expect(manualsPage.view).toBeVisible();
         await expect(manualsPage.heading).toBeVisible();
         await expect(manualsPage.searchInput).toBeVisible();
-        await expect(manualsPage.list).toBeVisible();
-        await expect(manualsPage.items.first()).toBeVisible();
+        await expect(manualsPage.items).toHaveCount(1);
+        await expect(manualsPage.itemByBrand('Trek')).toBeVisible();
     });
 
     test('MANUALS-02: should group brands by first letter in alphabetical order @regression @manuals', async ({ page }) => {
@@ -156,12 +156,23 @@ test.describe('Manuals', () => {
 
         await expect(manualsPage.items).toHaveCount(1);
 
+        await page.evaluate(() => {
+            const originalOpen = window.open.bind(window);
+            (window as any).__openedUrls = [];
+            window.open = (url?: string | URL, target?: string, features?: string) => {
+                (window as any).__openedUrls.push(String(url));
+                return originalOpen(url, target, features);
+            };
+        });
+
         const [popup] = await Promise.all([
             page.waitForEvent('popup'),
             manualsPage.clickItem(0),
         ]);
 
         expect(pdfRouteHitCount).toBeGreaterThanOrEqual(1);
-        expect(popup.url()).toMatch(/^blob:/);
+        await popup.close();
+        const openedUrls = await page.evaluate(() => (window as any).__openedUrls as string[]);
+        expect(openedUrls[0]).toMatch(/^blob:/);
     });
 });

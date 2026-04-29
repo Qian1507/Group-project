@@ -45,22 +45,36 @@ async function stubbedLogin(
 }
 
 test.describe('News', () => {
-    test('NEWS-01: should show news list on load @smoke @news', async ({ newsPage }) => {
+    test('NEWS-01: should render news from the API on load @smoke @news', async ({ newsPage }) => {
         await expect(newsPage.view).toBeVisible();
-        await expect(newsPage.list).toBeVisible();
-        await expect(newsPage.cards.first()).toBeVisible();
+        await expect(newsPage.cards).toHaveCount(1);
+        await expect(newsPage.cardTitle(0)).toHaveText('Testnyhet');
+        await expect(newsPage.cardUnreadBadge(0)).toHaveText('OLÄST');
     });
 
-    test('NEWS-02: should open detail modal when clicking Läs mer @regression @news', async ({ newsPage }) => {
+    test('NEWS-02: should open and close detail modal with selected news content @regression @news', async ({ page }) => {
+        const selectedItem = makeItem({
+            id: 'detail-1',
+            title: 'Detaljerad nyhet',
+            content: 'Hela nyhetstexten visas i detaljvyn',
+        });
+        const newsPage = await stubbedLogin(page, async (route, request) => {
+            const url = new URL(request.url());
+            if (url.pathname === '/api/news/departments') {
+                await route.fulfill({ json: [] });
+                return;
+            }
+            await route.fulfill({ json: pagedResponse([selectedItem]) });
+        });
+
         await newsPage.openCardDetail(0);
         await expect(newsPage.detailModal).toBeVisible();
-        await expect(newsPage.detailTitle).toBeVisible();
-    });
+        await expect(newsPage.detailTitle).toHaveText('Detaljerad nyhet');
+        await expect(newsPage.detailContent).toHaveText('Hela nyhetstexten visas i detaljvyn');
 
-    test('NEWS-03: should close detail modal @regression @news', async ({ newsPage }) => {
-        await newsPage.openCardDetail(0);
         await newsPage.closeDetail();
         await expect(newsPage.detailModal).not.toBeVisible();
+        await expect(newsPage.cardTitle(0)).toHaveText('Detaljerad nyhet');
     });
 
     test('NEWS-04: should toggle unread badge when checkbox is clicked @regression @news', async ({ page }) => {

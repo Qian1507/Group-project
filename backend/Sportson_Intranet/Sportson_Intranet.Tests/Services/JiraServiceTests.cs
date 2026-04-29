@@ -51,7 +51,12 @@ public class JiraServiceTests
         result.Should().Be(returnedBody);
         handler.LastRequest.Should().NotBeNull();
         handler.LastRequest!.Method.Should().Be(HttpMethod.Get);
-        handler.LastRequest!.RequestUri!.ToString().Should().Contain("EXT-100");
+        handler.LastRequest!.RequestUri!.Host.Should().Be("jira.sportson.se");
+        handler.LastRequest!.RequestUri!.AbsolutePath.Should().Be("/rest/api/3/search/jql");
+
+        var decodedQuery = Uri.UnescapeDataString(handler.LastRequest!.RequestUri!.Query);
+        decodedQuery.Should().Contain("jql=cf[10071] = \"EXT-100\"");
+        decodedQuery.Should().Contain("fields=key,summary,status,customfield_10042,description,customfield_10001");
     }
 
     [Fact]
@@ -92,6 +97,7 @@ public class JiraServiceTests
 
         handler.LastRequest.Should().NotBeNull();
         handler.LastRequest!.Method.Should().Be(HttpMethod.Post);
+        handler.LastRequest!.RequestUri!.Host.Should().Be("jira.sportson.se");
         handler.LastRequest!.RequestUri!.AbsolutePath.Should().Be("/rest/api/3/issue");
         handler.LastRequest!.Headers.Authorization.Should().NotBeNull();
         handler.LastRequest!.Headers.Authorization!.Scheme.Should().Be("Basic");
@@ -110,6 +116,27 @@ public class JiraServiceTests
             .GetProperty("text")
             .GetString()
             .Should().Be("K key stuck");
+    }
+
+    [Theory]
+    [InlineData("IT", "e803c58d-a80c-4174-a915-076896d3f59f")]
+    [InlineData("Inköp", "728c7740-fa66-4e9e-a121-3520492e3070")]
+    [InlineData("Marknad", "12db9282-9ca0-447f-8d4d-8da0e9546df5")]
+    public async Task CreateIssueAsync_ShouldMapSupportedDepartments(string department, string expectedJiraValue)
+    {
+        var handler = new StubHttpMessageHandler(_ => new HttpResponseMessage(HttpStatusCode.Created));
+        var sut = CreateSut(handler);
+
+        await sut.CreateIssueAsync("EXT-100", "Broken keyboard", "K key stuck", department);
+
+        handler.LastRequestBody.Should().NotBeNullOrWhiteSpace();
+        using var document = JsonDocument.Parse(handler.LastRequestBody!);
+        document.RootElement
+            .GetProperty("fields")
+            .GetProperty("customfield_10001")
+            .GetString()
+            .Should()
+            .Be(expectedJiraValue);
     }
 
     private static JiraService CreateSut(HttpMessageHandler handler)

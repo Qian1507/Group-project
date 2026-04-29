@@ -1,4 +1,3 @@
-using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Authentication;
@@ -101,8 +100,15 @@ public sealed class FakeLoginService : ILoginService
 
     public Exception? ExceptionToThrow { get; set; }
 
+    public string? LastEmail { get; private set; }
+
+    public string? LastPassword { get; private set; }
+
     public Task<BsonDocument> LoginAsync(string email, string password)
     {
+        LastEmail = email;
+        LastPassword = password;
+
         if (ExceptionToThrow is not null)
         {
             throw ExceptionToThrow;
@@ -116,8 +122,11 @@ public sealed class FakeJwtService : IJwtService
 {
     public string Token { get; set; } = "test-jwt-token";
 
+    public BsonDocument? LastUser { get; private set; }
+
     public string GenerateToken(BsonDocument user)
     {
+        LastUser = user;
         return Token;
     }
 }
@@ -128,8 +137,18 @@ public sealed class FakeNewsService : INewsService
 
     public List<string> Departments { get; set; } = ["IT", "Marknad"];
 
+    public int? LastPage { get; private set; }
+
+    public int? LastPageSize { get; private set; }
+
+    public string? LastDepartment { get; private set; }
+
     public Task<PagedResult<NewsItem>> GetNewsAsync(int page, int pageSize, string? department)
     {
+        LastPage = page;
+        LastPageSize = pageSize;
+        LastDepartment = department;
+
         NewsResult.Page = page;
         NewsResult.PageSize = pageSize;
 
@@ -151,11 +170,13 @@ public sealed class FakeManualService : IManualService
 {
     public List<BsonDocument> Manuals { get; set; } =
     [
-        TestData.Manual("manual-1", "Monark", "Monark Manual", "Monark.pdf")
+        TestData.Manual("000000000000000000000011", "Monark", "Monark Manual", "Monark.pdf")
     ];
 
     public BsonDocument? Manual { get; set; } =
-        TestData.Manual("manual-1", "Monark", "Monark Manual", "Monark.pdf");
+        TestData.Manual("000000000000000000000011", "Monark", "Monark Manual", "Monark.pdf");
+
+    public string? LastRequestedUrl { get; private set; }
 
     public Task<List<BsonDocument>> GetAllAsync()
     {
@@ -164,6 +185,7 @@ public sealed class FakeManualService : IManualService
 
     public Task<BsonDocument> GetOneAsync(string url)
     {
+        LastRequestedUrl = url;
         return Task.FromResult(Manual!);
     }
 }
@@ -176,8 +198,20 @@ public sealed class FakeJiraService : IJiraService
 
     public Exception? CreateExceptionToThrow { get; set; }
 
+    public string? LastGetExternalId { get; private set; }
+
+    public string? LastCreateExternalId { get; private set; }
+
+    public string? LastCreateTitle { get; private set; }
+
+    public string? LastCreateDescription { get; private set; }
+
+    public string? LastCreateDepartment { get; private set; }
+
     public Task<string> GetIssuesAsync(string externalId)
     {
+        LastGetExternalId = externalId;
+
         if (GetExceptionToThrow is not null)
         {
             throw GetExceptionToThrow;
@@ -188,6 +222,11 @@ public sealed class FakeJiraService : IJiraService
 
     public Task CreateIssueAsync(string externalId, string title, string description, string department)
     {
+        LastCreateExternalId = externalId;
+        LastCreateTitle = title;
+        LastCreateDescription = description;
+        LastCreateDepartment = department;
+
         if (CreateExceptionToThrow is not null)
         {
             throw CreateExceptionToThrow;
@@ -207,7 +246,6 @@ public static class TestHttp
 
     public static HttpRequestMessage WithoutUserIdClaim(this HttpRequestMessage request)
     {
-        request.Headers.Authorization = new AuthenticationHeaderValue(TestAuthHandler.SchemeName);
         return request;
     }
 }
@@ -227,7 +265,7 @@ public static class TestData
     {
         return new BsonDocument
         {
-            { "_id", ObjectId.Parse("000000000000000000000001") },
+            { "_id", ObjectId.Parse(id) },
             { "brand", brand },
             { "name", name },
             { "url", url }
