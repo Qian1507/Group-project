@@ -1,8 +1,9 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Sportson_Intranet.Services;
 using Sportson_Intranet.Services.Interfaces;
-using Microsoft.AspNetCore.Authorization;
 
 namespace Sportson_Intranet.Controllers
 {
@@ -21,16 +22,32 @@ namespace Sportson_Intranet.Controllers
         [HttpGet]
         public async Task<IActionResult> Get([FromQuery] int page = 1, [FromQuery] int pageSize = 5, [FromQuery] string? department = null)
         {
-            var result = await _newsService.GetNewsAsync(page, pageSize, department);
+            try
+            {
+                var result = await _newsService.GetNewsAsync(page, pageSize, department);
 
-            return Ok(result);
+                return Ok(result);
+            }
+            catch
+            {
+                return StatusCode(503, "Ett oförväntat fel inträffade.");
+            }
+            
         }
 
         [HttpGet("departments")]
         public async Task<IActionResult> GetDepartments()
         {
-            var departments = await _newsService.GetDepartmentsAsync();
-            return Ok(departments);
+            try
+            {
+                var departments = await _newsService.GetDepartmentsAsync();
+                return Ok(departments);
+            }
+            catch
+            {
+                return StatusCode(503, "Ett oförväntat fel inträffade.");
+            }
+            
         }
 
     }

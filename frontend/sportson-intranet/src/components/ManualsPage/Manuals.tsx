@@ -123,7 +123,7 @@ function ManualsPage() {
 			<input
 				id="manual-input"
 				className="manual-search-input"
-				placeholder="search for manuals"
+				placeholder="leta efter handböcker"
 				maxLength={10}
 				type="text"
 				onChange={searchHandler}
