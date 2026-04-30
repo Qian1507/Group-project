@@ -1,138 +1,134 @@
-# Sportson Frontend (React + TypeScript + Vite)
+# Sportson Frontend
 
-This is the **frontend SPA** for the Sportson sports e‑commerce platform.  
-It is built with **React + TypeScript + Vite** and talks to the **.NET 10 Web API** backend.
+## 1. Overview
+
+This is the **frontend SPA** for the Sportson internal management platform.
+
+It is built with **React + TypeScript + Vite** and communicates with the **.NET 10 Web API** backend.
 
 The frontend is responsible for:
 
-- Rendering the user interface (landing page, news, navigation, etc.)
-- Calling the backend API for data (e.g. news, products, user info)
+- Rendering the user interface
+- Displaying business views such as landing page, news, navigation, and related modules
+- Calling backend APIs for data
 - Handling client-side routing and state
-- Integrating environment-based configuration (different API URLs per environment)
+- Supporting environment-based configuration for local development and deployment
+
+> In local development, the frontend runs as a separate Vite application.  
+> In production, the frontend is built and integrated into the backend project, then deployed together as a single application to Azure App Service.
 
 ---
 
-## 1. Tech Stack
+## 2. Tech Stack
 
 - **Framework:** React
 - **Language:** TypeScript
 - **Bundler / Dev server:** Vite
-- **Styling:** CSS (App.css / index.css)  
-- **Linting:** ESLint (see `eslint.config.js`)
+- **Styling:** CSS (`App.css`, `index.css`)
+- **Linting:** ESLint (`eslint.config.js`)
 
 ---
 
-## 2. Project Structure
+## 3. Project Structure
 
-Simplified structure of the frontend app:
+Simplified structure of the frontend application:
 
 ```text
 sportson-intranet/
   src/
-    assets/          # Static assets (images, icons, etc.)
+    assets/              # Static assets
     components/
-      Header/        # Top navigation / branding
-      LandingPage/   # Landing / home page
-      loginpage/     # Login view (if used)
-      News/          # News list
-      NewsCard/      # Card component for individual news items
-      NewsDetailView/# Detailed view for a single news item
-      NewsView/      # News page container
-      SideMenu/      # Side navigation
-    interfaces/      # TypeScript interfaces / DTOs
-    utils/           # Shared utility functions
-    App.tsx          # Root React component
-    main.tsx         # Application entry point (creates React root)
-    App.css          # Component-level styles
-    index.css        # Global styles
-  index.html         # Vite HTML entry file
-  package.json       # Frontend dependencies and scripts
-  vite.config.ts     # Vite configuration
-  tsconfig*.json     # TypeScript configuration files
-  .env.example       # Example frontend environment variables
-  README.md          # This file
+      Header/            # Top navigation / branding
+      LandingPage/       # Landing / home page
+      loginpage/         # Login view (if used)
+      News/              # News list
+      NewsCard/          # Card component for individual news items
+      NewsDetailView/    # Detailed view for a single news item
+      NewsView/          # News page container
+      SideMenu/          # Side navigation
+    interfaces/          # TypeScript interfaces / DTOs
+    utils/               # Shared utility functions
+    App.tsx              # Root React component
+    main.tsx             # Application entry point
+    App.css              # Component-level styles
+    index.css            # Global styles
+  index.html             # Vite HTML entry file
+  package.json           # Frontend dependencies and scripts
+  vite.config.ts         # Vite configuration
+  tsconfig*.json         # TypeScript configuration files
+  .env.example           # Example environment variables
+  README.md              # This file
 ```
 
-> Note: Folder names like `LandingPage`, `News`, `SideMenu` can be updated as the app grows; update this section accordingly when new major components are added.
+> Update this section when major folders, modules, or component areas change.
 
 ---
 
-## 3. Prerequisites
+## 4. Prerequisites
 
-- **Node.js**: v20+  
-- **Package manager**: `npm` (or `pnpm` / `yarn` if you prefer and update scripts accordingly)
-- A running instance of the **backend API** (local or Azure), so the frontend can call it.
+To run the frontend locally, you need:
 
----
-
-## 4. Getting Started (Local Development)
-
-1. From the repository root, go to the frontend app:
-
-   ```bash
-   cd frontend/sportson-intranet
-   ```
-
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-3. Configure environment variables (see Section 5).
-
-4. Start the dev server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the app in your browser (Vite default):
-
-   - http://localhost:5173
+- **Node.js** 20+
+- **npm** (or another package manager used consistently by the team)
+- A running instance of the backend API, either locally or in Azure
 
 ---
 
-## 5. Environment Variables(.env for local frontend)
+## 5. Getting Started
 
-The frontend needs to know where the backend API is running (and optional auth settings).
+From the repository root, go to the frontend folder:
 
-Vite requires all environment variables used in the client code to be prefixed with `VITE_`.
+```bash
+cd frontend/sportson-intranet
+```
 
-1. Copy the example env file:
+Install dependencies:
 
-   ```bash
-   cp .env.example .env.local
-   ```
+```bash
+npm install
+```
 
-2. Update the values in `.env.local` to match your local backend and auth configuration.
+Copy the example environment file:
 
+```bash
+cp .env.example .env.local
+```
+
+Update `.env.local` with the required values, then start the development server:
+
+```bash
+npm run dev
+```
+
+Open the app in your browser:
+
+- `http://localhost:5173`
+
+---
+
+## 6. Environment Variables
+
+The frontend uses Vite environment variables. Variables that should be available in client-side code must use the `VITE_` prefix.
 Example:
 
 ```env
 VITE_API_BASE_URL=http://localhost:5000
-VITE_AUTH_AUTHORITY=https://your-auth-authority.example.com
-VITE_AUTH_CLIENT_ID=your-client-id
 ```
 
 Notes:
 
-- For local development, `VITE_API_BASE_URL` should point to your local backend URL.
-- In Azure, `VITE_API_BASE_URL` should point to the deployed backend URL, e.g.:
-
-  ```env
-  VITE_API_BASE_URL=https://<backend-app>.azurewebsites.net/api
-  ```
-
-- `.env.local` is ignored by Git (see `.gitignore`) and **must not** be committed.
+- For local development, `VITE_API_BASE_URL` should point to the local backend API.
+- If the backend runs on another port or host, update the value accordingly.
+- `.env.local` must be ignored by Git and never committed.
+- Do not store secrets in frontend environment files, because Vite-exposed variables are included in the client bundle.
 
 ---
 
-## 6. Git Workflow
+## 7. Git Workflow
 
-The frontend follows the same **task-based Git workflow** as the rest of the project.
+The frontend follows the same task-based Git workflow as the rest of the project.
 
-Example (frontend feature):
+Example:
 
 ```bash
 git checkout Dev
@@ -140,57 +136,94 @@ git pull origin Dev
 git checkout -b task-23-frontend-layout-update
 ```
 
-For full details (branch naming, PR rules, CI), see the root `README.md` (Section 4: Git Workflow).
+For branch naming, pull request rules, and CI requirements, see the root `README.md`.
 
 ---
 
-## 7. Scripts
+## 8. Scripts
 
-Common npm scripts (see `package.json` for the full list):
+Common npm scripts:
 
-- **Start dev server:**
+### Start development server
 
-  ```bash
-  npm run dev
-  ```
+```bash
+npm run dev
+```
 
-- **Build for production:**
+### Build for production
 
-  ```bash
-  npm run build
-  ```
+```bash
+npm run build
+```
 
-  This generates the production build into the `dist/` folder. CI/CD uses this command to build the frontend before deploying to Azure App Service.
+This generates the production build in the `dist/` folder by default.
 
-- **Preview production build (optional):**
+### Preview production build
 
-  ```bash
-  npm run preview
-  ```
+```bash
+npm run preview
+```
 
-- **Lint (if configured):**
+### Run linting
 
-  ```bash
-  npm run lint
-  ```
+```bash
+npm run lint
+```
 
 ---
 
-## 8. Testing (Optional)
+## 9. Build & Deployment
 
-If you add frontend tests (Jest / Vitest / React Testing Library), document them here, for example:
+### Local Development
+
+The frontend runs as a separate Vite application on `http://localhost:5173`.
+
+### Production Deployment
+
+For production, the frontend is built and deployed as follows:
+
+1. The frontend is built using:
+
+   ```bash
+   npm run build
+   ```
+
+2. The build output is generated in the `dist/` folder.
+
+3. The contents of `dist/` are copied into the backend project's `wwwroot/` folder.
+
+4. The backend serves the frontend as static files from `wwwroot`.
+
+5. The complete application, including backend API and frontend static files, is deployed together to Azure App Service.
+
+> **Note:** The frontend build and copy process is automated in the CI/CD pipeline. Developers do not need to manually copy files.
+
+This means the frontend and backend are hosted together as a single deployed application.
+
+---
+
+## 10. Testing
+
+Frontend-specific tests can be documented here if they are added later.
+
+Examples:
 
 ```bash
 npm test
-# or
+```
+
+or
+
+```bash
 npm run test
 ```
 
-Update this section once tests are in place and integrated into the CI pipeline.
+Update this section when frontend unit or component tests are added to the project and CI pipeline.
 
 ---
 
-## 9. Notes
+## 11. Notes
 
-- This frontend is designed to work together with the **Sportson backend** and the **Playwright E2E tests** described in the root `README.md`.
-- For overall architecture, CI/CD, and testing strategy, see the **root README**.
+- This frontend is designed to work together with the Sportson backend.
+- End-to-end testing for the complete system is documented in the root `README.md`.
+- For overall architecture, CI/CD, Azure hosting, and team workflow, see the root `README.md`.

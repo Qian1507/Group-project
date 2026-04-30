@@ -1,21 +1,33 @@
-# 🚀 Sportson – Sports E‑Commerce Platform on Azure
+# 🚀 Sportson – Internal Management Platform on Azure
 
-Sportson is a fullstack, cloud‑native sports e‑commerce platform built with a DevOps‑first approach using React, .NET 10, MongoDB Atlas, and Azure CI/CD pipelines.
+Sportson is a fullstack, cloud-native internal management platform (intranet) built with a DevOps-first approach using React, .NET 10, MongoDB Atlas, and Azure CI/CD pipelines.
 
 ---
 
 ## 1. Overview
 
-Sportson is a **sports e‑commerce web application** for browsing and buying sporting goods, implemented as a cloud‑native fullstack system with a DevOps‑first approach.  
+Sportson is an **internal business management application** for handling sports-related business operations, implemented as a cloud-native fullstack system with a DevOps-first approach.
+
 It consists of a **React + TypeScript** frontend, a **.NET 10 Web API** backend, and a **MongoDB Atlas** cloud database, all deployed on **Azure App Service** and automated through **Azure DevOps CI/CD pipelines**.
 
-The system showcases:
+### Core Business Areas
+
+- **News (Nyheter)** – Publish and manage news items
+- **Campaigns (Kampanjer)** – Create and track promotional campaigns
+- **Order Central (OrderCentral)** – Order processing and management
+- **Store Service (Butiksservice)** – Store-related operations
+- **Suppliers (Leverantörer)** – Supplier information and management
+- **Contacts (Kontakter)** – Contact management
+- **Support** – Support and helpdesk functionality
+
+### Technical Highlights
 
 - Git-based workflows with **protected branches** and **task-based feature branches**
 - **Continuous Integration & Continuous Deployment (CI/CD)**
 - **Cloud-native hosting** using Azure PaaS
 - **Traceable development** via Azure Boards work items
 
+---
 ### 1.1 Architecture Overview (Runtime)
 
 ```text
@@ -237,76 +249,100 @@ dotnet run
 
 ### 7.1 Continuous Integration (CI)
 
-- **Triggered on** PR → `Dev`  
+**Trigger:** Pull Request to `Dev` or `main`
 
 **Frontend CI:**
-
-- Install dependencies  
-- (Optional) lint checks  
-- `npm run build`  
+- Install dependencies (`npm install`)
+- (Optional) Run lint checks
+- Build (`npm run build`)
 
 **Backend CI:**
+- Restore dependencies (`dotnet restore`)
+- Build (`dotnet build --configuration Release`)
+- Run tests (`dotnet test`, if applicable)
 
-- `dotnet restore`  
-- `dotnet build --configuration Release`  
-- `dotnet test` (if applicable)  
+> `npm install` is currently used instead of `npm ci` because the frontend dependency lockfile still needs cleanup.
+> CI ensures that every PR is validated before merge. Build must pass before approval.
 
-This enforces that every change to `Dev` is validated by CI before merge.
+
+---
 
 ### 7.2 Continuous Deployment (CD)
 
-- **Triggered on** merge → `main`  
+**Trigger:** Push/merge to `main` branch
 
 **Steps:**
+1. Download latest CI artifacts (from `main` branch build)
+2. Deploy frontend to Azure App Service
+3. Deploy backend API to Azure App Service
+4. (Optional) Run smoke tests to verify deployment
 
-1. Build frontend & backend  
-2. Package artifacts (e.g., `.zip` publish outputs)  
-3. Deploy to Azure App Service (frontend & backend)  
+> CD pipeline automatically deploys validated code from `main` to production Azure environment.
+
+---
 
 ### 7.3 Branch Policies
 
-- PR required for `Dev` and `main`  
-- CI must pass (build validation)  
-- Reviewer approval required  
+- **Pull Request required** for merging into `Dev` and `main`
+- **CI build validation** must pass (both frontend and backend)
+- **At least one reviewer approval** required before merge
+- **No direct commits** to `Dev` or `main` branches
 
+> This enforces code quality and prevents untested changes from reaching production.
 ---
 
 ## 8. Azure Resources
 
-This project is designed to run fully in the cloud using Azure PaaS + MongoDB Atlas.
+This project runs in the cloud using Azure PaaS together with MongoDB Atlas.
 
 ### 8.1 Core Resources
 
-- **Azure App Service – Frontend**
-  - Hosts the React + Vite SPA.
+- **Azure App Service – Web Application & API**
+  - Hosts the ASP.NET Core application.
+  - Serves the React + Vite frontend as static files.
+  - Exposes `/api/...` endpoints for application functionality.
   - Receives HTTP(S) traffic from end users.
-- **Azure App Service – Backend API**
-  - Hosts the .NET 10 Web API.
-  - Exposes `/api/...` endpoints to the frontend and external clients.
-- **MongoDB Atlas (Cloud Database)**
-  - Primary data store for products, users, and domain data.
-  - Runs in an Azure region, fully managed by MongoDB Atlas.
+
+  > In production, the frontend is bundled into the backend project and deployed together as a single application to Azure App Service.
+
+
+- **MongoDB Atlas**
+  - Primary cloud database for products, users, and domain data.
+  - Fully managed by MongoDB Atlas and used by the application running in Azure.
+
 - **Azure DevOps**
   - **Azure Repos** – Git repository for source code.
   - **Azure Pipelines** – CI/CD for build, test, and deployment.
-  - **Azure Boards** – Work tracking (tasks, user stories, bugs).
-- **Azure Key Vault** (optional / recommended)
-  - Stores secrets such as connection strings and API keys.
-  - Accessed from Azure App Service using **Managed Identity** (no client secrets in code).
-  - Values are exposed to the application via App Service application settings / environment variables.
+  - **Azure Boards** – Work tracking for tasks, user stories, and bugs.
 
-### 8.2 Environments
+- **Azure Key Vault**
+  - Stores application secrets securely.
+  - Accessed from Azure App Service using **Managed Identity**.
+  - Secret values are exposed to the application through App Service application settings as Key Vault references.
 
-Typical environment setup:
+### 8.2 Secrets in Key Vault
 
-- **Dev/Test**
-  - App Service instances for frontend and backend.
-  - Shared MongoDB Atlas cluster for development and testing.
-- **Production (planned / future)**
-  - Separate App Service instances.
-  - Dedicated MongoDB Atlas cluster or separate project.
-  - Stricter access control and monitoring.
+The following secrets are stored in Azure Key Vault:
 
+- **Jira integration**
+  - `Jira__ApiToken`
+  - `Jira__BaseUrl`
+  - `Jira__Email`
+  - `Jira__PostUrl`
+
+- **OrderCentral integration**
+  - `OrderCentral__ApiToken`
+  - `OrderCentral__BaseUrl`
+
+- **Authentication**
+  - `Jwt__Key`
+
+- **Database**
+  - `MongoDb__ConnectionStringR`
+  - `MongoDb__ConnectionStringW`
+
+
+These values are never committed to source code. They are resolved securely at runtime via App Service and Key Vault integration.
 ---
 
 ## 9. Configuration & Secrets
@@ -314,102 +350,76 @@ Typical environment setup:
 ### 9.1 Application Configuration
 
 - **Frontend**
-  - Configuration via `.env` / `.env.local` files (Vite).
-  - Example: `VITE_API_BASE_URL` for the backend API URL.
+  - Frontend configuration is handled through Vite environment variables.
+  - Example: `VITE_API_BASE_URL`
+
 - **Backend**
-  - Configuration via `appsettings.json`, `appsettings.Development.json`, and environment variables.
-  - MongoDB settings:
-    - `MongoDb:ConnectionString`
-    - `MongoDb:DatabaseName`
-  - Auth / JWT settings (if configured): Authority, Audience, etc.
+  - Backend configuration is handled through:
+    - `appsettings.json`
+    - `appsettings.Development.json`
+    - environment variables
+  - In ASP.NET Core, environment variables override values from configuration files when deployed.
 
 ### 9.2 Secrets Management
 
 - **Local development**
-  - Secrets stored in:
-    - `appsettings.Development.json` (local only), or
-    - user secrets / environment variables.
-  - `.env` / secret config files are ignored by Git (see `.gitignore`).
+  - Sensitive values should be stored locally only, for example in:
+    - `appsettings.Development.json`
+    - user secrets
+    - local environment variables
+  - Secret files and local overrides must not be committed to source control.
 
-- **Azure environment**
-  - Secrets (e.g. MongoDB Atlas connection string) are stored in **Azure Key Vault** or App Service application settings.
-  - We utilize **Managed Identity** to securely connect Azure App Service to Azure Key Vault, so no client secrets or keys are stored in the codebase.
-  - App Service reads these values as environment variables at runtime.
-  - No real secrets are stored in source control or in any README.
+- **Azure deployment**
+  - Sensitive values are stored in **Azure Key Vault**.
+  - Azure App Service accesses Key Vault using **Managed Identity**.
+  - Secret values are referenced through App Service application settings as Key Vault references.
+  - These values are loaded by the application at runtime as environment variables.
 
-### 9.3 Future Improvements (Security & Networking)
-
-- Integrate **Azure Service Connector** for a more native connection from App Service to MongoDB Atlas.
-- Use **private endpoints / VNet integration / Private Link** to keep traffic between App Service and Atlas inside Azure virtual networks.
-- Goal: improve **security**, **latency**, and **network isolation** for production workloads. 
 
 ---
 
-## 10. Testing, Smoke Checks & Monitoring
+## 10. Testing & Deployment Verification
 
-### 10.1 Live URLs
+### 10.1 Live Environments
 
-| Environment | Frontend URL                                   | Backend API URL                                        |
-|------------|-----------------------------------------------|--------------------------------------------------------|
-| Dev/Test   | https://\<frontend-app\>.azurewebsites.net      | https://\<backend-app\>.azurewebsites.net/api          |
-| Production | https://\<prod-frontend\>.azurewebsites.net (TBD) | https://\<prod-backend\>.azurewebsites.net/api (TBD)   |
+This project is deployed to multiple Azure App Service instances:
 
-_Update the actual hostnames when the environments are provisioned._
+- `https://sportsonproject-apezhqe3gtd3f0dm.westeurope-01.azurewebsites.net`
+- `https://sportson-project-ekdahra4a8f3dqag.westeurope-01.azurewebsites.net`
+- `https://groupproject.azurewebsites.net`
+- `https://<app-name-3>.azurewebsites.net`
+
+
+> The frontend is served as static files from the same App Service that hosts the backend API.
 
 ### 10.2 Smoke Test Checklist
 
-Basic smoke tests to verify that the deployed environment is healthy:
+After each deployment, verify:
 
-- Frontend loads correctly (no major UI / console errors).  
-- API responds successfully (basic read / list endpoint).  
-- Data is fetched from MongoDB Atlas end-to-end.  
-- Health endpoint works: `GET /health` returns expected status.
+- Frontend loads without errors
+- Application responds correctly
+- Data is retrieved successfully from MongoDB Atlas
 
-These checks can be run manually after each deployment or automated as part of the pipeline.
-
-### 10.3 Monitoring
-
-- Azure App Service **Log Stream** for real-time logs.  
-- App Service diagnostics & metrics (HTTP errors, response time, CPU, memory, etc.).  
-- (Optional) **Application Insights**:
-  - Requests, failures, dependencies  
-  - Dashboards & alerts for key metrics (availability, latency, error rate)
-
-Monitoring is used to detect regressions after deployments and to support troubleshooting.
-
-### 10.4 Testing Strategy
-
-Overall testing approach for the system:
+### 10.3 Testing Strategy
 
 - **Unit tests**
-  - Validate backend business logic and services.
-  - Run with `dotnet test` as part of the CI pipeline.
-  - Frontend unit tests (if configured) are executed via corresponding npm scripts.
+  - Backend: `dotnet test` runs during CI
+  - Frontend: (if applicable) `npm test`
 
-- **Integration tests**
-  - (Optional / roadmap) API + MongoDB interactions.
-  - Focus on repository / data access and API-level behavior against the real database.
+- **End-to-End tests (Playwright)**
+  - Located in `playwright/` folder
+  - Tests critical user flows: login, navigation, main features
+  - Run via `npx playwright test`
+  - See `playwright/README.md` for configuration and details
 
-- **End-to-end (E2E) tests – Playwright**
-  - The `playwright/` folder contains a dedicated Playwright E2E test project.
-  - E2E tests cover critical user flows such as:
-    - login and authentication
-    - main navigation (e.g. side menu, dashboard)
-    - key business pages (admin / employee / partner views)
-  - See [`playwright/README.md`](playwright/README.md) for:
-    - folder structure (`fixtures`, `pages`, `specs`, `testData`)
-    - how to configure environment variables (e.g. `BASE_URL` via `.env` / `.env.example`)
-    - commands to run tests locally (`npx playwright test`, etc.).
+- **CI validation**
+  - Every PR triggers build and test pipeline
+  - Must pass before merge to `Dev`
 
-- **On PR (CI checks)**
-  - Build frontend and backend.
-  - Run backend unit tests (`dotnet test`).
-  - Optionally run a small set of Playwright smoke tests for critical flows.
+- **Manual smoke tests**
+  - Critical user flows tested after deployment
+  - Verify authentication, main navigation, and key features
 
-- **Regression tests**
-  - Full E2E suites can be run on demand or scheduled (e.g. nightly) as the test suite grows.
-
-This strategy follows a test pyramid approach: unit tests at the base, integration tests in the middle, and a focused set of E2E tests at the top for critical end-to-end behavior.
 
 ---
 
@@ -419,43 +429,20 @@ This strategy follows a test pyramid approach: unit tests at the base, integrati
 
 - Implement frontend & backend features  
 - Follow Git workflow and code review practices  
-- Maintain unit/integration tests  
+- Collaborate with QA on test coverage  
 
 **QA / Test Team**
 
-- Define test cases  
-- Execute manual & automated tests (including Playwright E2E)  
-- Validate smoke tests after deployments  
+- Write and maintain unit tests
+- Define test cases and acceptance criteria
+- Execute manual and automated tests (including Playwright E2E tests)
+- Validate deployments through smoke tests
 
 **DevOps / Cloud Engineer**
 
-- Maintain CI/CD pipelines  
-- Manage Azure infrastructure (App Service, Key Vault, Atlas integration, etc.)  
-- Handle deployments & monitoring  
-- Maintain documentation and branch policies  
+- Maintain CI/CD pipelines in Azure DevOps
+- Manage Azure infrastructure (App Service, Key Vault, MongoDB Atlas integration)
+- Handle deployments and troubleshooting
+- Maintain documentation and enforce branch policies
 
 ---
-## 12. Project Evidence / Screenshots
-
-Screenshots are provided as visual evidence of the implemented features, CI/CD setup, and Azure deployment. They can be used in project reports, presentations, or portfolio documentation.
-
-> Note: Replace the example image paths with real screenshots stored under `docs/` or a similar folder.
-
-- **Home / Landing Page**
-  - `docs/screenshots/home.png`
-
-- **Product Listing / Search**
-  - `docs/screenshots/product-list.png`
-
-- **Product Details & Cart**
-  - `docs/screenshots/product-details.png`
-  - `docs/screenshots/cart.png`
-
-- **Admin / Backoffice View** (if available)
-  - `docs/screenshots/admin-dashboard.png`
-
-- **CI/CD Pipeline Run (Azure DevOps)**
-  - `docs/screenshots/azure-pipelines-run.png`
-
-- **Deployed App in Azure Portal**
-  - `docs/screenshots/azure-app-service.png`
